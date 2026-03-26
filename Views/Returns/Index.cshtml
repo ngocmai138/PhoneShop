@@ -1,0 +1,106 @@
+@model IEnumerable<PhoneShop.Models.Entities.ReturnRequest>
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Quản Lý Đổi Trả";
+}
+
+<h2>Quản Lý Đổi Trả</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Tạo Yêu Cầu Đổi Trả</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Tìm kiếm</label>
+            <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Số đơn, tên khách hàng..." />
+        </div>
+        <div class="col-md-2">
+            <label>Trạng thái</label>
+            <select name="status" class="form-control" asp-items="ViewBag.StatusList">
+                <option value="">-- Tất cả --</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label>Từ ngày</label>
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label>Đến ngày</label>
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn btn-secondary w-100">Tìm kiếm</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Số Yêu Cầu</th>
+            <th>Loại</th>
+            <th>Khách Hàng</th>
+            <th>Ngày Tạo</th>
+            <th>Tiền Hoàn</th>
+            <th>Trạng Thái</th>
+            <th>Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var returnRequest in Model)
+        {
+            <tr>
+                <td>@returnRequest.ReturnNumber</td>
+                <td>@GetTypeText(returnRequest.Type)</td>
+                <td>@returnRequest.CustomerName</td>
+                <td>@returnRequest.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@returnRequest.RefundAmount.ToString("N0") ₫</td>
+                <td>
+                    <span class="badge bg-@GetStatusBadge(returnRequest.Status)">
+                        @GetStatusText(returnRequest.Status)
+                    </span>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@returnRequest.ReturnId" class="btn btn-sm btn-info">Xem</a>
+                    @if (returnRequest.Status == ReturnStatus.Pending)
+                    {
+                        <a asp-action="Edit" asp-route-id="@returnRequest.ReturnId" class="btn btn-sm btn-warning">Sửa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@functions {
+    string GetStatusBadge(ReturnStatus status) => status switch
+    {
+        ReturnStatus.Pending => "secondary",
+        ReturnStatus.Approved => "success",
+        ReturnStatus.Rejected => "danger",
+        ReturnStatus.Completed => "primary",
+        ReturnStatus.Cancelled => "warning",
+        _ => "secondary"
+    };
+
+    string GetStatusText(ReturnStatus status) => status switch
+    {
+        ReturnStatus.Pending => "Chờ xử lý",
+        ReturnStatus.Approved => "Đã duyệt",
+        ReturnStatus.Rejected => "Từ chối",
+        ReturnStatus.Completed => "Hoàn thành",
+        ReturnStatus.Cancelled => "Đã hủy",
+        _ => status.ToString()
+    };
+
+    string GetTypeText(ReturnType type) => type switch
+    {
+        ReturnType.Retail => "Bán lẻ",
+        ReturnType.Wholesale => "Bán buôn",
+        _ => type.ToString()
+    };
+}

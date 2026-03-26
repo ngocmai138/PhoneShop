@@ -1,0 +1,94 @@
+@model IEnumerable<PhoneShop.Models.Entities.WholesaleOrder>
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Đơn Hàng Bán Buôn";
+}
+
+<h2>Đơn Hàng Bán Buôn</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Tạo Đơn Mới</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Tìm kiếm</label>
+            <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Số đơn, tên khách hàng..." />
+        </div>
+        <div class="col-md-2">
+            <label>Trạng thái</label>
+            <select name="status" class="form-control" asp-items="ViewBag.StatusList">
+                <option value="">-- Tất cả --</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label>Từ ngày</label>
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label>Đến ngày</label>
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn btn-secondary w-100">Tìm kiếm</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Số Đơn</th>
+            <th>Khách Hàng</th>
+            <th>Ngày Tạo</th>
+            <th>Tổng Tiền</th>
+            <th>Trạng Thái</th>
+            <th>Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderNumber</td>
+                <td>@order.CustomerName</td>
+                <td>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@order.Total.ToString("N0") ₫</td>
+                <td>
+                    <span class="badge bg-@GetStatusBadge(order.Status)">
+                        @GetStatusText(order.Status)
+                    </span>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@order.OrderId" class="btn btn-sm btn-info">Xem</a>
+                    <a asp-action="Edit" asp-route-id="@order.OrderId" class="btn btn-sm btn-warning">Sửa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@functions {
+    string GetStatusBadge(WholesaleOrderStatus status) => status switch
+    {
+        WholesaleOrderStatus.Pending => "secondary",
+        WholesaleOrderStatus.Confirmed => "primary",
+        WholesaleOrderStatus.Shipped => "info",
+        WholesaleOrderStatus.Cancelled => "danger",
+        WholesaleOrderStatus.Completed => "success",
+        _ => "secondary"
+    };
+
+    string GetStatusText(WholesaleOrderStatus status) => status switch
+    {
+        WholesaleOrderStatus.Pending => "Chờ xác nhận",
+        WholesaleOrderStatus.Confirmed => "Đã xác nhận",
+        WholesaleOrderStatus.Shipped => "Đã giao hàng",
+        WholesaleOrderStatus.Cancelled => "Đã hủy",
+        WholesaleOrderStatus.Completed => "Hoàn thành",
+        _ => status.ToString()
+    };
+}

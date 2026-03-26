@@ -1,0 +1,77 @@
+@model IEnumerable<PhoneShop.Models.Entities.RetailTransaction>
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Bán Lẻ";
+}
+
+<h2>Giao Dịch Bán Lẻ</h2>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <label>Ngày</label>
+            <input type="date" name="date" value="@ViewBag.Date" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn btn-secondary w-100">Xem</button>
+        </div>
+        <div class="col-md-4">
+            <label>&nbsp;</label>
+            <a asp-action="New" class="btn btn-primary w-100">Bán Hàng Mới</a>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Số Giao Dịch</th>
+            <th>Khách Hàng</th>
+            <th>Giờ</th>
+            <th>Tổng Tiền</th>
+            <th>Thanh Toán</th>
+            <th>Người Bán</th>
+            <th>Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var transaction in Model)
+        {
+            <tr>
+                <td>@transaction.TransactionNumber</td>
+                <td>@transaction.CustomerName</td>
+                <td>@transaction.CreatedAt.ToString("HH:mm")</td>
+                <td>@transaction.Total.ToString("N0") ₫</td>
+                <td>
+                    <span class="badge bg-@GetPaymentBadge(transaction.PaymentMethod)">
+                        @GetPaymentText(transaction.PaymentMethod)
+                    </span>
+                </td>
+                <td>@transaction.CreatedBy</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@transaction.TransactionId" class="btn btn-sm btn-info">Xem</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@functions {
+    string GetPaymentBadge(PaymentMethod method) => method switch
+    {
+        PaymentMethod.Cash => "success",
+        PaymentMethod.Card => "primary",
+        PaymentMethod.Transfer => "info",
+        _ => "secondary"
+    };
+
+    string GetPaymentText(PaymentMethod method) => method switch
+    {
+        PaymentMethod.Cash => "Tiền mặt",
+        PaymentMethod.Card => "Thẻ",
+        PaymentMethod.Transfer => "Chuyển khoản",
+        _ => method.ToString()
+    };
+}

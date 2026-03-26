@@ -1,0 +1,131 @@
+@model PhoneShop.Models.Entities.RetailTransaction
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Chi Tiết Giao Dịch - " + Model.TransactionNumber;
+    var culture = new System.Globalization.CultureInfo("vi-VN");
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h2>Hóa Đơn Bán Lẻ</h2>
+        
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Số Giao Dịch</dt>
+                            <dd class="col-sm-8">@Model.TransactionNumber</dd>
+                            
+                            <dt class="col-sm-4">Khách Hàng</dt>
+                            <dd class="col-sm-8">@Model.CustomerName</dd>
+                            
+                            <dt class="col-sm-4">Điện Thoại</dt>
+                            <dd class="col-sm-8">@Model.CustomerPhone</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Ngày</dt>
+                            <dd class="col-sm-8">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+                            
+                            <dt class="col-sm-4">Người Bán</dt>
+                            <dd class="col-sm-8">@Model.CreatedBy</dd>
+                            
+                            <dt class="col-sm-4">Thanh Toán</dt>
+                            <dd class="col-sm-8">@GetPaymentText(Model.PaymentMethod)</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4>Danh Sách Sản Phẩm</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Sản Phẩm</th>
+                    <th>IMEI</th>
+                    <th>SL</th>
+                    <th>Đơn Giá</th>
+                    <th>Giảm</th>
+                    <th>Thành Tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{var stt = 1;}
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@(stt++)</td>
+                        <td>@item.Product.Name</td>
+                        <td>@item.Imei?.ImeiNumber</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice.ToString("N0") ₫</td>
+                        <td>@item.Discount.ToString("N0") ₫</td>
+                        <td>@item.Total.ToString("N0") ₫</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="6" class="text-end"><strong>Tổng cộng</strong></td>
+                    <td><strong>@Model.Subtotal.ToString("N0") ₫</strong></td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="text-end">Giảm giá</td>
+                    <td>@Model.Discount.ToString("N0") ₫</td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="text-end">Thuế</td>
+                    <td>@Model.Tax.ToString("N0") ₫</td>
+                </tr>
+                <tr class="table-secondary">
+                    <td colspan="6" class="text-end"><strong>Thành tiền</strong></td>
+                    <td><strong>@Model.Total.ToString("N0") ₫</strong></td>
+                </tr>
+                @if (Model.AmountPaid > 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-end">Tiền khách trả</td>
+                        <td>@Model.AmountPaid.ToString("N0") ₫</td>
+                    </tr>
+                    <tr>
+                        <td colspan="6" class="text-end">Tiền thừa</td>
+                        <td>@Model.Change.ToString("N0") ₫</td>
+                    </tr>
+                }
+            </tfoot>
+        </table>
+
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <div class="alert alert-info">
+                <strong>Ghi Chú:</strong> @Model.Notes
+            </div>
+        }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3>Cảm ơn quý khách!</h3>
+                <p class="text-muted">PhoneShop</p>
+                <button class="btn btn-primary" onclick="window.print()">In Hóa Đơn</button>
+                <a asp-action="Index" class="btn btn-secondary">Quay Lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetPaymentText(PaymentMethod method) => method switch
+    {
+        PaymentMethod.Cash => "Tiền mặt",
+        PaymentMethod.Card => "Thẻ",
+        PaymentMethod.Transfer => "Chuyển khoản",
+        _ => method.ToString()
+    };
+}

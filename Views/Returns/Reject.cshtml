@@ -1,0 +1,46 @@
+@model PhoneShop.Models.Entities.ReturnRequest
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Từ Chối Đổi Trả";
+}
+
+<h2>Từ Chối Đổi Trả</h2>
+
+<div class="alert alert-danger">
+    <strong>Cảnh báo:</strong> Bạn đang từ chối yêu cầu đổi trả này.
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Số Yêu Cầu</dt>
+            <dd class="col-sm-8">@Model.ReturnNumber</dd>
+            
+            <dt class="col-sm-4">Khách Hàng</dt>
+            <dd class="col-sm-8">@Model.CustomerName</dd>
+            
+            <dt class="col-sm-4">Lý Do</dt>
+            <dd class="col-sm-8">@GetReasonText(Model.Reason)</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Reject" method="post">
+    <input type="hidden" name="id" value="@Model.ReturnId" />
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Xác Nhận Từ Chối</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
+
+@functions {
+    string GetReasonText(ReturnReason reason) => reason switch
+    {
+        ReturnReason.Defective => "Lỗi sản phẩm",
+        ReturnReason.WrongProduct => "Sản phẩm sai",
+        ReturnReason.NotAsDescribed => "Không đúng mô tả",
+        ReturnReason.ChangedMind => "Đổi ý",
+        ReturnReason.Other => "Khác",
+        _ => reason.ToString()
+    };
+}

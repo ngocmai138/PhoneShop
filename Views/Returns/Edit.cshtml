@@ -1,0 +1,90 @@
+@model PhoneShop.Models.Entities.ReturnRequest
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Sửa Yêu Cầu Đổi Trả";
+}
+
+<h2>Sửa Yêu Cầu Đổi Trả</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="ReturnId" />
+    
+    <div class="row">
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4">Số Yêu Cầu</dt>
+                <dd class="col-sm-8">@Model.ReturnNumber</dd>
+                
+                <dt class="col-sm-4">Loại</dt>
+                <dd class="col-sm-8">@GetTypeText(Model.Type)</dd>
+                
+                <dt class="col-sm-4">Ngày Tạo</dt>
+                <dd class="col-sm-8">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <h4>Danh Sách Sản Phẩm Đổi Trả</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Sản Phẩm</th>
+                <th>IMEI</th>
+                <th>SL</th>
+                <th>Đơn Giá</th>
+                <th>Thành Tiền</th>
+                <th>Tình Trạng</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Product.Name</td>
+                    <td>@item.Imei?.ImeiNumber</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("N0") ₫</td>
+                    <td>@item.Total.ToString("N0") ₫</td>
+                    <td>@GetConditionText(item.Condition)</td>
+                    <td>
+                        <form asp-action="RemoveItem" method="post" style="display:inline">
+                            <input type="hidden" name="itemId" value="@item.ItemId" />
+                            <input type="hidden" name="returnId" value="@Model.ReturnId" />
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn?')">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            <tr class="table-secondary">
+                <td colspan="4" class="text-end"><strong>Tổng Cộng</strong></td>
+                <td><strong>@Model.RefundAmount.ToString("N0") ₫</strong></td>
+                <td colspan="2"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </div>
+</form>
+
+@functions {
+    string GetTypeText(ReturnType type) => type switch
+    {
+        ReturnType.Retail => "Bán lẻ",
+        ReturnType.Wholesale => "Bán buôn",
+        _ => type.ToString()
+    };
+
+    string GetConditionText(ReturnItemCondition condition) => condition switch
+    {
+        ReturnItemCondition.New => "Mới",
+        ReturnItemCondition.LikeNew => "Như mới",
+        ReturnItemCondition.Used => "Đã sử dụng",
+        ReturnItemCondition.Damaged => "Hư hỏng",
+        _ => condition.ToString()
+    };
+}

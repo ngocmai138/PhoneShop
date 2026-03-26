@@ -1,0 +1,57 @@
+@model PhoneShop.Models.Entities.ReturnRequest
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Duyệt Đổi Trả";
+}
+
+<h2>Duyệt Đổi Trả</h2>
+
+<div class="alert alert-warning">
+    <strong>Cảnh báo:</strong> Việc duyệt đổi trả sẽ hoàn lại hàng vào kho và cập nhật trạng thái giao dịch.
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Số Yêu Cầu</dt>
+            <dd class="col-sm-8">@Model.ReturnNumber</dd>
+            
+            <dt class="col-sm-4">Khách Hàng</dt>
+            <dd class="col-sm-8">@Model.CustomerName</dd>
+            
+            <dt class="col-sm-4">Tiền Hoàn</dt>
+            <dd class="col-sm-8">@Model.RefundAmount.ToString("N0") ₫</dd>
+        </dl>
+    </div>
+</div>
+
+<h4>Danh Sách Sản Phẩm Đổi Trả</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản Phẩm</th>
+            <th>IMEI</th>
+            <th>SL</th>
+            <th>Thành Tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Imei?.ImeiNumber</td>
+                <td>@item.Quantity</td>
+                <td>@item.Total.ToString("N0") ₫</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form asp-action="Approve" method="post">
+    <input type="hidden" name="id" value="@Model.ReturnId" />
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-success">Xác Nhận Duyệt Đổi Trả</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

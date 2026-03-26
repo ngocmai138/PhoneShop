@@ -1,0 +1,65 @@
+@model PhoneShop.Models.Entities.ReturnRequest
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Tạo Yêu Cầu Đổi Trả";
+}
+
+<h2>Tạo Yêu Cầu Đổi Trả</h2>
+
+<form asp-action="Create">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Loại Đổi Trả</label>
+                <select asp-for="Type" class="form-control" asp-items="Html.GetEnumSelectList<ReturnType>()"></select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Số Giao Dịch Bán Lẻ</label>
+                <input type="number" name="RetailTransactionId" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Tên Khách Hàng</label>
+                <input asp-for="CustomerName" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Điện Thoại</label>
+                <input asp-for="CustomerPhone" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Lý Do</label>
+                <select asp-for="Reason" class="form-control" asp-items="@(ViewData["ReturnReason"] as SelectList)"></select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Phương Thức Hoàn Tiền</label>
+                <select asp-for="RefundMethod" class="form-control" asp-items="@(ViewData["RefundMethod"] as SelectList)"></select>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Mô Tả Lý Do</label>
+        <textarea asp-for="ReasonDescription" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Ghi Chú</label>
+        <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+    </div>
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">Tạo Yêu Cầu</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </div>
+</form>

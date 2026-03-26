@@ -1,0 +1,36 @@
+@model PhoneShop.Models.Entities.WholesaleOrder
+
+@{
+    ViewData["Title"] = "Tạo Đơn Bán Buôn";
+}
+
+<h2>Tạo Đơn Bán Buôn</h2>
+
+<form asp-action="Create">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Tên Khách Hàng</label>
+                <input asp-for="CustomerName" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Điện Thoại</label>
+                <input asp-for="CustomerPhone" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Địa Chỉ</label>
+        <input asp-for="CustomerAddress" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Ghi Chú</label>
+        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Tạo Đơn</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </div>
+</form>

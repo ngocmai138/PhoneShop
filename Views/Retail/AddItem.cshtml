@@ -1,0 +1,225 @@
+@model PhoneShop.Models.Entities.RetailTransaction
+@using PhoneShop.Models.Enums
+
+@{
+    ViewData["Title"] = "Thêm Sản Phẩm - " + Model.TransactionNumber;
+}
+
+<h2>Giao Dịch: @Model.TransactionNumber</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Thêm Sản Phẩm</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label>Tìm kiếm sản phẩm</label>
+                    <input type="text" id="productSearch" class="form-control" placeholder="Nhập tên hoặc SKU sản phẩm..." autocomplete="off" />
+                    <div id="searchResults" class="list-group mt-2" style="max-height: 300px; overflow-y: auto;"></div>
+                </div>
+
+                <form asp-action="AddItem" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="TransactionId" value="@Model.TransactionId" />
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Sản Phẩm</label>
+                                <select id="productSelect" name="ProductId" class="form-control" asp-items="@(ViewData["ProductId"] as SelectList)">
+                                    <option value="">-- Chọn Sản Phẩm --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Số Lượng</label>
+                                <input type="number" name="Quantity" class="form-control" value="1" min="1" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>Giảm Giá</label>
+                                <input type="number" name="Discount" class="form-control" value="0" step="1000" />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Đơn Giá</label>
+                                <input type="number" id="unitPrice" name="UnitPrice" class="form-control" step="1000" />
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="imeiSection" style="display: none;">
+                            <div class="form-group">
+                                <label>Chọn IMEI</label>
+                                <select id="imeiSelect" name="ImeiId" class="form-control">
+                                    <option value="">-- Chọn IMEI --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success mt-3">Thêm Vào Giỏ</button>
+                </form>
+            </div>
+        </div>
+
+        <h4 class="mt-4">Danh Sách Sản Phẩm</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sản Phẩm</th>
+                    <th>IMEI</th>
+                    <th>SL</th>
+                    <th>Đơn Giá</th>
+                    <th>Giảm</th>
+                    <th>Thành Tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.Product.Name</td>
+                        <td>@item.Imei?.ImeiNumber</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice.ToString("N0") ₫</td>
+                        <td>@item.Discount.ToString("N0") ₫</td>
+                        <td>@item.Total.ToString("N0") ₫</td>
+                        <td>
+                            <form asp-action="RemoveItem" method="post" style="display:inline">
+                                <input type="hidden" name="itemId" value="@item.ItemId" />
+                                <input type="hidden" name="transactionId" value="@Model.TransactionId" />
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xóa sản phẩm?')">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Tổng Tiền</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-6">Tổng cộng:</dt>
+                    <dd class="col-sm-6"><h4>@Model.Subtotal.ToString("N0") ₫</h4></dd>
+                    
+                    <dt class="col-sm-6">Giảm giá:</dt>
+                    <dd class="col-sm-6">@Model.Discount.ToString("N0") ₫</dd>
+                    
+                    <dt class="col-sm-6">Thuế:</dt>
+                    <dd class="col-sm-6">@Model.Tax.ToString("N0") ₫</dd>
+                    
+                    <dt class="col-sm-6"><strong>Thành tiền:</strong></dt>
+                    <dd class="col-sm-6"><h3><strong>@Model.Total.ToString("N0") ₫</strong></h3></dd>
+                </dl>
+
+                @if (Model.Items.Any())
+                {
+                    <hr />
+                    <form asp-action="CompleteSale" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="transactionId" value="@Model.TransactionId" />
+                        
+                        <div class="form-group">
+                            <label>Phương thức thanh toán</label>
+                            <select name="paymentMethod" class="form-control" asp-items="Html.GetEnumSelectList<PaymentMethod>()"></select>
+                        </div>
+                        
+                        <div class="form-group mt-2">
+                            <label>Số tiền khách trả</label>
+                            <input type="number" name="amountPaid" class="form-control" value="@Model.Total" step="1000" />
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">Hoàn Thành Bán Hàng</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Product search
+            $('#productSearch').on('input', function() {
+                var query = $(this).val();
+                if (query.length < 2) {
+                    $('#searchResults').hide();
+                    return;
+                }
+                
+                $.get('@Url.Action("GetProducts")', { query: query }, function(data) {
+                    var html = '';
+                    $.each(data, function(i, item) {
+                        html += '<a href="#" class="list-group-item list-group-item-action" data-id="' + item.id + '" data-name="' + item.name + '" data-price="' + item.price + '" data-hasimei="' + item.hasImei + '">';
+                        html += '<strong>' + item.name + '</strong>';
+                        if (item.sku) html += ' <span class="text-muted">(' + item.sku + ')</span>';
+                        html += ' - <span class="text-success">' + item.price.toLocaleString('vi-VN') + ' ₫</span>';
+                        html += ' - Tồn: ' + item.stock;
+                        if (item.hasImei) html += ' <span class="badge bg-warning">IMEI</span>';
+                        html += '</a>';
+                    });
+                    $('#searchResults').html(html).show();
+                });
+            });
+
+            // Handle search result click
+            $('#searchResults').on('click', 'a', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                $('#productSelect').val(id).trigger('change');
+                $('#searchResults').hide();
+                $('#productSearch').val('');
+                
+                // Get product info
+                $.get('@Url.Action("GetProductInfo")', { productId: id }, function(data) {
+                    $('#unitPrice').val(data.salePrice);
+                    if (data.hasImei) {
+                        loadImeis(id);
+                    } else {
+                        $('#imeiSection').hide();
+                    }
+                });
+            });
+
+            // Handle product selection change
+            $('#productSelect').on('change', function() {
+                var productId = $(this).val();
+                if (!productId) return;
+
+                $.get('@Url.Action("GetProductInfo")', { productId: productId }, function(data) {
+                    $('#unitPrice').val(data.salePrice);
+                    if (data.hasImei) {
+                        loadImeis(productId);
+                    } else {
+                        $('#imeiSection').hide();
+                    }
+                });
+            });
+
+            function loadImeis(productId) {
+                $.get('@Url.Action("GetAvailableImeis")', { productId: productId }, function(data) {
+                    var html = '<option value="">-- Chọn IMEI --</option>';
+                    $.each(data, function(i, item) {
+                        html += '<option value="' + item.id + '">' + item.imei + '</option>';
+                    });
+                    $('#imeiSelect').html(html);
+                    $('#imeiSection').show();
+                });
+            }
+        });
+    </script>
+}
