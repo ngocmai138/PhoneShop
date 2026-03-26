@@ -141,21 +141,21 @@
 | INV-03 | Giai đoạn 2 | Đang chờ |
 | INV-04 | Giai đoạn 2 | Đang chờ |
 | INV-05 | Giai đoạn 2 | Đang chờ |
-| WSAL-01 | Giai đoạn 3 | Đang chờ |
-| WSAL-02 | Giai đoạn 3 | Đang chờ |
-| WSAL-03 | Giai đoạn 3 | Đang chờ |
-| WSAL-04 | Giai đoạn 3 | Đang chờ |
-| WSAL-05 | Giai đoạn 3 | Đang chờ |
-| RSAL-01 | Giai đoạn 3 | Đang chờ |
-| RSAL-02 | Giai đoạn 3 | Đang chờ |
-| RSAL-03 | Giai đoạn 3 | Đang chờ |
-| RSAL-04 | Giai đoạn 3 | Đang chờ |
-| RSAL-05 | Giai đoạn 3 | Đang chờ |
-| RSAL-06 | Giai đoạn 3 | Đang chờ |
-| RTN-01 | Giai đoạn 3 | Đang chờ |
-| RTN-02 | Giai đoạn 3 | Đang chờ |
-| RTN-03 | Giai đoạn 3 | Đang chờ |
-| RTN-04 | Giai đoạn 3 | Đang chờ |
+| WSAL-01 | Giai đoạn 3 | ✅ Hoàn thành |
+| WSAL-02 | Giai đoạn 3 | ✅ Hoàn thành |
+| WSAL-03 | Giai đoạn 3 | ✅ Hoàn thành |
+| WSAL-04 | Giai đoạn 3 | ✅ Hoàn thành |
+| WSAL-05 | Giai đoạn 3 | ✅ Hoàn thành |
+| RSAL-01 | Giai đoạn 3 | ✅ Hoàn thành |
+| RSAL-02 | Giai đoạn 3 | ✅ Hoàn thành |
+| RSAL-03 | Giai đoạn 3 | ✅ Hoàn thành |
+| RSAL-04 | Giai đoạn 3 | ✅ Hoàn thành |
+| RSAL-05 | Giai đoạn 3 | ✅ Hoàn thành |
+| RSAL-06 | Giai đoạn 3 | ✅ Hoàn thành |
+| RTN-01 | Giai đoạn 3 | ✅ Hoàn thành |
+| RTN-02 | Giai đoạn 3 | ✅ Hoàn thành |
+| RTN-03 | Giai đoạn 3 | ✅ Hoàn thành |
+| RTN-04 | Giai đoạn 3 | ✅ Hoàn thành |
 | COST-01 | Giai đoạn 4 | Đang chờ |
 | COST-02 | Giai đoạn 4 | Đang chờ |
 | COST-03 | Giai đoạn 4 | Đang chờ |

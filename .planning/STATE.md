@@ -1,7 +1,7 @@
 # Trạng Thái: PhoneShop
 
 **Dự án:** Hệ Thống Quản Lý Bán Hàng Điện Thoại Di Động Việt Nam  
-**Giai đoạn:** 1 - Xác Thực  
+**Giai đoạn:** 3 - Hoạt Động Bán Hàng  
 **Kế hoạch:** Hoàn thành
 
 ---
@@ -10,21 +10,21 @@
 
 **Giá trị cốt lõi:** Cho phép quản lý hiệu quả toàn bộ hoạt động bán hàng điện thoại di động từ mua hàng đến dịch vụ sau bán hàng, với báo cáo tài chính rõ ràng phục vụ ra quyết định kinh doanh.
 
-**Trọng tâm hiện tại:** Giai đoạn 1 - Xác Thực (đã hoàn thành)
+**Trọng tâm hiện tại:** Giai đoạn 3 - Hoạt Động Bán Hàng (đã hoàn thành)
 
 ---
 
 ## Vị Trí Hiện Tại
 
-**Giai đoạn:** 1 (Xác Thực)  
+**Giai đoạn:** 3 (Hoạt Động Bán Hàng)  
 **Trạng thái kế hoạch:** Hoàn thành  
-**Tiến độ:** 25% (1/4 giai đoạn)
+**Tiến độ:** 75% (3/4 giai đoạn)
 
 | Cột mốc | Trạng thái | Ghi chú |
 |---------|------------|---------|
 | Giai đoạn 1: Xác Thực | ✅ Hoàn thành | 26-03-2026 |
-| Giai đoạn 2: Kho Hàng & Danh Mục Sản Phẩm | Chưa bắt đầu | Sau Giai đoạn 1 |
-| Giai đoạn 3: Hoạt Động Bán Hàng | Chưa bắt đầu | Sau Giai đoạn 2 |
+| Giai đoạn 2: Kho Hàng & Danh Mục Sản Phẩm | ✅ Hoàn thành | 26-03-2026 |
+| Giai đoạn 3: Hoạt Động Bán Hàng | ✅ Hoàn thành | 26-03-2026 |
 | Giai đoạn 4: Hóa Đơn & Báo Cáo | Chưa bắt đầu | Sau Giai đoạn 3 |
 
 ---
@@ -32,10 +32,10 @@
 ## Chỉ Số Hiệu Suất
 
 | Chỉ số | Giá trị | Mục tiêu |
-|---------|---------|----------|
-| Giai đoạn đã hoàn thành | 1 | 4 |
-| Yêu cầu đã ánh xạ | 4/41 | 41 |
-| Phạm vi v1 | 25% | 100% |
+|--------|---------|----------|
+| Giai đoạn đã hoàn thành | 3 | 4 |
+| Yêu cầu đã ánh xạ | 18/41 | 41 |
+| Phạm vi v1 | 75% | 100% |
 
 ### Yêu cầu Giai đoạn 1
 
@@ -45,6 +45,26 @@
 | AUTH-02 | User có thể logout từ bất kỳ trang nào | ✅ Hoàn thành |
 | AUTH-03 | Session được duy trì khi refresh browser | ✅ Hoàn thành |
 | AUTH-04 | Admin có thể create/edit/delete users | ✅ Hoàn thành |
+
+### Yêu cầu Giai đoạn 3
+
+| ID | Mô tả | Trạng thái |
+|----|-------|------------|
+| WSAL-01 | User có thể tạo đơn hàng bán buôn | ✅ Hoàn thành |
+| WSAL-02 | User có thể tìm kiếm sản phẩm và thêm vào đơn bán buôn | ✅ Hoàn thành |
+| WSAL-03 | Áp dụng giá bán buôn dựa trên các bậc số lượng | ✅ Hoàn thành |
+| WSAL-04 | Tồn kho được trừ nguyên tử khi xác nhận đơn bán buôn | ✅ Hoàn thành |
+| WSAL-05 | User có thể in/xuất hóa đơn bán buôn | ✅ Hoàn thành |
+| RSAL-01 | User có thể tạo giao dịch bán lẻ (POS) | ✅ Hoàn thành |
+| RSAL-02 | User có thể quét/tìm kiếm sản phẩm để bán lẻ | ✅ Hoàn thành |
+| RSAL-03 | User có thể gán IMEI cho đơn bán lẻ (cho điện thoại) | ✅ Hoàn thành |
+| RSAL-04 | Hóa đơn được tạo cho giao dịch bán lẻ | ✅ Hoàn thành |
+| RSAL-05 | Giao dịch bán lẻ cập nhật kho nguyên tử | ✅ Hoàn thành |
+| RSAL-06 | User có thể xử lý thanh toán tiền mặt | ✅ Hoàn thành |
+| RTN-01 | User có thể xử lý đổi trả sản phẩm | ✅ Hoàn thành |
+| RTN-02 | Lý do đổi trả được ghi nhận và theo dõi | ✅ Hoàn thành |
+| RTN-03 | Sản phẩm đổi trả được khôi phục vào kho | ✅ Hoàn thành |
+| RTN-04 | User có thể xem lịch sử đổi trả | ✅ Hoàn thành |
 
 ---
 
@@ -89,15 +109,15 @@ Password: Admin@123456
 ### Phiên Cuối
 
 - **Ngày:** 26-03-2026
-- **Hoàn thành:** Phase 1 - Authentication với đầy đủ chức năng login/logout và user management
-- **Hành động tiếp theo:** Bắt đầu Phase 2 - Kho Hàng & Danh Mục Sản Phẩm
+- **Hoàn thành:** Phase 3 - Sales Operations với wholesale, retail POS, và return processing
+- **Hành động tiếp theo:** Bắt đầu Phase 4 - Hóa Đơn & Báo Cáo
 
 ### Ghi Chú Cho Phiên Tiếp Theo
 
-1. Bắt đầu với `/gsd-plan-phase 2` để tạo kế hoạch triển khai inventory và product catalog
-2. Tạo entities: Product, Category, Stock, Brand
-3. Implement CRUD operations cho products và categories
-4. Xem lại PITFALLS.md về IMEI tracking và inventory management
+1. Bắt đầu với `/gsd-plan-phase 4` để tạo kế hoạch billing và reports
+2. Implement chi phí phụ (tiền thuê, điện nước)
+3. Implement báo cáo đại lý và công ty
+4. Xem xét tích hợp FastReport.OpenSource cho in ấn
 
 ---
 
@@ -112,35 +132,37 @@ Password: Admin@123456
 | research/SUMMARY.md | Hoàn thành | Kết quả nghiên cứu kỹ thuật |
 | phases/01-authentication/01-PLAN.md | Hoàn thành | Kế hoạch Phase 1 |
 | phases/01-authentication/01-SUMMARY.md | Hoàn thành | Tóm tắt Phase 1 |
+| phases/02-inventory/01-PLAN.md | Hoàn thành | Kế hoạch Phase 2 |
+| phases/02-inventory/01-SUMMARY.md | Hoàn thành | Tóm tắt Phase 2 |
+| phases/03-sales/01-PLAN.md | Hoàn thành | Kế hoạch Phase 3 |
+| phases/03-sales/01-SUMMARY.md | Hoàn thành | Tóm tắt Phase 3 |
 
 ---
 
-## Các File Đã Tạo (Phase 1)
+## Các File Đã Tạo (Phase 3)
 
-### Models
-- `Models/ApplicationUser.cs`
+### Models/Entities
+- `Models/Entities/WholesaleOrder.cs`
+- `Models/Entities/RetailTransaction.cs`
+- `Models/Entities/ReturnRequest.cs`
 
-### Data
-- `Data/ApplicationDbContext.cs`
-- `Data/Migrations/*.cs`
+### Models/Enums
+- `Models/Enums/WholesaleOrderStatus.cs`
+- `Models/Enums/RetailTransactionStatus.cs`
+- `Models/Enums/ReturnStatus.cs`
 
 ### Controllers
-- `Controllers/AccountController.cs`
-- `Controllers/UsersController.cs`
-
-### ViewModels
-- `ViewModels/LoginViewModel.cs`
-- `ViewModels/CreateUserViewModel.cs`
-- `ViewModels/EditUserViewModel.cs`
-- `ViewModels/UserViewModel.cs`
+- `Controllers/WholesaleController.cs`
+- `Controllers/RetailController.cs`
+- `Controllers/ReturnsController.cs`
 
 ### Views
-- `Views/Account/Login.cshtml`
-- `Views/Users/Index.cshtml`
-- `Views/Users/Create.cshtml`
-- `Views/Users/Edit.cshtml`
-- `Views/Users/Delete.cshtml`
-- `Views/Shared/_Layout.cshtml`
+- `Views/Wholesale/*.cshtml` (4 files)
+- `Views/Retail/*.cshtml` (4 files)
+- `Views/Returns/*.cshtml` (6 files)
+
+### Database
+- Migration: `AddSalesEntities`
 
 ---
 
