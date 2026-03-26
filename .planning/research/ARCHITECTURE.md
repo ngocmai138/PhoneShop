@@ -1,35 +1,35 @@
-# Architecture Research
+# Nghiên Cứu Kiến Trúc
 
-**Domain:** Mobile Phone Sales Management System (Retail/Inventory)
-**Researched:** March 26, 2026
-**Confidence:** MEDIUM-HIGH
+**Lĩnh vực:** Hệ thống Quản lý Bán hàng Điện thoại Di động (Bán lẻ/Tồn kho)
+**Nghiên cứu:** 26 tháng 3, 2026
+**Độ tin cậy:** TRUNG BÌNH-CAO
 
-## Standard Architecture
+## Kiến Trúc Chuẩn
 
-### System Overview
+### Tổng Quan Hệ Thống
 
-For a Vietnamese mobile phone sales management system with ASP.NET Core 9.0 MVC, SQL Server, and Crystal Reports, the recommended architecture is a **Layered Architecture with Service/Repository patterns**, adapted to handle Crystal Reports' .NET Framework dependency through a proxy approach.
+Đối với hệ thống quản lý bán hàng điện thoại di động Việt Nam với ASP.NET Core 9.0 MVC, SQL Server và Crystal Reports, kiến trúc được khuyến nghị là **Kiến trúc Phân lớp với mẫu Service/Repository**, được điều chỉnh để xử lý phụ thuộc .NET Framework của Crystal Reports thông qua cách tiếp cận proxy.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                        Presentation Layer                            │
+│                        Tầng Trình Bày (Presentation Layer)          │
 ├─────────────────────────────────────────────────────────────────────┤
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐│
-│  │ Controllers │  │   Views     │  │  ViewModels │  │   Reports   ││
+│  │ Controllers │  │   Views     │  │  ViewModels │  │   Báo Cáo   ││
 │  │  (MVC)      │  │  (Razor)    │  │             │  │  (Crystal)  ││
 │  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘│
 ├─────────┴────────────────┴────────────────┴───────────────────────┤
-│                        Service Layer                                 │
+│                        Tầng Dịch Vụ (Service Layer)                  │
 ├─────────────────────────────────────────────────────────────────────┤
 │  ┌─────────────────────────────────────────────────────────────┐    │
-│  │         Application Services (Business Logic & Orchestration) │   │
+│  │         Dịch Vụ Ứng Dụng (Business Logic & Điều phối)       │   │
 │  │  InventoryService | SalesService | ServiceService | ReportService │ │
 │  └──────────────────────────┬──────────────────────────────────┘    │
 ├──────────────────────────────┴───────────────────────────────────────┤
-│                        Data Access Layer                              │
+│                        Tầng Truy Cập Dữ Liệu (Data Access Layer)     │
 ├─────────────────────────────────────────────────────────────────────┤
 │  ┌──────────────────┐  ┌───────────────────────────────────────┐   │
-│  │  Unit of Work     │  │         Repository Interfaces         │   │
+│  │  Đơn Vị Công Việc │  │         Repository Interfaces          │   │
 │  │  (Transaction)   │  │  IProductRepo | IOrderRepo | etc.     │   │
 │  └────────┬─────────┘  └───────────────────┬───────────────────┘   │
 │           │                                  │                        │
@@ -37,7 +37,7 @@ For a Vietnamese mobile phone sales management system with ASP.NET Core 9.0 MVC,
 │  │              EF Core DbContext (SQL Server)       │              │
 │  └───────────────────────────────────────────────────┘              │
 ├─────────────────────────────────────────────────────────────────────┤
-│                        Domain Layer                                  │
+│                        Tầng Miền (Domain Layer)                     │
 ├─────────────────────────────────────────────────────────────────────┤
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐               │
 │  │  Entities    │  │  Value Objs  │  │  Aggregates  │               │
@@ -48,28 +48,28 @@ For a Vietnamese mobile phone sales management system with ASP.NET Core 9.0 MVC,
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-### Component Responsibilities
+### Trách Nhiệm Các Thành Phần
 
-| Component | Responsibility | Typical Implementation |
-|-----------|----------------|------------------------|
-| Controllers | HTTP request handling, routing, view selection | ASP.NET Core MVC Controllers |
-| ViewModels | UI state, validation, data transfer to views | POCO classes with DataAnnotations |
-| Application Services | Business logic orchestration, transaction management | Service classes with business rules |
-| Repositories | Data access abstraction, CRUD operations | Generic + specific repositories |
-| Unit of Work | Transaction coordination across repositories | DbContext wrapper |
-| Domain Entities | Business objects with behavior | Classes with navigation properties |
-| Report Service | Report generation, Crystal Reports integration | Proxy to .NET Framework service |
+| Thành phần | Trách nhiệm | Triển khai điển hình |
+|------------|-------------|------------------------|
+| Controllers | Xử lý HTTP request, routing, chọn view | ASP.NET Core MVC Controllers |
+| ViewModels | Trạng thái UI, validation, chuyển dữ liệu đến views | POCO classes với DataAnnotations |
+| Application Services | Điều phối business logic, quản lý transaction | Service classes với business rules |
+| Repositories | Trừu tượng hóa truy cập dữ liệu, CRUD operations | Generic + specific repositories |
+| Unit of Work | Điều phối transaction qua các repositories | DbContext wrapper |
+| Domain Entities | Đối tượng nghiệp vụ với behavior | Classes với navigation properties |
+| Report Service | Tạo báo cáo, tích hợp Crystal Reports | Proxy đến .NET Framework service |
 
-## Recommended Project Structure
+## Cấu Trúc Dự Án Được Khuyến Nghị
 
-For ASP.NET Core 9.0 MVC with Crystal Reports integration:
+Cho ASP.NET Core 9.0 MVC với tích hợp Crystal Reports:
 
 ```
 PhoneShop/
 ├── PhoneShop.sln
 │
 ├── src/
-│   └── PhoneShop.Web/                    # Main MVC Application
+│   └── PhoneShop.Web/                    # Ứng Dụng MVC Chính
 │       ├── Controllers/                   # MVC Controllers
 │       │   ├── HomeController.cs
 │       │   ├── ProductsController.cs
@@ -96,7 +96,7 @@ PhoneShop/
 │       │       ├── PhoneNumber.cs
 │       │       └── Address.cs
 │       │
-│       ├── ViewModels/                     # DTOs for Views
+│       ├── ViewModels/                     # DTOs cho Views
 │       │   ├── ProductViewModel.cs
 │       │   ├── SaleViewModel.cs
 │       │   └── ReportViewModel.cs
@@ -164,31 +164,31 @@ PhoneShop/
         └── ReportApiController.cs          # Web API for report delivery
 ```
 
-### Structure Rationale
+### Lý Do Cấu Trúc Này
 
-- **PhoneShop.Web/Controllers/**: ASP.NET Core MVC controllers handle HTTP requests and return views/API responses. Keeping controllers thin (routing + view selection) is essential.
-- **PhoneShop.Web/Models/Entities/**: Domain entities representing business objects. These map 1:1 to database tables but contain domain behavior.
-- **PhoneShop.Web/Services/**: Application services encapsulate business logic. Controllers depend on services, not repositories.
-- **PhoneShop.Web/Data/Repositories/**: Repository pattern abstracts EF Core, enabling testability and future database changes.
-- **PhoneShop.Web/Data/UnitOfWork/**: Coordinates transactions across multiple repositories.
-- **PhoneShop.Web/Reports/**: Crystal Reports .rpt files stored here.
-- **PhoneShop.Reports/**: Separate .NET Framework project to handle Crystal Reports (due to .NET Core incompatibility).
+- **PhoneShop.Web/Controllers/**: ASP.NET Core MVC controllers xử lý HTTP requests và trả về views/API responses. Giữ controllers mỏng (routing + chọn view) là điều thiết yếu.
+- **PhoneShop.Web/Models/Entities/**: Domain entities đại diện cho đối tượng nghiệp vụ. Ánh xạ 1:1 với database tables nhưng chứa domain behavior.
+- **PhoneShop.Web/Services/**: Application services đóng gói business logic. Controllers phụ thuộc vào services, không phải repositories.
+- **PhoneShop.Web/Data/Repositories/**: Repository pattern trừu tượng hóa EF Core, cho phép testability và thay đổi database trong tương lai.
+- **PhoneShop.Web/Data/UnitOfWork/**: Điều phối transactions qua nhiều repositories.
+- **PhoneShop.Web/Reports/**: Crystal Reports .rpt files được lưu ở đây.
+- **PhoneShop.Reports/**: Project .NET Framework riêng biệt để xử lý Crystal Reports (do không tương thích .NET Core).
 
-## Architectural Patterns
+## Các Mẫu Kiến Trúc
 
-### Pattern 1: MVC (Model-View-Controller)
+### Mẫu 1: MVC (Model-View-Controller)
 
-**What:** Architectural pattern separating user interface (Views), business logic (Controllers/Services), and data (Models).
+**Là gì:** Mẫu kiến trúc tách biệt giao diện người dùng (Views), logic nghiệp vụ (Controllers/Services), và dữ liệu (Models).
 
-**When to use:** Standard web applications with server-rendered UI. ASP.NET Core MVC is the foundation.
+**Khi nào dùng:** Ứng dụng web tiêu chuẩn với UI render phía server. ASP.NET Core MVC là nền tảng.
 
 **Trade-offs:**
-- Pros: Clear separation, built-in routing, Razor views, mature ecosystem
-- Cons: View state management, postback model can feel dated compared to SPAs
+- Ưu điểm: Phân tách rõ ràng, routing có sẵn, Razor views, hệ sinh thái trưởng thành
+- Nhược điểm: Quản lý view state, mô hình postback có thể cảm thấy lỗi thời so với SPAs
 
-**Example:**
+**Ví dụ:**
 ```csharp
-// Controller - handles HTTP, delegates to service
+// Controller - xử lý HTTP, ủy thác cho service
 public class SalesController : Controller
 {
     private readonly ISalesService _salesService;
@@ -217,17 +217,17 @@ public class SalesController : Controller
 }
 ```
 
-### Pattern 2: Repository + Unit of Work
+### Mẫu 2: Repository + Unit of Work
 
-**What:** Repository pattern abstracts data access; Unit of Work coordinates transactions across repositories.
+**Là gì:** Repository pattern trừu tượng hóa truy cập dữ liệu; Unit of Work điều phối transactions qua các repositories.
 
-**When to use:** Any application using EF Core where you want testability and abstraction over DbContext.
+**Khi nào dùng:** Bất kỳ ứng dụng nào sử dụng EF Core nơi bạn muốn testability và trừu tượng hóa DbContext.
 
 **Trade-offs:**
-- Pros: Testability, database-agnostic data access, transaction management
-- Cons: Can be overkill for simple CRUD; EF Core is already an abstraction
+- Ưu điểm: Testability, truy cập dữ liệu độc lập database, quản lý transaction
+- Nhược điểm: Có thể là quá mức cho simple CRUD; EF Core đã là một abstraction
 
-**Example:**
+**Ví dụ:**
 ```csharp
 // Generic Repository Interface
 public interface IGenericRepository<T> where T : class
@@ -278,17 +278,17 @@ public class UnitOfWork : IUnitOfWork
 }
 ```
 
-### Pattern 3: Domain-Driven Design Aggregates
+### Mẫu 3: Domain-Driven Design Aggregates
 
-**What:** Organize related entities into aggregates with a root entity controlling access.
+**Là gì:** Tổ chức các entities liên quan thành aggregates với root entity kiểm soát truy cập.
 
-**When to use:** Complex business domains with transactional consistency requirements. Inventory and Sales are natural aggregates.
+**Khi nào dùng:** Miền nghiệp vụ phức tạp với yêu cầu nhất quán transaction. Inventory và Sales là các aggregates tự nhiên.
 
 **Trade-offs:**
-- Pros: Enforces business invariants, clear transactional boundaries, rich domain model
-- Cons: Requires upfront domain modeling, can be complex for simple CRUD
+- Ưu điểm: Thực thi business invariants, ranh giới transaction rõ ràng, rich domain model
+- Nhược điểm: Yêu cầu domain modeling trước, có thể phức tạp cho simple CRUD
 
-**Example:**
+**Ví dụ:**
 ```csharp
 // Inventory Aggregate Root
 public class Inventory : BaseEntity
@@ -356,17 +356,17 @@ public class Sale : BaseEntity
 }
 ```
 
-### Pattern 4: Service Layer (Application Services)
+### Mẫu 4: Service Layer (Application Services)
 
-**What:** Application services orchestrate use cases, coordinate between repositories, and contain business logic that doesn't belong in entities.
+**Là gì:** Application services điều phối use cases, phối hợp giữa các repositories, và chứa business logic không thuộc về entities.
 
-**When to use:** Always in layered architecture. Services are the entry point for business logic after controllers.
+**Khi nào dùng:** Luôn luôn trong kiến trúc phân lớp. Services là entry point cho business logic sau controllers.
 
 **Trade-offs:**
-- Pros: Keeps controllers thin, encapsulates complex operations, transaction boundaries
-- Cons: Can become "god services" if not properly scoped
+- Ưu điểm: Giữ controllers mỏng, đóng gói các operations phức tạp, ranh giới transaction
+- Nhược điểm: Có thể trở thành "god services" nếu không được scope đúng cách
 
-**Example:**
+**Ví dụ:**
 ```csharp
 public class SalesService : ISalesService
 {
@@ -412,17 +412,17 @@ public class SalesService : ISalesService
 }
 ```
 
-### Pattern 5: Crystal Reports Proxy Architecture
+### Mẫu 5: Crystal Reports Proxy Architecture
 
-**What:** Due to Crystal Reports incompatibility with .NET Core, use a .NET Framework 4.x service as a proxy for report generation.
+**Là gì:** Do Crystal Reports không tương thích với .NET Core, sử dụng một .NET Framework 4.x service làm proxy cho việc tạo báo cáo.
 
-**When to use:** When you must use existing Crystal Reports or prefer it over alternatives.
+**Khi nào dùng:** Khi bạn phải sử dụng Crystal Reports hiện có hoặc ưa thích nó hơn các alternatives.
 
 **Trade-offs:**
-- Pros: Can use existing .rpt files, familiar Crystal Reports development experience
-- Cons: Requires separate service, adds infrastructure complexity, Windows-only deployment
+- Ưu điểm: Có thể sử dụng .rpt files hiện có, kinh nghiệm phát triển Crystal Reports quen thuộc
+- Nhược điểm: Yêu cầu service riêng, thêm complexity về infrastructure, chỉ Windows deployment
 
-**Implementation Options:**
+**Các Tùy Chọn Triển Khai:**
 
 1. **Separate Web API Service (.NET Framework 4.x)**
 ```
@@ -434,7 +434,7 @@ public class SalesService : ISalesService
 └─────────────────┘      └─────────────────────────────┘
 ```
 
-2. **Report Service Interface (in MVC app)**
+2. **Report Service Interface (trong MVC app)**
 ```csharp
 public interface IReportService
 {
@@ -482,9 +482,9 @@ public class ReportApiController : ApiController
 }
 ```
 
-## Data Flow
+## Luồng Dữ Liệu
 
-### Request Flow
+### Luồng Request
 
 ```
 [User Browser]
@@ -518,9 +518,9 @@ public class ReportApiController : ApiController
 [Razor View → HTML Response]
 ```
 
-### Key Data Flows
+### Các Luồng Dữ Liệu Chính
 
-1. **Sales Creation Flow:**
+1. **Luồng Tạo Đơn Hàng:**
    ```
    POST /Sales/Create → SalesController.Create() 
        → SalesService.CreateSaleAsync()
@@ -530,7 +530,7 @@ public class ReportApiController : ApiController
            → UnitOfWork.CommitTransactionAsync()
    ```
 
-2. **Report Generation Flow:**
+2. **Luồng Tạo Báo Cáo:**
    ```
    POST /Reports/SalesReport → ReportsController.Generate()
        → ReportService.GenerateReportAsync()
@@ -540,7 +540,7 @@ public class ReportApiController : ApiController
            → Return PDF/Excel bytes
    ```
 
-3. **Inventory Import Flow:**
+3. **Luồng Nhập Kho:**
    ```
    POST /Inventory/Import → InventoryController.Import()
        → InventoryService.ProcessImportAsync()
@@ -549,34 +549,34 @@ public class ReportApiController : ApiController
            → UnitOfWork.SaveChangesAsync()
    ```
 
-## Scaling Considerations
+## Cân Nhắc Mở Rộng
 
-| Scale | Architecture Adjustments |
-|-------|-------------------------|
-| 0-100 users | Standard layered architecture is sufficient. Single SQL Server instance. |
-| 100-1K users | Add read replicas for reporting. Consider caching frequently accessed data. |
-| 1K-10K users | Implement query optimization. Add database indexing strategy. Consider CQRS for reports. |
-| 10K+ users | Separate read/write databases (CQRS). Consider microservices decomposition. |
+| Quy mô | Điều chỉnh kiến trúc |
+|--------|---------------------|
+| 0-100 users | Kiến trúc phân lớp tiêu chuẩn là đủ. Single SQL Server instance. |
+| 100-1K users | Thêm read replicas cho báo cáo. Cân nhắc caching dữ liệu thường xuyên truy cập. |
+| 1K-10K users | Triển khai tối ưu hóa query. Thêm chiến lược database indexing. Cân nhắc CQRS cho báo cáo. |
+| 10K+ users | Tách biệt read/write databases (CQRS). Cân nhắc phân rã microservices. |
 
-### Scaling Priorities
+### Ưu tiên Mở Rộng
 
-1. **First bottleneck:** Database queries (N+1, missing indexes)
-   - Fix: Add AsNoTracking(), proper includes, database indexes
+1. **Bottle neck đầu tiên:** Database queries (N+1, missing indexes)
+   - Sửa: Thêm AsNoTracking(), includes đúng cách, database indexes
 
-2. **Second bottleneck:** Report generation blocking requests
-   - Fix: Background job processing for large reports, separate report service
+2. **Bottle neck thứ hai:** Report generation blocking requests
+   - Sửa: Background job processing cho large reports, tách report service
 
-## Anti-Patterns
+## Các Anti-Patterns
 
 ### Anti-Pattern 1: Fat Controllers
 
-**What people do:** Put business logic directly in controller actions.
+**Những gì người ta làm:** Đặt business logic trực tiếp trong controller actions.
 
-**Why it's wrong:** Controllers become hard to test, business logic gets duplicated, violates single responsibility.
+**Tại sao sai:** Controllers trở nên khó test, business logic bị trùng lặp, vi phạm single responsibility.
 
-**Do this instead:**
+**Làm thế này thay vì:**
 ```csharp
-// BAD
+// SAI
 public class SalesController : Controller
 {
     public async Task<IActionResult> Create(SaleViewModel model)
@@ -596,7 +596,7 @@ public class SalesController : Controller
     }
 }
 
-// GOOD
+// ĐÚNG
 public class SalesController : Controller
 {
     private readonly ISalesService _salesService;
@@ -614,26 +614,26 @@ public class SalesController : Controller
 
 ### Anti-Pattern 2: Repository Over-Engineering
 
-**What people do:** Create repository for every entity with full CRUD when EF Core is sufficient.
+**Những gì người ta làm:** Tạo repository cho mọi entity với full CRUD khi EF Core là đủ.
 
-**Why it's wrong:** Adds complexity without benefit; EF Core IS a repository.
+**Tại sao sai:** Thêm complexity không có lợi ích; EF Core BẢN THÂN nó là một repository.
 
-**Do this instead:** Use generic repository only if you need:
-- Swappable data sources (EF Core ↔ MongoDB)
-- Testability with in-memory data
-- Complex query abstraction beyond IQueryable
+**Làm thế này thay vì:** Chỉ sử dụng generic repository nếu bạn cần:
+- Thay đổi được data sources (EF Core ↔ MongoDB)
+- Testability với in-memory data
+- Query abstraction phức tạp vượt quá IQueryable
 
-For simple CRUD, use DbContext directly in services.
+Cho simple CRUD, sử dụng DbContext trực tiếp trong services.
 
 ### Anti-Pattern 3: Anemic Domain Model
 
-**What people do:** Entities are just data containers with no behavior.
+**Những gì người ta làm:** Entities chỉ là data containers không có behavior.
 
-**Why it's wrong:** Business logic scattered in services, invariants not enforced, anemic domain.
+**Tại sao sai:** Business logic phân tán trong services, invariants không được thực thi, anemic domain.
 
-**Do this instead:**
+**Làm thế này thay vì:**
 ```csharp
-// BAD - Anemic
+// SAI - Anemic
 public class Sale
 {
     public int Id { get; set; }
@@ -650,7 +650,7 @@ public class SaleService
     }
 }
 
-// GOOD - Rich Domain
+// ĐÚNG - Rich Domain
 public class Sale
 {
     public SaleStatus Status { get; private set; }
@@ -667,39 +667,39 @@ public class Sale
 
 ### Anti-Pattern 4: Crystal Reports Direct Integration Attempt
 
-**What people do:** Try to add Crystal Reports NuGet package directly to .NET Core project.
+**Những gì người ta làm:** Cố thêm Crystal Reports NuGet package trực tiếp vào .NET Core project.
 
-**Why it's wrong:** Crystal Reports SDK is not compatible with .NET Core. Will cause runtime errors or missing dependencies.
+**Tại sao sai:** Crystal Reports SDK không tương thích với .NET Core. Sẽ gây runtime errors hoặc missing dependencies.
 
-**Do this instead:** Use the proxy architecture (separate .NET Framework service) or migrate to alternatives like:
+**Làm thế này thay vì:** Sử dụng kiến trúc proxy (separate .NET Framework service) hoặc chuyển sang alternatives như:
 - DevExpress Reporting (native .NET Core support)
 - Stimulsoft Reports
 - SQL Server Reporting Services (SSRS) via web API
 - RDLC Reports
 
-## Integration Points
+## Các Điểm Tích Hợp
 
-### External Services
+### Các Dịch Vụ Bên Ngoài
 
-| Service | Integration Pattern | Notes |
-|---------|---------------------|-------|
+| Dịch vụ | Mẫu Tích Hợp | Ghi chú |
+|---------|--------------|---------|
 | Crystal Reports | HTTP API Proxy | Separate .NET Framework 4.x service |
-| SMS Gateway | REST API Client | For service status notifications |
-| Payment Gateway | REST API + Webhooks | For payment processing |
-| Printer | System Print API | Direct printing for receipts/reports |
+| SMS Gateway | REST API Client | Cho thông báo trạng thái dịch vụ |
+| Payment Gateway | REST API + Webhooks | Cho xử lý thanh toán |
+| Printer | System Print API | In trực tiếp hóa đơn/báo cáo |
 
-### Internal Boundaries
+### Các Ranh Giới Nội Bộ
 
-| Boundary | Communication | Notes |
-|----------|---------------|-------|
-| Controller → Service | Dependency Injection | Controllers get service via constructor |
-| Service → Repository | Dependency Injection | Services use IUnitOfWork |
-| MVC → Reports API | HTTP Client | Report generation happens in separate service |
-| Domain Events | In-process events | For cross-aggregate communication |
+| Ranh giới | Giao tiếp | Ghi chú |
+|-----------|-----------|---------|
+| Controller → Service | Dependency Injection | Controllers nhận service qua constructor |
+| Service → Repository | Dependency Injection | Services sử dụng IUnitOfWork |
+| MVC → Reports API | HTTP Client | Tạo báo cáo xảy ra trong service riêng |
+| Domain Events | In-process events | Cho cross-aggregate communication |
 
-## Vietnamese Business Context Considerations
+## Cân Nhắc Bối Cảnh Nghiệp Vụ Việt Nam
 
-### Multi-Currency Support
+### Hỗ Trợ Đa Tiền Tệ
 ```csharp
 public class Money
 {
@@ -711,18 +711,18 @@ public class Money
 }
 ```
 
-### Vietnamese Tax (VAT)
+### Thuế Việt Nam (VAT)
 ```csharp
 public class Invoice
 {
     public decimal SubTotal { get; }
-    public decimal VatRate { get; } // Typically 0.08 for 8% VAT
+    public decimal VatRate { get; } // Thường là 0.08 cho VAT 8%
     public decimal VatAmount => SubTotal * VatRate;
     public decimal Total => SubTotal + VatAmount;
 }
 ```
 
-### Vietnamese Phone Number Validation
+### Validation Số Điện Thoại Việt Nam
 ```csharp
 public record PhoneNumber
 {
@@ -736,13 +736,13 @@ public record PhoneNumber
     
     private static bool IsValidVietnamesePhone(string phone)
     {
-        // 10-digit numbers starting with 0, or 11-digit starting with +84
+        // Số 10 chữ số bắt đầu bằng 0, hoặc 11 chữ số bắt đầu bằng +84
         return Regex.IsMatch(phone, @"^(0\d{9}|84\d{9,10})$");
     }
 }
 ```
 
-## Sources
+## Nguồn
 
 - **ASP.NET Core MVC Architecture:** [C# Corner - Layered Architecture in .NET Core](https://www.c-sharpcorner.com/article/layered-architecture-in-net-core-a-practical-guide/)
 - **Repository + Unit of Work:** [C# Corner - Unit of Work Pattern in ASP.NET Core](https://www.c-sharpcorner.com/article/implementing-unit-of-work-and-repository-pattern-in-asp-net-core-with-ef-core-fo/)
@@ -752,5 +752,5 @@ public record PhoneNumber
 - **DDD Modelling:** [Dan Does Code - DDD Modelling Aggregates vs Entities](https://www.dandoescode.com/blog/ddd-modelling-aggregates-vs-entities)
 
 ---
-*Architecture research for: PhoneShop - Mobile Phone Sales Management*
-*Researched: March 26, 2026*
+*Architecture research cho: PhoneShop - Hệ thống Quản lý Bán hàng Điện thoại Di động*
+*Nghiên cứu: 26 tháng 3, 2026*

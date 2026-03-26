@@ -1,277 +1,278 @@
-# Project Research Summary
+# Tóm Tắt Nghiên Cứu Dự Án
 
-**Project:** PhoneShop
-**Domain:** Vietnamese Mobile Phone Retail POS + Inventory + Reporting System
-**Researched:** 2026-03-26
-**Confidence:** MEDIUM-HIGH
-
----
-
-## Executive Summary
-
-PhoneShop is a Vietnamese mobile phone retail management system combining POS, inventory, IMEI tracking, warranty/repair services, and Crystal Reports-based reporting. Expert-built systems in this domain use layered ASP.NET Core architecture with tight inventory-transaction coordination, first-class IMEI tracking for serialized products, and Vietnamese-specific localization (VND currency formatting, e-invoice compliance under Decree 70/2025).
-
-**CRITICAL FINDING: Crystal Reports does NOT support .NET Core.** SAP Crystal Reports uses COM components incompatible with .NET Core/.NET 5+. This is a hard constraint with no planned fix. The project must either: (1) use FastReport.OpenSource as a free replacement and rewrite reports, (2) maintain a separate .NET Framework 4.8 service as a proxy for Crystal Reports, or (3) use CrystalReportsRunner (Windows-only bridge). **Decision on reporting strategy is required before Phase 5 begins.**
-
-The recommended approach: ASP.NET Core 9 MVC with EF Core 9, SQL Server 2019+, layered architecture (Controllers → Services → Repositories → DbContext), and FastReport.OpenSource for new development. Key risks include non-atomic inventory deduction causing overselling, IMEI tracking errors, and Vietnamese e-invoice compliance—each addressable through proper transaction design and Phase 4 compliance work.
+**Dự án:** PhoneShop
+**Lĩnh vực:** Hệ Thống POS Bán Lẻ Điện Thoại Di Động Việt Nam + Quản Lý Kho + Báo Cáo
+**Nghiên cứu:** 26-03-2026
+**Độ tin cậy:** TRUNG BÌNH-CAO
 
 ---
 
-## Key Findings
+## Tóm Tắt Điều Hành
 
-### Recommended Stack
+PhoneShop là hệ thống quản lý bán lẻ điện thoại di động Việt Nam kết hợp POS, quản lý kho, theo dõi IMEI, dịch vụ bảo hành/sửa chữa và báo cáo dựa trên Crystal Reports. Các hệ thống được chuyên gia xây dựng trong lĩnh vực này sử dụng kiến trúc phân lớp ASP.NET Core với sự phối hợp chặt chẽ giữa kho hàng-giao dịch, theo dõi IMEI hạng nhất cho các sản phẩm được serial hóa, và bản địa hóa dành riêng cho Việt Nam (định dạng tiền tệ VND, tuân thủ hóa đơn điện tử theo Nghị định 70/2025).
 
-**Summary:** Modern .NET 9 stack with SQL Server, EF Core for data access, and FastReport.OpenSource for reporting (not Crystal Reports). Layered architecture keeps controllers thin and business logic in services.
+**PHÁT HIỆN QUAN TRỌNG: Crystal Reports KHÔNG hỗ trợ .NET Core.** SAP Crystal Reports sử dụng các thành phần COM không tương thích với .NET Core/.NET 5+. Đây là ràng buộc cứng không có kế hoạch sửa chữa. Dự án phải: (1) sử dụng FastReport.OpenSource thay thế miễn phí và viết lại báo cáo, (2) duy trì dịch vụ .NET Framework 4.8 riêng biệt làm proxy cho Crystal Reports, hoặc (3) sử dụng CrystalReportsRunner (cầu nối chỉ Windows). **Quyết định về chiến lược báo cáo là bắt buộc trước khi Phase 5 bắt đầu.**
 
-**Core technologies:**
-- **ASP.NET Core 9.0** — Already in use; long-term support, modern .NET
-- **Entity Framework Core 9.0** — Native SQL Server support, code-first migrations, temporal tables
-- **SQL Server 2019+** — Existing infrastructure, ACID compliance for financial POS data
-- **FastReport.OpenSource** — Free, actively maintained, .NET Core compatible (REPLACES Crystal Reports)
-- **Bootstrap 5.x** — Built-in scaffolding, responsive UI
-- **FluentValidation + Serilog** — Input validation and structured logging
-
-**Supporting libraries:**
-- AutoMapper 13.x — DTO to Entity conversions
-- Microsoft.Extensions.Caching.SqlServer — Output caching for performance
-
-**Crystal Reports Decision Required:**
-| Option | Effort | Cost | Notes |
-|--------|--------|------|-------|
-| FastReport.OpenSource | Medium | Free | Best long-term path; rewrite reports |
-| SSRS2.NETCore | Low | Paid | 100% RDLC compatibility |
-| CrystalReportsRunner | Low | Free (limited) | Windows-only; external process |
+Cách tiếp cận được khuyến nghị: ASP.NET Core 9 MVC với EF Core 9, SQL Server 2019+, kiến trúc phân lớp (Controllers → Services → Repositories → DbContext), và FastReport.OpenSource cho phát triển mới. Các rủi ro chính bao gồm khấu trừ kho không nguyên tử gây bán quá, lỗi theo dõi IMEI, và tuân thủ hóa đơn điện tử Việt Nam—mỗi cái có thể được giải quyết thông qua thiết kế giao dịch đúng cách và công việc tuân thủ Phase 4.
 
 ---
 
-### Expected Features
+## Kết Quả Chính
 
-**Must have (table stakes):**
-- **User Authentication** — Role-based access (owner/admin vs. staff), staff accountability critical for Vietnamese phone retail
-- **Product Catalog** — Phones (IMEI-tracked) and accessories (quantity-tracked); brand, model, color, storage, RAM, supplier, cost, price
-- **Import/Purchase Management** — Supplier orders, incoming inventory, IMEI assignment on import
-- **Retail Sales** — Quick checkout, IMEI selection for phones, cash payment, receipt printing
-- **Wholesale Sales** — B2B pricing, bulk quantities, business customer selection
-- **Inventory Tracking** — Real-time stock levels, automatic deduction, low stock visibility
-- **Basic Reporting** — Sales summaries (day/period), inventory status, revenue reports
+### Ngăn Xếp Đề Xuất
 
-**Should have (competitive differentiation):**
-- **IMEI-Level Phone Tracking** — First-class device tracking from import → sale → warranty. Scan IMEI at checkout, link to customer for warranty claims. Critical differentiator vs. general POS systems.
-- **Employee Commission Tracking** — Sales attribution per employee, configurable commission rules. Common in Vietnamese phone stores.
-- **Cost & Profit Tracking** — Landing costs (freight, duties), margin calculation per transaction
+**Tóm tắt:** Ngăn xếp .NET 9 hiện đại với SQL Server, EF Core cho truy cập dữ liệu, và FastReport.OpenSource cho báo cáo (không phải Crystal Reports). Kiến trúc phân lớp giữ controllers mỏng và logic nghiệp vụ trong services.
 
-**Defer to v2+:**
-- **Repair/Service Management** — Job tickets, technician assignment, parts tracking (HIGH complexity)
-- **Customer Loyalty Programs** — Adds complexity to every transaction
-- **Multi-Store Support** — Requires significant architectural changes
-- **Payment Gateway Integration** — PCI compliance, VNPay/MoMo/ZaloPay as future phase
+**Công nghệ cốt lõi:**
+- **ASP.NET Core 9.0** — Đang sử dụng; hỗ trợ dài hạn, .NET hiện đại
+- **Entity Framework Core 9.0** — Hỗ trợ SQL Server gốc, migrations code-first, bảng tạm thời
+- **SQL Server 2019+** — Cơ sở hạ tầng hiện có, tuân thủ ACID cho dữ liệu POS tài chính
+- **FastReport.OpenSource** — Miễn phí, được duy trì tích cực, tương thích .NET Core (THAY THẾ Crystal Reports)
+- **Bootstrap 5.x** — Tạo sẵn, UI đáp ứng
+- **FluentValidation + Serilog** — Xác thực đầu vào và ghi log có cấu trúc
 
-**Feature Dependencies:**
-- Sales → Product Catalog + Inventory (tightly coupled, must develop together)
-- IMEI Tracking enhances Sales + Inventory (optional for accessories)
-- Employee tracking requires Authentication (for commission attribution)
+**Thư viện hỗ trợ:**
+- AutoMapper 13.x — Chuyển đổi DTO sang Entity
+- Microsoft.Extensions.Caching.SqlServer — Bộ nhớ đệm đầu ra để cải thiện hiệu suất
+
+**Quyết định Crystal Reports bắt buộc:**
+| Tùy chọn | Công sức | Chi phí | Ghi chú |
+|----------|---------|---------|---------|
+| FastReport.OpenSource | Trung bình | Miễn phí | Con đường tốt nhất dài hạn; viết lại báo cáo |
+| SSRS2.NETCore | Thấp | Trả phí | Tương thích 100% RDLC |
+| CrystalReportsRunner | Thấp | Miễn phí (giới hạn) | Chỉ Windows; tiến trình bên ngoài |
 
 ---
 
-### Architecture Approach
+### Tính Năng Mong Đợi
 
-**Recommended:** Layered Architecture with MVC pattern (Controllers thin, business logic in Services), Repository + Unit of Work for data access abstraction, and DDD Aggregates for Inventory and Sales (enforces transactional boundaries).
+**Phải có (tiêu chuẩn cơ bản):**
+- **Xác thực người dùng** — Truy cập dựa trên vai trò (chủ sở hữu/quản trị vs. nhân viên), trách nhiệm nhân viên quan trọng cho bán lẻ điện thoại Việt Nam
+- **Danh mục sản phẩm** — Điện thoại (theo dõi IMEI) và phụ kiện (theo dõi số lượng); thương hiệu, model, màu sắc, bộ nhớ, RAM, nhà cung cấp, giá vốn, giá bán
+- **Quản lý nhập hàng/mua hàng** — Đơn đặt hàng nhà cung cấp, nhập kho, gán IMEI khi nhập
+- **Bán lẻ** — Thanh toán nhanh, chọn IMEI cho điện thoại, thanh toán tiền mặt, in biên nhận
+- **Bán buôn** — Giá B2B, số lượng lớn, chọn khách hàng doanh nghiệp
+- **Theo dõi kho** — Mức tồn kho thời gian thực, khấu trừ tự động, hiển thị kho thấp
+- **Báo cáo cơ bản** — Tóm tắt bán hàng (ngày/kỳ), trạng thái kho, báo cáo doanh thu
 
-**Major components:**
+**Nên có (khác biệt cạnh tranh):**
+- **Theo dõi điện thoại cấp độ IMEI** — Theo dõi thiết bị hạng nhất từ nhập → bán → bảo hành. Quét IMEI tại thanh toán, liên kết với khách hàng để yêu cầu bảo hành. Khác biệt quan trọng so với hệ thống POS chung.
+- **Theo dõi hoa hồng nhân viên** — Gán doanh số theo nhân viên, quy tắc hoa hồng có thể cấu hình. Phổ biến trong cửa hàng điện thoại Việt Nam.
+- **Theo dõi chi phí & lợi nhuận** — Chi phí đến (vận chuyển, thuế), tính biên lợi nhuận mỗi giao dịch
+
+**Hoãn sang v2+:**
+- **Quản lý sửa chữa/dịch vụ** — Phiếu công việc, gán kỹ thuật, theo dõi phụ tùng (Độ phức tạp CAO)
+- **Chương trình khách hàng thân thiết** — Làm phức tạp mọi giao dịch
+- **Hỗ trợ đa cửa hàng** — Yêu cầu thay đổi kiến trúc đáng kể
+- **Tích hợp cổng thanh toán** — Tuân thủ PCI, VNPay/MoMo/ZaloPay như phase tương lai
+
+**Phụ thuộc tính năng:**
+- Bán hàng → Danh mục sản phẩm + Kho (liên kết chặt chẽ, phải phát triển cùng nhau)
+- Theo dõi IMEI tăng cường Bán hàng + Kho (tùy chọn cho phụ kiện)
+- Theo dõi nhân viên yêu cầu Xác thực (để gán hoa hồng)
+
+---
+
+### Cách Tiếp Cận Kiến Trúc
+
+**Khuyến nghị:** Kiến trúc phân lớp với mẫu MVC (Controllers mỏng, logic nghiệp vụ trong Services), Repository + Unit of Work cho trừu tượng truy cập dữ liệu, và DDD Aggregates cho Kho và Bán hàng (thực thi ranh giới giao dịch).
+
+**Các thành phần chính:**
 1. **Presentation Layer** — ASP.NET Core MVC Controllers + Razor Views + ViewModels
-2. **Service Layer** — Application Services (business logic, transaction management)
+2. **Service Layer** — Application Services (logic nghiệp vụ, quản lý giao dịch)
 3. **Data Access Layer** — Repositories + Unit of Work + EF Core DbContext
-4. **Domain Layer** — Entities, Value Objects (Money, PhoneNumber for vi-VN), Aggregates
-5. **Report Service** — FastReport.OpenSource (or Crystal Reports Proxy if keeping .rpt files)
+4. **Domain Layer** — Entities, Value Objects (Money, PhoneNumber cho vi-VN), Aggregates
+5. **Report Service** — FastReport.OpenSource (hoặc Crystal Reports Proxy nếu giữ .rpt files)
 
-**Key architectural patterns:**
-- Concurrency control via `[Timestamp]`/`IsRowVersion()` for multi-user inventory updates
-- Explicit transactions for sales affecting inventory
-- Stock reservation pattern: hold stock on cart add, commit/deduct on payment
+**Các mẫu kiến trúc chính:**
+- Kiểm soát đồng thời qua `[Timestamp]`/`IsRowVersion()` cho cập nhật kho đa người dùng
+- Giao dịch rõ ràng cho bán hàng ảnh hưởng đến kho
+- Mẫu đặt trước kho: giữ kho khi thêm vào giỏ, xác nhận/trừ khi thanh toán
 
-**Crystal Reports Proxy Architecture** (if keeping existing .rpt files):
+**Kiến trúc Crystal Reports Proxy** (nếu giữ .rpt files hiện có):
 ```
 PhoneShop.Web (.NET 9) → HTTP → PhoneShop.Reports.API (.NET Framework 4.8) → Crystal Reports Engine → PDF Export
 ```
 
 ---
 
-### Critical Pitfalls
+### Các Cạm Bẫy Quan Trọng
 
-1. **IMEI/Serial Number Tracking Errors** — Duplicate IMEIs causing inventory inaccuracy, sold IMEIs remaining "in stock"
-   - **Avoid:** Unique database constraint, barcode scanning (never manual entry), IMEI format validation (15 digits, Luhn checksum), atomic transaction for sale + stock deduction
+1. **Lỗi theo dõi số IMEI/Serial** — IMEI trùng lặp gây không chính xác kho, IMEI đã bán vẫn "còn kho"
+   - **Tránh:** Ràng buộc cơ sở dữ liệu duy nhất, quét mã vạch (không bao giờ nhập thủ công), xác thực định dạng IMEI (15 chữ số, tổng kiểm Luhn), giao dịch nguyên tử cho bán + khấu trừ kho
 
-2. **Non-Atomic Inventory Deduction** — Overselling, race conditions during concurrent checkout
-   - **Avoid:** Database transactions atomically create order + deduct inventory, pessimistic locking (`SELECT ... WITH UPDLOCK`), RowVersion for optimistic concurrency detection, stock reservation pattern
+2. **Khấu trừ kho không nguyên tử** — Bán quá, điều kiện chạy đua trong thanh toán đồng thời
+   - **Tránh:** Giao dịch cơ sở dữ liệu nguyên tử tạo đơn + khấu trừ kho, khóa bi quan (`SELECT ... WITH UPDLOCK`), RowVersion cho phát hiện đồng thời tối ưu, mẫu đặt trước kho
 
-3. **Vietnamese E-Invoice Non-Compliance** — Failure to transmit to GDT, incorrect format under Decree 70/2025/ND-CP
-   - **Avoid:** Research GDT e-invoice API requirements, validate invoice format against Decree 70/2025 + Circular 32/2025, include tax authority QR codes, VAT deduction method (price excl. VAT, rate, amount, total)
+3. **Không tuân thủ hóa đơn điện tử Việt Nam** — Không truyền đến GDT, định dạng không đúng theo Nghị định 70/2025/NĐ-CP
+   - **Tránh:** Nghiên cứu yêu cầu API hóa đơn điện tử GDT, xác thực định dạng hóa đơn theo Nghị định 70/2025 + Thông tư 32/2025, bao gồm mã/c QR cơ quan thuế, phương pháp khấu trừ VAT
 
-4. **Currency Formatting for VND** — `$1,234,567` instead of `1.234.567 ₫`, decimal precision loss
-   - **Avoid:** Always use `decimal(19,4)` in SQL Server, never `float/double`, use `CultureInfo.GetCultureInfo("vi-VN")` for display, VND has 0 decimal places
+4. **Định dạng tiền tệ cho VND** — `$1,234,567` thay vì `1.234.567 ₫`, mất độ chính xác thập phân
+   - **Tránh:** Luôn sử dụng `decimal(19,4)` trong SQL Server, không bao giờ `float/double`, sử dụng `CultureInfo.GetCultureInfo("vi-VN")` để hiển thị, VND có 0 chữ số thập phân
 
-5. **Crystal Reports Integration with ASP.NET Core 9** — Runtime crashes, 32/64-bit conflicts, SAP has no .NET Core support planned
-   - **Avoid:** Use .NET Framework 4.8 for Crystal Reports hosting, or migrate to FastReport.OpenSource, or use CrystalReportsRunner as Windows-only bridge
+5. **Tích hợp Crystal Reports với ASP.NET Core 9** — Sự cố runtime, xung đột 32/64-bit, SAP không có hỗ trợ .NET Core
+   - **Tránh:** Sử dụng .NET Framework 4.8 để host Crystal Reports, hoặc di chuyển sang FastReport.OpenSource, hoặc sử dụng CrystalReportsRunner như cầu nối chỉ Windows
 
-6. **Database Schema for Retail** — Storing calculated totals, price changes affecting historical records, missing audit trails
-   - **Avoid:** Store line item price snapshots, calculate totals from line items, add `CreatedAt/UpdatedAt/CreatedBy` to all tables, create `InventoryMovement` audit table
-
----
-
-## Implications for Roadmap
-
-Based on research, the natural phase structure follows the feature dependencies discovered:
-
-### Phase 1: Foundation & Authentication
-**Rationale:** All other features depend on user authentication for staff accountability and employee tracking. Database schema foundation prevents costly refactoring later.
-
-**Delivers:**
-- User authentication with role-based access (owner/admin/staff)
-- Database schema design (Products, Stock, Import, Sale, Customer tables)
-- Vietnamese culture configuration (vi-VN for VND currency, DD/MM/yyyy dates)
-- EF Core migrations with concurrency control ([Timestamp] columns)
-
-**Implements:** MVC pattern, Repository + Unit of Work structure
-
-**Avoids:** Database schema pitfalls, currency formatting issues, anemic domain model
-
-**Research Flag:** None — standard patterns, well-documented
+6. **Lược đồ cơ sở dữ liệu cho bán lẻ** — Lưu tổng tính toán, thay đổi giá ảnh hưởng bản ghi lịch sử, thiếu nhật ký kiểm toán
+   - **Tránh:** Lưu snapshot giá mặt hàng, tính tổng từ các mặt hàng, thêm `CreatedAt/UpdatedAt/CreatedBy` vào tất cả các bảng, tạo bảng kiểm toán `InventoryMovement`
 
 ---
 
-### Phase 2: Inventory & IMEI Management
-**Rationale:** Core to all sales operations. IMEI tracking must be built right—duplicate prevention and atomic operations are critical for phone retail.
+## Hàm Ý cho Lộ Trình
 
-**Delivers:**
-- Product catalog management (phones with IMEI, accessories with quantity)
-- Import/purchase management with IMEI assignment
-- Inventory tracking with real-time stock levels
-- IMEI validation (format check, duplicate prevention)
-- Audit trail for all inventory movements
+Dựa trên nghiên cứu, cấu trúc phase tự nhiên theo các phụ thuộc tính năng đã khám phá:
 
-**Uses:** EF Core with pessimistic locking, unique constraints
+### Phase 1: Nền Tảng & Xác Thực
+**Lý do:** Tất cả các tính năng khác phụ thuộc vào xác thực người dùng để trách nhiệm nhân viên và theo dõi nhân viên. Thiết kế lược đồ cơ sở dữ liệu ngăn refactoring tốn kém sau này.
 
-**Avoids:** IMEI tracking errors (Phase 2), non-atomic inventory deduction (handled here for Phase 3)
+**Cung cấp:**
+- Xác thực người dùng với kiểm soát truy cập dựa trên vai trò (chủ sở hữu/quản trị/nhân viên)
+- Thiết kế lược đồ cơ sở dữ liệu (Products, Stock, Import, Sale, Customer tables)
+- Cấu hình văn hóa Việt Nam (vi-VN cho tiền tệ VND, ngày DD/MM/yyyy)
+- EF Core migrations với kiểm soát đồng thời (cột [Timestamp])
 
-**Research Flag:** None — established patterns from POS industry research
+**Thực hiện:** Mẫu MVC, cấu trúc Repository + Unit of Work
 
----
+**Tránh:** Các cạm bẫy lược đồ cơ sở dữ liệu, vấn đề định dạng tiền tệ, mô hình miền nghèo
 
-### Phase 3: POS & Sales Operations
-**Rationale:** Sales require both Product Catalog + Inventory (tight coupling). Must implement atomic transactions—sale creation + inventory deduction in single transaction.
-
-**Delivers:**
-- Retail sales checkout with IMEI selection
-- Wholesale sales with B2B pricing
-- Cash payment handling with change calculation
-- Returns handling (restore inventory, link to original sale)
-- Stock reservation during checkout (commit on payment)
-
-**Uses:** Transaction management, concurrency control from Phase 1-2
-
-**Avoids:** Non-atomic inventory deduction (critical), overselling during concurrent sales
-
-**Research Flag:** None — standard POS patterns
+**Cờ nghiên cứu:** Không — mẫu tiêu chuẩn, được ghi chép rõ ràng
 
 ---
 
-### Phase 4: Billing & Compliance
-**Rationale:** Vietnamese e-invoice compliance under Decree 70/2025 is regulatory requirement. Must be addressed before production use.
+### Phase 2: Kho Hàng & Quản Lý IMEI
+**Lý do:** Cốt lõi cho tất cả hoạt động bán hàng. Theo dõi IMEI phải được xây dựng đúng—ngăn chặn trùng lặp và hoạt động nguyên tử rất quan trọng cho bán lẻ điện thoại.
 
-**Delivers:**
-- Invoice generation per Decree 70/2025 requirements
-- VAT calculations (8% standard rate)
-- Tax authority code/QR code generation
-- Revenue reports by day/month/year
-- Customer management (basic profiles for B2B)
+**Cung cấp:**
+- Quản lý danh mục sản phẩm (điện thoại với IMEI, phụ kiện với số lượng)
+- Quản lý nhập hàng/mua hàng với gán IMEI
+- Theo dõi kho với mức tồn kho thời gian thực
+- Xác thực IMEI (kiểm tra định dạng, ngăn chặn trùng lặp)
+- Nhật ký kiểm toán cho tất cả chuyển động kho
 
-**Uses:** Vietnam-specific business logic (VAT, e-invoice format)
+**Sử dụng:** EF Core với khóa bi quan, ràng buộc duy nhất
 
-**Avoids:** Vietnamese e-invoice non-compliance pitfall
+**Tránh:** Lỗi theo dõi IMEI (Phase 2), khấu trừ kho không nguyên tử (xử lý ở đây cho Phase 3)
 
-**Research Flag:** **Phase 4 needs deeper research** — Vietnamese e-invoice API integration specifics, GDT portal requirements, compliance verification steps
-
----
-
-### Phase 5: Reporting & Polish
-**Rationale:** Final phase after core transactional features stable. Reporting decision (FastReport vs. Crystal Proxy) must be made before this phase.
-
-**Delivers:**
-- Receipt printing (FastReport template or Crystal Proxy)
-- Revenue reports with print/export capability
-- Sales by employee reports (commission tracking)
-- Cost & profit tracking reports
-
-**Uses:** FastReport.OpenSource OR Crystal Reports Proxy architecture
-
-**Avoids:** Crystal Reports integration pitfalls (proper architecture decision in Phase 1)
-
-**Research Flag:** **Phase 5 needs deeper research** — FastReport template migration patterns OR Crystal Proxy deployment (if keeping .rpt files)
+**Cờ nghiên cứu:** Không — mẫu được thiết lập từ nghiên cứu ngành POS
 
 ---
 
-### Phase Ordering Rationale
+### Phase 3: POS & Hoạt Động Bán Hàng
+**Lý do:** Bán hàng yêu cầu cả Danh mục sản phẩm + Kho (kết hợp chặt chẽ). Phải thực hiện giao dịch nguyên tử—tạo đơn bán + khấu trừ kho trong một giao dịch.
 
-1. **Foundation → Inventory → Sales** follows natural dependency chain (Authentication → Products → Transactions)
-2. **Inventory before Sales** because IMEI tracking and stock management are prerequisites for POS checkout
-3. **Sales before Reporting** because reports aggregate transactional data—clean transaction recording enables all reporting
-4. **Billing/Compliance after Sales** because invoices are generated from sales transactions
-5. **Reporting last** because it depends on all prior phases and the Crystal Reports decision
+**Cung cấp:**
+- Thanh toán bán lẻ với chọn IMEI
+- Bán buôn với giá B2B
+- Xử lý thanh toán tiền mặt với tính tiền thừa
+- Xử lý đổi trả (khôi phục kho, liên kết với đơn ban đầu)
+- Đặt trước kho trong thanh toán (xác nhận khi thanh toán)
 
----
+**Sử dụng:** Quản lý giao dịch, kiểm soát đồng thời từ Phase 1-2
 
-### Research Flags
+**Tránh:** Khấu trừ kho không nguyên tử (quan trọng), bán quá trong bán hàng đồng thời
 
-**Needs `/gsd-research-phase` during planning:**
-- **Phase 4 (Billing/Compliance):** Vietnamese e-invoice API integration, GDT portal requirements, Decree 70/2025 technical specs
-- **Phase 5 (Reporting):** FastReport template migration OR Crystal Proxy architecture details
-
-**Standard patterns (skip research-phase):**
-- **Phase 1:** Standard ASP.NET Core + EF Core patterns
-- **Phase 2:** IMEI tracking well-documented in phone POS domain
-- **Phase 3:** Standard POS/Sales transaction patterns
+**Cờ nghiên cứu:** Không — mẫu POS/Bán hàng tiêu chuẩn
 
 ---
 
-## Confidence Assessment
+### Phase 4: Hóa Đơn & Tuân Thủ
+**Lý do:** Tuân thủ hóa đơn điện tử Việt Nam theo Nghị định 70/2025 là yêu cầu pháp lý. Phải được giải quyết trước khi sử dụng sản xuất.
 
-| Area | Confidence | Notes |
-|------|------------|-------|
-| Stack | HIGH | Official Microsoft docs + verified .NET 9 compatibility; Crystal Reports incompatibility confirmed via multiple sources |
-| Features | MEDIUM | Market research from Vietnamese POS systems (KiotViet, iBOS, Cellivo); some features inferred from requirements |
-| Architecture | MEDIUM-HIGH | Standard layered patterns well-documented; Crystal Proxy architecture less common |
-| Pitfalls | MEDIUM-HIGH | IMEI/inventory/concurrency pitfalls from retail domain expertise; Vietnamese e-invoice requirements from official decrees |
+**Cung cấp:**
+- Tạo hóa đơn theo yêu cầu Nghị định 70/2025
+- Tính VAT (8% thuế suất tiêu chuẩn)
+- Tạo mã/c QR cơ quan thuế
+- Báo cáo doanh thu theo ngày/tháng/năm
+- Quản lý khách hàng (hồ sơ cơ bản cho B2B)
 
-**Overall confidence:** MEDIUM-HIGH
+**Sử dụng:** Logic nghiệp vụ dành riêng cho Việt Nam (VAT, định dạng hóa đơn điện tử)
 
-### Gaps to Address
+**Tránh:** Cạm bẫy không tuân thủ hóa đơn điện tử Việt Nam
 
-- **Crystal Reports Decision:** Existing .rpt files? Migration effort acceptable? Decision required before Phase 5
-- **Vietnamese E-Invoice API:** GDT portal integration specifics need verification with actual API documentation
-- **IMEI Blacklist Checking:** Carrier database integration not researched — may be external dependency
-- **Repair/Service Workflow:** Complex domain (job tickets, technicians, parts) — simplified v1 deferral recommended
+**Cờ nghiên cứu:** **Phase 4 cần nghiên cứu sâu hơn** — chi tiết tích hợp API hóa đơn điện tử Việt Nam, yêu cầu cổng GDT, các bước xác minh tuân thủ
 
 ---
 
-## Sources
+### Phase 5: Báo Cáo & Hoàn Thiện
+**Lý do:** Phase cuối cùng sau khi các tính năng giao dịch cốt lõi ổn định. Quyết định báo cáo (FastReport vs. Crystal Proxy) phải được thực hiện trước phase này.
 
-### Primary (HIGH confidence)
-- [Microsoft EF Core 9 Documentation](https://learn.microsoft.com/en-us/ef/core/) — Entity Framework Core patterns, query optimization
-- [Crystal Reports .NET Core Limitation - Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/480438/asp-net-core-crystal-reports-integration) — Official confirmation of incompatibility
-- [Vietnam E-Invoicing Decree 70/2025](https://www.vatcalc.com/vietnam/vietnam-e-invoicing-updates-june-2025/) — Regulatory requirements
-- [Vietnam E-Invoice Circular 32/2025](https://en.expertis.vn/kb/kb-thue/thong-tu-32-2025-tt-btc) — Technical specifications
+**Cung cấp:**
+- In biên nhận (mẫu FastReport hoặc Crystal Proxy)
+- Báo cáo doanh thu với khả năng in/xuất
+- Báo cáo bán hàng theo nhân viên (theo dõi hoa hồng)
+- Báo cáo theo dõi chi phí & lợi nhuận
 
-### Secondary (MEDIUM confidence)
-- [FastReport Open Source](https://fastreports.github.io/FastReport/) — Free .NET Core alternative
-- [CrystalReportsRunner GitHub](https://github.com/gerardo-lijs/CrystalReportsRunner) — .NET Core bridge solution
-- [iBOS - Top 15+ POS Software in Vietnam](https://ibos.io/top-15-pos-software-in-vietnam/) — Market feature analysis
-- [CellSmart POS - IMEI Tracking](https://www.cellsmartpos.com/blog/imei-tracking-inventory-management-software) — Phone retail best practices
-- [FluentPOS - Modular POS Architecture](https://github.com/chhinsras/fluentpos) — Reference architecture
+**Sử dụng:** FastReport.OpenSource HOẶC Kiến trúc Crystal Reports Proxy
 
-### Tertiary (LOW confidence)
-- [SumCloud POS - Mobile Store POS Software](https://www.sumcloudpos.com/mobile-store-pos-software.html) — Feature list, needs verification
-- [6WResearch - Vietnam POS Software Market](https://www.6wresearch.com/industry-report/vietnam-pos-software-market) — Market projections, broad trends
+**Tránh:** Cạm bẫy tích hợp Crystal Reports (quyết định kiến trúc đúng trong Phase 1)
+
+**Cờ nghiên cứu:** **Phase 5 cần nghiên cứu sâu hơn** — mẫu di chuyển FastReport HOẶC chi tiết triển khai Crystal Proxy (nếu giữ .rpt files)
 
 ---
-*Research completed: 2026-03-26*
-*Ready for roadmap: yes*
+
+### Lý Do Sắp Xếp Phase
+
+1. **Nền tảng → Kho → Bán hàng** tuân theo chuỗi phụ thuộc tự nhiên (Xác thực → Sản phẩm → Giao dịch)
+2. **Kho trước Bán hàng** vì theo dõi IMEI và quản lý kho là điều kiện tiên quyết cho thanh toán POS
+3. **Bán hàng trước Báo cáo** vì báo cáo tổng hợp dữ liệu giao dịch—ghi giao dịch sạch cho phép tất cả báo cáo
+4. **Hóa đơn/Tuân thủ sau Bán hàng** vì hóa đơn được tạo từ giao dịch bán hàng
+5. **Báo cáo cuối cùng** vì nó phụ thuộc vào tất cả các phase trước và quyết định Crystal Reports
+
+---
+
+### Cờ Nghiên Cứu
+
+**Cần `/gsd-research-phase` trong quá trình lập kế hoạch:**
+- **Phase 4 (Hóa đơn/Tuân thủ):** Tích hợp API hóa đơn điện tử Việt Nam, yêu cầu cổng GDT, thông số kỹ thuật Nghị định 70/2025
+- **Phase 5 (Báo cáo):** Mẫu di chuyển FastReport HOẶC chi tiết kiến trúc Crystal Proxy
+
+**Mẫu tiêu chuẩn (bỏ qua research-phase):**
+- **Phase 1:** Mẫu ASP.NET Core + EF Core tiêu chuẩn
+- **Phase 2:** Theo dõi IMEI được ghi chép rõ ràng trong ngành POS điện thoại
+- **Phase 3:** Mẫu giao dịch POS/Bán hàng tiêu chuẩn
+
+---
+
+## Đánh Giá Độ Tin Cậy
+
+| Lĩnh vực | Độ tin cậy | Ghi chú |
+|----------|------------|---------|
+| Ngăn xếp | CAO | Tài liệu Microsoft chính thức + xác minh tương thích .NET 9; Không tương thích Crystal Reports được xác nhận qua nhiều nguồn |
+| Tính năng | TRUNG BÌNH | Nghiên cứu thị trường từ hệ thống POS Việt Nam (KiotViet, iBOS, Cellivo); một số tính năng suy luận từ yêu cầu |
+| Kiến trúc | TRUNG BÌNH-CAO | Mẫu phân lớp tiêu chuẩn được ghi chép rõ ràng; Kiến trúc Crystal Proxy ít phổ biến hơn |
+| Cạm bẫy | TRUNG BÌNH-CAO | Cạm bẫy IMEI/kho/đồng thời từ chuyên môn miền bán lẻ; yêu cầu hóa đơn điện tử Việt Nam từ nghị định chính thức |
+
+**Độ tin cậy tổng thể:** TRUNG BÌNH-CAO
+
+### Khoảng trống cần giải quyết
+
+- **Quyết định Crystal Reports:** Có .rpt files hiện có? Công sức di chuyển có thể chấp nhận được? Quyết định bắt buộc trước Phase 5
+- **API hóa đơn điện tử Việt Nam:** Chi tiết tích hợp cổng GDT cần xác minh với tài liệu API thực tế
+- **Kiểm tra danh sách đen IMEI:** Tích hợp cơ sở dữ liệu nhà mạng không được nghiên cứu — có thể là phụ thuộc bên ngoài
+- **Quy trình sửa chữa/dịch vụ:** Miền phức tạp (phiếu công việc, kỹ thuật, phụ tùng) — hoãn v1 đơn giản hóa được khuyến nghị
+
+---
+
+## Nguồn
+
+### Chính (Độ tin cậy CAO)
+- [Microsoft EF Core 9 Documentation](https://learn.microsoft.com/en-us/ef/core/) — Mẫu Entity Framework Core, tối ưu hóa truy vấn
+- [Crystal Reports .NET Core Limitation - Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/480438/asp-net-core-crystal-reports-integration) — Xác nhận chính thức không tương thích
+- [Vietnam E-Invoicing Decree 70/2025](https://www.vatcalc.com/vietnam/vietnam-e-invoicing-updates-june-2025/) — Yêu cầu pháp lý
+- [Vietnam E-Invoice Circular 32/2025](https://en.expertis.vn/kb/kb-thue/thong-tu-32-2025-tt-btc) — Thông số kỹ thuật
+
+### Thứ cấp (Độ tin cậy TRUNG BÌNH)
+- [FastReport Open Source](https://fastreports.github.io/FastReport/) — Thay thế .NET Core miễn phí
+- [CrystalReportsRunner GitHub](https://github.com/gerardo-lijs/CrystalReportsRunner) — Giải pháp cầu nối .NET Core
+- [iBOS - Top 15+ POS Software in Vietnam](https://ibos.io/top-15-pos-software-in-vietnam/) — Phân tích tính năng thị trường
+- [CellSmart POS - IMEI Tracking](https://www.cellsmartpos.com/blog/imei-tracking-inventory-management-software) — Thực hành tốt cho bán lẻ điện thoại
+- [FluentPOS - Modular POS Architecture](https://github.com/chhinsras/fluentpos) — Kiến trúc tham chiếu
+
+### Thứ ba (Độ tin cậy THẤP)
+- [SumCloud POS - Mobile Store POS Software](https://www.sumcloudpos.com/mobile-store-pos-software.html) — Danh sách tính năng, cần xác minh
+- [6WResearch - Vietnam POS Software Market](https://www.6wresearch.com/industry-report/vietnam-pos-software-market) — Dự báo thị trường, xu hướng chung
+
+---
+
+*Nghiên cứu hoàn thành: 26-03-2026*
+*Sẵn sàng cho lộ trình: có*

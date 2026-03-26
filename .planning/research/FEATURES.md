@@ -1,253 +1,253 @@
-# Feature Research
+# Nghiên Cứu Tính Năng
 
-**Domain:** Mobile Phone Retail POS + Inventory + Reporting System
-**Researched:** 2026-03-26
-**Confidence:** MEDIUM
+**Lĩnh vực:** Hệ Thống POS Bán Lẻ Điện Thoại Di Động + Quản Lý Kho + Báo Cáo
+**Nghiên cứu:** 26-03-2026
+**Độ tin cậy:** TRUNG BÌNH
 
-> **Research Note:** Information synthesized from Vietnamese POS market analysis (iBOS, PosApp, KiotViet, Viindoo), specialized phone retail POS systems (Cellivo, CellSmart POS, RepairDesk, GoFinicky MobileShop POS), and global POS feature standards. Vietnamese market-specific insights verified via multiple sources.
-
----
-
-## Feature Landscape
-
-### Table Stakes (Users Expect These)
-
-Features users assume exist. Missing these = product feels incomplete or unusable for Vietnamese phone retail.
-
-| Feature | Why Expected | Complexity | Notes |
-|---------|--------------|------------|-------|
-| **User Authentication** | Secure access control, staff accountability | LOW | Login/logout, password management, role-based access. Critical for tracking employee actions and preventing fraud. |
-| **Product Catalog Management** | Core to all operations | MEDIUM | Support for phones (IMEI-tracked) and accessories (quantity-tracked). Product attributes: brand, model, color, storage, RAM, supplier, cost price, selling price. |
-| **Import/Purchase Management** | Stock replenishment | MEDIUM | Record supplier orders, incoming inventory. Link IMEI numbers to purchase orders. Track landing costs (freight, duties). |
-| **Retail Sales** | Core transaction type | MEDIUM | Quick checkout, IMEI selection for phones, accessory scanning. Print receipts. Link to customer records. |
-| **Wholesale Sales** | Core transaction type | MEDIUM | Separate pricing tiers, bulk quantity support, B2B invoice generation. Often requires different tax treatment. |
-| **Cash Payment Handling** | Primary payment method in Vietnam | LOW | Cash collection, change calculation, end-of-day cash reconciliation. |
-| **Inventory Tracking** | Stock visibility | MEDIUM | Real-time stock levels, automatic deduction on sale. Low stock alerts. Stock adjustment capability. |
-| **Basic Reporting** | Business visibility | MEDIUM | Sales by day/period, inventory status, revenue summaries. Exportable for review. |
-| **Receipt/Invoice Printing** | Customer expectation, record-keeping | LOW | Print receipts at point of sale. Crystal Report per requirements. |
-| **Data Persistence** | Business continuity | LOW | SQL Server storage, backup capability. |
-
-### Differentiators (Competitive Advantage)
-
-Features that set the product apart. Not required, but valuable for differentiation in Vietnamese market.
-
-| Feature | Value Proposition | Complexity | Notes |
-|---------|-------------------|------------|-------|
-| **IMEI-Level Phone Tracking** | Every phone uniquely identified, prevents fraud | HIGH | Track each device from import through sale and warranty. Scan IMEI at checkout. Link to customer for warranty claims. Critical for phone retail. |
-| **Warranty Management** | Reduces customer service friction | MEDIUM | Track warranty period per device (IMEI), warranty claims, repair history. Warranty expiry alerts. |
-| **Repair/Service Management** | Revenue stream beyond sales | HIGH | Job tickets, device check-in/check-out, technician assignment, repair status tracking, parts inventory, cost estimation, customer notifications. |
-| **Employee Commission Tracking** | Motivation and accountability | MEDIUM | Track sales by employee, calculate commissions based on configurable rules. Commission reports. Common in Vietnam phone stores. |
-| **Cost & Profit Tracking** | Business decision-making | MEDIUM | Track purchase cost, selling price, calculate gross margin per transaction/product. Supports import cost + ancillary costs (shipping, accessories bundled). |
-| **Sales by Employee Reports** | Performance management | LOW | Per requirements: report sales by employee. Essential for commission validation and performance review. |
-| **Returns Handling** | Customer service, fraud prevention | MEDIUM | Process returns, link to original sale, update inventory. Time-based return policies. IMEI return tracking for phones. |
-| **Ancillary Cost Tracking** | Complete cost picture | LOW | Track operating costs beyond COGS: rent, utilities, salaries, marketing. Required for true profit calculation. |
-
-### Anti-Features (Commonly Requested, Often Problematic)
-
-Features that seem good but create problems.
-
-| Feature | Why Requested | Why Problematic | Alternative |
-|---------|---------------|-----------------|-------------|
-| **Real-time Inventory Alerts** | Proactive stock management | Creates notification fatigue, requires constant monitoring. Manual stock checks sufficient for single-store. | Stock reports on demand. Add alerts only if users request after launch. |
-| **Multi-Store Support** | Business expansion | Significant complexity increase. Data sync, permission management, consolidated reporting. Out of scope per requirements. | Design for future multi-store but implement single-store only. |
-| **Payment Gateway Integration** | Modern payment acceptance | PCI compliance complexity, transaction fees, integration maintenance. Cash/check only per requirements. | Support cash/check. Consider e-wallet QR codes (VNPay, MoMo, ZaloPay) as future phase. |
-| **Customer Loyalty Programs** | Retention and repeat business | Adds complexity to every transaction. May not be used by single-store SME. | Track customer purchase history instead. Add loyalty as future phase. |
-| **Real-time Cloud Sync** | Access from anywhere | Internet dependency, sync conflicts, infrastructure cost. Single-store can run locally. | Local-first with manual backup. Cloud sync as future feature. |
-| **Complex Tiered Pricing** | Volume discounts, promotions | Rules complexity, edge cases, configuration overhead. | Simple percentage or fixed discount for v1. |
-| **Automated Reordering** | Avoid stockouts | Requires supplier integration, demand forecasting, minimum viable data. Manual purchase orders sufficient. | Purchase order generation on demand. |
-
-## Feature Dependencies
-
-```
-[User Authentication]
-    └──required for──> [All Business Operations]
-
-[Product Catalog]
-    └──required for──> [Import Management]
-    └──required for──> [Retail Sales]
-    └──required for──> [Wholesale Sales]
-    └──required for──> [Inventory Tracking]
-
-[Import Management]
-    └──feeds──> [Inventory Tracking]
-    └──links to──> [Product Catalog (IMEI assignment)]
-
-[Retail Sales]
-    └──requires──> [Product Catalog]
-    └──requires──> [Inventory Tracking]
-    └──updates──> [Inventory (deduct)]
-    └──generates──> [Sales Reports]
-
-[Wholesale Sales]
-    └──requires──> [Product Catalog]
-    └──requires──> [Inventory Tracking]
-    └──has──> [Separate Pricing Tier]
-
-[Inventory Tracking]
-    └──required by──> [Agency Reports (outgoing goods, stock levels)]
-    └──required by──> [Basic Reports (stock status)]
-
-[Returns Handling]
-    └──requires──> [Original Sale Record]
-    └──restores──> [Inventory]
-    └──requires──> [IMEI Tracking (for phones)]
-
-[Warranty Management]
-    └──links to──> [Sold Device (IMEI)]
-    └──links to──> [Customer Record]
-    └──may create──> [Repair Job]
-
-[Repair/Service Management]
-    └──separate workflow from──> [Sales]
-    └──uses──> [Product Catalog (parts)]
-    └──tracks──> [Technician Performance]
-
-[Sales by Employee]
-    └──requires──> [User Authentication (employee identification)]
-    └──required by──> [Employee Commission Tracking]
-
-[Cost Tracking]
-    └──feeds──> [Profit Reports]
-    └──requires──> [Import Records]
-    └──includes──> [Ancillary Cost Entry]
-
-[Revenue Reports]
-    └──aggregates──> [Sales Transactions]
-    └──filters──> [By Day/Month/Year]
-    └──requires──> [Cost Data]
-```
-
-### Dependency Notes
-
-- **Sales requires Product Catalog and Inventory:** Every sale must reference existing products and update stock. These three are tightly coupled.
-- **IMEI Tracking enhances Sales and Inventory:** Provides device-level specificity but adds complexity. Consider making IMEI optional for accessories.
-- **Warranty links Sales to Repair:** Warranty claims come from sold devices. Repair jobs may create warranty records.
-- **Employee tracking requires Authentication:** Staff must log in to attribute sales to individuals for commission.
-- **Reports aggregate transactional data:** Clean transaction recording enables all reporting features.
-
-## MVP Definition
-
-### Launch With (v1)
-
-Minimum viable product — what's needed to validate the concept for Vietnamese single-store phone retailer.
-
-- [ ] **User Authentication** — Required for all operations. Login/logout, role-based permissions (owner/admin vs. staff).
-- [ ] **Product Catalog** — Manage phones (with IMEI) and accessories. Basic attributes: name, brand, model, cost, price, stock quantity.
-- [ ] **Import Management** — Record incoming inventory from suppliers. Assign IMEI numbers to imported phones.
-- [ ] **Retail Sales** — Point-of-sale checkout with IMEI selection for phones, receipt printing. Cash payment handling.
-- [ ] **Wholesale Sales** — B2B sales with separate pricing. Customer selection (business customers).
-- [ ] **Inventory Tracking** — Real-time stock levels, automatic deduction on sale, manual adjustment capability.
-- [ ] **Returns Handling** — Process returns, restore inventory, link to original sale.
-- [ ] **Basic Reporting** — Sales summary (day/period), inventory status, outgoing goods report.
-- [ ] **Revenue Reports** — Revenue by day, month, year. Print capability via Crystal Report.
-
-### Add After Validation (v1.x)
-
-Features to add once core is working and users request them.
-
-- [ ] **Warranty Management** — Track warranty period per device, claim processing. *Trigger: Users report difficulty tracking warranty claims.*
-- [ ] **Employee Commission Tracking** — Sales attribution to employees, commission calculation. *Trigger: Users ask about staff performance or commission.*
-- [ ] **Cost & Profit Tracking** — Detailed cost tracking including ancillary costs, margin reports. *Trigger: Users need profit analysis beyond simple revenue.*
-- [ ] **Sales by Employee Reports** — Performance reports per staff member. *Trigger: Multiple staff and need performance visibility.*
-
-### Future Consideration (v2+)
-
-Features to defer until product-market fit is established.
-
-- [ ] **Repair/Service Management** — Job tickets, technician assignment, parts tracking. High complexity, requires dedicated workflow design.
-- [ ] **Customer Management (CRM)** — Customer profiles, purchase history, contact info. Builds on basic transaction records.
-- [ ] **Loyalty Programs** — Points, rewards, promotions. Adds complexity to all transactions.
-- [ ] **Multi-Store Support** — Expand to multiple locations. Requires significant architectural changes.
-- [ ] **Payment Gateway Integration** — Card/e-wallet payments. PCI compliance, integration complexity.
-- [ ] **Cloud Sync / Remote Access** — Access from anywhere. Infrastructure and sync complexity.
-- [ ] **Low Stock Alerts** — Automated notifications. Requires user notification preferences and thresholds.
-
-## Feature Prioritization Matrix
-
-| Feature | User Value | Implementation Cost | Priority |
-|---------|------------|---------------------|----------|
-| User Authentication | HIGH | LOW | P1 |
-| Product Catalog | HIGH | MEDIUM | P1 |
-| Import Management | HIGH | MEDIUM | P1 |
-| Retail Sales | HIGH | MEDIUM | P1 |
-| Wholesale Sales | HIGH | MEDIUM | P1 |
-| Inventory Tracking | HIGH | MEDIUM | P1 |
-| Returns Handling | MEDIUM | MEDIUM | P1 |
-| Basic Reporting | HIGH | LOW | P1 |
-| Revenue Reports (Day/Month/Year) | HIGH | MEDIUM | P1 |
-| Receipt Printing (Crystal Report) | HIGH | LOW | P1 |
-| IMEI-Level Phone Tracking | HIGH | HIGH | P1 |
-| Warranty Management | MEDIUM | MEDIUM | P2 |
-| Employee Commission Tracking | MEDIUM | MEDIUM | P2 |
-| Cost & Profit Tracking | MEDIUM | MEDIUM | P2 |
-| Sales by Employee Reports | MEDIUM | LOW | P2 |
-| Repair/Service Management | MEDIUM | HIGH | P3 |
-| Customer Management | LOW | MEDIUM | P3 |
-| Loyalty Programs | LOW | MEDIUM | P3 |
-| Multi-Store Support | LOW | HIGH | P3 |
-| Payment Gateway | LOW | HIGH | P3 |
-
-**Priority key:**
-- P1: Must have for launch
-- P2: Should have, add when possible
-- P3: Nice to have, future consideration
-
-## Competitor Feature Analysis
-
-| Feature | KiotViet (Vietnam) | PosApp (Vietnam) | iBOS (Vietnam) | Cellivo/SumCloud (Phone-specific) | Our Approach |
-|---------|-------------------|------------------|-----------------|----------------------------------|--------------|
-| **Core POS** | Standard retail POS | Standard retail POS | Enterprise POS | Phone-specific POS | Focus on phone retail workflow |
-| **IMEI Tracking** | Basic (optional) | Basic | Yes | **Core feature** | First-class IMEI support for phones |
-| **Warranty Management** | Basic | Basic | Yes | **Yes, with alerts** | Include with expiry tracking |
-| **Repair Tracking** | No | No | Optional module | **Core feature** | Defer to v2 (high complexity) |
-| **Employee Commission** | Yes | Yes | Yes | **Yes** | Include in v1 |
-| **Multi-Branch** | Yes | Yes | Yes | Limited | Single-store only for v1 |
-| **Vietnamese Language** | Native | Native | Native | English | Native (critical for market) |
-| **Local Payment** | MoMo, ZaloPay, VNPay | MoMo, ZaloPay, VNPay | Multiple | Limited | Cash/check only v1 |
-| **E-Invoice (Vietnam Tax)** | Yes | Yes | Yes | No | Defer (complex compliance) |
-| **Cost/Profit Tracking** | Basic | Basic | Yes | Yes | Include in v1 |
-| **Reporting** | Standard | Standard | Advanced | Yes | Match requirements (Crystal Report) |
-
-### Key Differentiators for PhoneShop
-
-1. **Phone-Centric Design** — Unlike general Vietnamese POS (KiotViet, PosApp), PhoneShop is built for phone retailers from the ground up. IMEI tracking is first-class, not an add-on.
-
-2. **IMEI + Sales + Warranty Integration** — Competitors like Cellivo separate these. PhoneShop integrates them: IMEI at import → sale → warranty → repair (v2).
-
-3. **Vietnamese SME Focus** — Unlike international phone POS (RepairDesk, CellSmart), PhoneShop is built for Vietnamese business practices, Vietnamese language, and local reporting requirements (Crystal Report).
-
-4. **Commission-First** — Vietnamese phone stores commonly use commission-based compensation. PhoneShop includes commission tracking in v1, where competitors often make it complex or paid-add-on.
-
-## Sources
-
-### Market Research
-- [iBOS - Top 15+ POS Software in Vietnam (2025)](https://ibos.io/top-15-pos-software-in-vietnam/) — Market overview, competitive landscape
-- [PosApp - Streamline Your Business](https://posapp.vn/en/) — Feature analysis, Vietnamese market requirements
-- [6WResearch - Vietnam POS Software Market](https://www.6wresearch.com/industry-report/vietnam-pos-software-market) — Market size and trends
-- [Vietnam Touch Screen POS Systems Market (LinkedIn)](https://www.linkedin.com/pulse/vietnam-touch-screen-pos-systems-market-scope-application-vfzqc) — Market projections
-
-### Phone-Specific POS
-- [SumCloud POS - Mobile Store POS Software](https://www.sumcloudpos.com/mobile-store-pos-software.html) — IMEI tracking, warranty management features
-- [Cellivo - Cloud POS for Phone Shop](https://cellivo.com/) — Repair management, IMEI tracking
-- [CellSmart POS - IMEI Tracking](https://www.cellsmartpos.com/blog/imei-tracking-inventory-management-software) — IMEI best practices
-- [GoFinicky MobileShop POS](https://www.yuvaasoft.com/gofinicky_mobileshop_pos/) — Phone retail workflow
-- [MobiBiz POS - 10 Must-Have Features](https://darkorange-ibis-837209.hostingersite.com/10-must-have-pos-features-for-mobile-phone-retailers/) — Feature checklist
-- [Phoneo - Top 9 Features](https://seller.phoneo.in/blogs/b4/top-mobile-shop-software-features-2025) — Mobile shop software requirements
-
-### Repair Management
-- [RepairDesk - Wireless Retail & Repair](https://www.repairdesk.co/wireless-repair-shop-software/) — Repair POS features
-- [CellStore - Repair Management](https://www.cellstoredev.com/features.php) — Repair workflow features
-
-### Commission Tracking
-- [STORIS - Commission Management](https://www.storis.com/educational-content/sales-team-commission-management/) — Commission calculation approaches
-- [iQmetrix - Employee Commission](https://www.iqmetrix.com/interconnected-commerce/workforce-productivity/employee-commission-and-incentives) — Commission tracking patterns
-
-### General POS
-- [VTI - Best POS System Vietnam](https://vti.com.vn/choose-your-best-pos-system) — POS selection criteria
-- [ClockGoGo - Best POS Vietnam 2026](https://www.clockgogo.com/blog/top-10-best-pos-system-vietnam-2026) — Market overview
-- [Gitnux - Best Cell Phone Store POS 2026](https://gitnux.org/best/cell-phone-store-pos-software/) — Competitor comparison
+> **Ghi chú nghiên cứu:** Thông tin được tổng hợp từ phân tích thị trường POS Việt Nam (iBOS, PosApp, KiotViet, Viindoo), hệ thống POS chuyên về điện thoại (Cellivo, cellSmart POS, RepairDesk, GoFinicky MobileShop POS), và tiêu chuẩn tính năng POS toàn cầu. Các hiểu biết cụ thể thị trường Việt Nam đã được xác minh qua nhiều nguồn.
 
 ---
 
-*Feature research for: PhoneShop - Vietnamese Mobile Phone Retail POS*
-*Researched: 2026-03-26*
+## Bức Tranh Tính Năng
+
+### Tiêu Chuẩn Cơ Bản (Người Dùng Mong Đợi)
+
+Tính năng người dùng giả định tồn tại. Thiếu những thứ này = sản phẩm cảm thấy không đầy đủ hoặc không sử dụng được cho bán lẻ điện thoại Việt Nam.
+
+| Tính năng | Tại sao Mong đợi | Độ phức tạp | Ghi chú |
+|-----------|-------------------|--------------|---------|
+| **Xác thực người dùng** | Kiểm soát truy cập an toàn, trách nhiệm nhân viên | THẤP | Đăng nhập/đăng xuất, quản lý mật khẩu, truy cập dựa trên vai trò. Quan trọng cho theo dõi hành động nhân viên và ngăn gian lận. |
+| **Quản lý danh mục sản phẩm** | Cốt lõi cho mọi hoạt động | TRUNG BÌNH | Hỗ trợ điện thoại (theo dõi IMEI) và phụ kiện (theo dõi số lượng). Thuộc tính: tên, thương hiệu, model, màu, bộ nhớ, RAM, nhà cung cấp, giá vốn, giá bán. |
+| **Quản lý nhập hàng/mua hàng** | Bổ sung kho | TRUNG BÌNH | Ghi đơn nhà cung cấp, nhập kho. Gán số IMEI cho đơn mua. Theo dõi chi phí đến (vận chuyển, thuế). |
+| **Bán lẻ** | Loại giao dịch cốt lõi | TRUNG BÌNH | Thanh toán nhanh, chọn IMEI cho điện thoại, quét phụ kiện. In biên nhận. Liên kết với hồ sơ khách hàng. |
+| **Bán buôn** | Loại giao dịch cốt lõi | TRUNG BÌNH | Bậc giá riêng, hỗ trợ số lượng lớn, tạo hóa đơn B2B. Thường yêu cầu xử lý thuế khác. |
+| **Xử lý thanh toán tiền mặt** | Phương thức thanh toán chính tại Việt Nam | THẤP | Thu tiền, tính tiền thừa, đối soát tiền mặt cuối ngày. |
+| **Theo dõi kho** | Hiển thị kho | TRUNG BÌNH | Mức tồn kho thời gian thực, khấu trừ tự động khi bán. Cảnh báo kho thấp. Khả năng điều chỉnh kho. |
+| **Báo cáo cơ bản** | Hiển thị kinh doanh | TRUNG BÌNH | Bán theo ngày/kỳ, tình trạng kho, tóm tắt doanh thu. Có thể xuất để xem lại. |
+| **In biên nhận/hóa đơn** | Kỳ vọng khách hàng, lưu trữ hồ sơ | THẤP | In biên nhận tại điểm bán. Crystal Report theo yêu cầu. |
+| **Lưu trữ dữ liệu** | Liên tục kinh doanh | THẤP | Lưu SQL Server, khả năng backup. |
+
+### Tính Năng Khác Biệt (Lợi Thế Cạnh Tranh)
+
+Tính năng tạo sự khác biệt cho sản phẩm. Không bắt buộc, nhưng có giá trị để cạnh tranh trong thị trường Việt Nam.
+
+| Tính năng | Đề xuất giá trị | Độ phức tạp | Ghi chú |
+|-----------|------------------|--------------|---------|
+| **Theo dõi cấp IMEI cho điện thoại** | Mỗi điện thoại được nhận diện duy nhất, ngăn gian lận | CAO | Theo dõi từng thiết bị từ nhập qua bán đến bảo hành. Quét IMEI tại thanh toán. Liên kết với khách hàng cho yêu cầu bảo hành. Quan trọng cho bán lẻ điện thoại. |
+| **Quản lý bảo hành** | Giảm ma sát dịch vụ khách hàng | TRUNG BÌNH | Theo dõi thời gian bảo hành theo thiết bị (IMEI), yêu cầu bảo hành, lịch sử sửa chữa. Cảnh báo hết hạn bảo hành. |
+| **Quản lý sửa chữa/dịch vụ** | Dòng doanh thu ngoài bán hàng | CAO | Phiếu công việc, nhận/trả thiết bị, gán kỹ thuật, theo dõi trạng thái sửa, kho phụ tùng, ước tính chi phí, thông báo khách hàng. |
+| **Theo dõi hoa hồng nhân viên** | Động lực và trách nhiệm | TRUNG BÌNH | Theo dõi bán theo nhân viên, tính hoa hồng dựa trên quy tắc cấu hình được. Báo cáo hoa hồng. Phổ biến trong cửa hàng điện thoại Việt Nam. |
+| **Theo dõi chi phí & lợi nhuận** | Ra quyết định kinh doanh | TRUNG BÌNH | Theo dõi giá mua, giá bán, tính biên lợi nhuận mỗi giao dịch/sản phẩm. Hỗ trợ chi phí nhập + chi phí phụ (vận chuyển, phụ kiện đi kèm). |
+| **Báo cáo bán theo nhân viên** | Quản lý hiệu suất | THẤP | Theo yêu cầu: báo cáo bán theo nhân viên. Cần thiết để xác nhận hoa hồng và đánh giá hiệu suất. |
+| **Xử lý đổi trả** | Dịch vụ khách hàng, ngăn gian lận | TRUNG BÌNH | Xử lý đổi trả, liên kết với đơn bán ban đầu, cập nhật kho. Chính sách đổi trả theo thời gian. Theo dõi đổi trả IMEI cho điện thoại. |
+| **Theo dõi chi phí phụ** | Bức tranh chi phí đầy đủ | THẤP | Theo dõi chi phí vận hành ngoài giá vốn: tiền thuê, điện nước, lương, marketing. Cần thiết cho tính lợi nhuận thực. |
+
+### Tính Năng Chống (Thường Được Yêu Cầu, Thường Gây Vấn Đề)
+
+Tính năng nghe có vẻ tốt nhưng tạo vấn đề.
+
+| Tính năng | Tại sao Được Yêu Cầu | Tại sao Vấn đề | Thay thế |
+|-----------|----------------------|-----------------|----------|
+| **Cảnh báo kho thời gian thực** | Quản lý kho chủ động | Tạo mệt mỏi thông báo, yêu cầu theo dõi liên tục. Kiểm tra kho thủ công đủ cho cửa hàng đơn. | Báo cáo kho theo yêu cầu. Thêm cảnh báo chỉ khi người dùng yêu cầu sau ra mắt. |
+| **Hỗ trợ đa cửa hàng** | Mở rộng kinh doanh | Tăng độ phức tạp đáng kể. Đồng bộ dữ liệu, quản lý quyền, báo cáo hợp nhất. Ngoài phạm vi theo yêu cầu. | Thiết kế cho đa cửa hàng tương lai nhưng chỉ triển khai cửa hàng đơn. |
+| **Tích hợp cổng thanh toán** | Chấp nhận thanh toán hiện đại | Phức tạp tuân thủ PCI, phí giao dịch, bảo trì tích hợp. Chỉ tiền mặt/chéque theo yêu cầu. | Hỗ trợ tiền mặt/chéque. Cân nhắc mã QR ví điện tử (VNPay, MoMo, ZaloPay) như phase tương lai. |
+| **Chương trình khách hàng thân thiết** | Giữ chân và lặp lại mua hàng | Làm phức tạp mọi giao dịch. Có thể không được sử dụng bởi SME cửa hàng đơn. | Theo dõi lịch sử mua khách hàng thay vì. Thêm thân thiết như phase tương lai. |
+| **Đồng bộ đám mây thời gian thực** | Truy cập từ mọi nơi | Phụ thuộc internet, xung đột đồng bộ, chi phí hạ tầng. Cửa hàng đơn có thể chạy cục bộ. | Ưu tiên cục bộ với backup thủ công. Đồng bộ đám mây như tính năng tương lai. |
+| **Định giá theo bậc phức tạp** | Giảm giá số lượng, khuyến mãi | Phức tạp quy tắc, trường hợp biên, chi phí cấu hình. | Giảm phần trăm hoặc cố định đơn giản cho v1. |
+| **Tự động đặt hàng lại** | Tránh hết kho | Yêu cầu tích hợp nhà cung cấp, dự báo nhu cầu, dữ liệu tối thiểu khả thi. Đơn mua theo yêu cầu là đủ. | Tạo đơn mua theo yêu cầu. |
+
+## Phụ Thuộc Tính Năng
+
+```
+[Xác thực người dùng]
+    └──bắt buộc cho──> [Tất cả hoạt động kinh doanh]
+
+[Danh mục sản phẩm]
+    └──bắt buộc cho──> [Quản lý nhập hàng]
+    └──bắt buộc cho──> [Bán lẻ]
+    └──bắt buộc cho──> [Bán buôn]
+    └──bắt buộc cho──> [Theo dõi kho]
+
+[Quản lý nhập hàng]
+    └──nuôi──> [Theo dõi kho]
+    └──liên kết với──> [Danh mục sản phẩm (gán IMEI)]
+
+[Bán lẻ]
+    └──yêu cầu──> [Danh mục sản phẩm]
+    └──yêu cầu──> [Theo dõi kho]
+    └──cập nhật──> [Kho (trừ)]
+    └──tạo──> [Báo cáo bán hàng]
+
+[Bán buôn]
+    └──yêu cầu──> [Danh mục sản phẩm]
+    └──yêu cầu──> [Theo dõi kho]
+    └──có──> [Bậc giá riêng]
+
+[Theo dõi kho]
+    └──bắt buộc bởi──> [Báo cáo đại lý (hàng xuất, mức kho)]
+    └──bắt buộc bởi──> [Báo cáo cơ bản (trạng thái kho)]
+
+[Xử lý đổi trả]
+    └──yêu cầu──> [Đơn bán ban đầu]
+    └──khôi phục──> [Kho]
+    └──yêu cầu──> [Theo dõi IMEI (cho điện thoại)]
+
+[Quản lý bảo hành]
+    └──liên kết với──> [Thiết bị đã bán (IMEI)]
+    └──liên kết với──> [Hồ sơ khách hàng]
+    └──có thể tạo──> [Phiếu sửa chữa]
+
+[Sửa chữa/dịch vụ]
+    └──quy trình riêng từ──> [Bán hàng]
+    └──sử dụng──> [Danh mục sản phẩm (phụ tùng)]
+    └──theo dõi──> [Hiệu suất kỹ thuật]
+
+[Bán theo nhân viên]
+    └──yêu cầu──> [Xác thực người dùng (nhận diện nhân viên)]
+    └──bắt buộc bởi──> [Theo dõi hoa hồng nhân viên]
+
+[Theo dõi chi phí]
+    └──nuôi──> [Báo cáo lợi nhuận]
+    └──yêu cầu──> [Bản ghi nhập]
+    └──bao gồm──> [Nhập chi phí phụ]
+
+[Báo cáo doanh thu]
+    └──tổng hợp──> [Giao dịch bán hàng]
+    └──lọc──> [Theo ngày/tháng/năm]
+    └──yêu cầu──> [Dữ liệu chi phí]
+```
+
+### Ghi Chú Phụ Thuộc
+
+- **Bán hàng yêu cầu Danh mục sản phẩm và Kho:** Mỗi đơn bán phải tham chiếu sản phẩm tồn tại và cập nhật kho. Ba cái này liên kết chặt chẽ.
+- **Theo dõi IMEI tăng cường Bán hàng và Kho:** Cung cấp chi tiết cấp thiết bị nhưng thêm độ phức tạp. Cân nhắc làm IMEI tùy chọn cho phụ kiện.
+- **Bảo hành liên kết Bán hàng với Sửa chữa:** Yêu cầu bảo hành đến từ thiết bị đã bán. Phiếu sửa chữa có thể tạo bản ghi bảo hành.
+- **Theo dõi nhân viên yêu cầu Xác thực:** Nhân viên phải đăng nhập để gán bán hàng cho cá nhân cho hoa hồng.
+- **Báo cáo tổng hợp dữ liệu giao dịch:** Ghi giao dịch sạch cho phép tất cả tính năng báo cáo.
+
+## Định Nghĩa MVP
+
+### Ra Mắt Với (v1)
+
+Sản phẩm khả thi tối thiểu — những gì cần thiết để xác nhận khái niệm cho cửa hàng điện thoại đơn lẻ Việt Nam.
+
+- [ ] **Xác thực người dùng** — Bắt buộc cho mọi hoạt động. Đăng nhập/đăng xuất, quyền dựa trên vai trò (chủ sở hữu/quản trị vs. nhân viên).
+- [ ] **Danh mục sản phẩm** — Quản lý điện thoại (với IMEI) và phụ kiện. Thuộc tính cơ bản: tên, thương hiệu, model, giá vốn, giá bán, số lượng kho.
+- [ ] **Quản lý nhập hàng** — Ghi nhận nhập kho từ nhà cung cấp. Gán số IMEI cho điện thoại nhập.
+- [ ] **Bán lẻ** — Thanh toán POS với chọn IMEI cho điện thoại, in biên nhận. Xử lý thanh toán tiền mặt.
+- [ ] **Bán buôn** — Bán B2B với giá riêng. Chọn khách hàng doanh nghiệp.
+- [ ] **Theo dõi kho** — Mức tồn kho thời gian thực, khấu trừ tự động khi bán, khả năng điều chỉnh thủ công.
+- [ ] **Xử lý đổi trả** — Xử lý đổi trả, khôi phục kho, liên kết với đơn bán.
+- [ ] **Báo cáo cơ bản** — Tóm tắt bán (ngày/kỳ), trạng thái kho, báo cáo hàng xuất.
+- [ ] **Báo cáo doanh thu** — Doanh thu theo ngày, tháng, năm. Khả năng in qua Crystal Report.
+
+### Thêm Sau Xác Nhận (v1.x)
+
+Tính năng để thêm sau khi cốt lõi hoạt động và người dùng yêu cầu.
+
+- [ ] **Quản lý bảo hành** — Theo dõi thời gian bảo hành theo thiết bị, xử lý yêu cầu. *Kích hoạt: Người dùng báo cáo khó khăn theo dõi yêu cầu bảo hành.*
+- [ ] **Theo dõi hoa hồng nhân viên** — Gán doanh số cho nhân viên, tính hoa hồng. *Kích hoạt: Người dùng hỏi về hiệu suất nhân viên hoặc hoa hồng.*
+- [ ] **Theo dõi chi phí & lợi nhuận** — Theo dõi chi phí chi tiết bao gồm chi phí phụ, báo cáo biên lợi nhuận. *Kích hoạt: Người dùng cần phân tích lợi nhuận ngoài doanh thu đơn giản.*
+- [ ] **Báo cáo bán theo nhân viên** — Báo cáo hiệu suất theo nhân viên. *Kích hoạt: Nhiều nhân viên và cần hiển thị hiệu suất.*
+
+### Cân Nhắc Tương Lai (v2+)
+
+Tính năng để hoãn cho đến khi phù hợp sản phẩm-thị trường được thiết lập.
+
+- [ ] **Quản lý sửa chữa/dịch vụ** — Phiếu công việc, gán kỹ thuật, theo dõi phụ tùng. Độ phức tạp cao, yêu cầu thiết kế quy trình riêng.
+- [ ] **Quản lý khách hàng (CRM)** — Hồ sơ khách hàng, lịch sử mua, thông tin liên hệ. Xây dựng trên bản ghi giao dịch cơ bản.
+- [ ] **Chương trình thân thiết** — Điểm, thưởng, khuyến mãi. Làm phức tạp mọi giao dịch.
+- [ ] **Hỗ trợ đa cửa hàng** — Mở rộng đến nhiều địa điểm. Yêu cầu thay đổi kiến trúc đáng kể.
+- [ ] **Tích hợp cổng thanh toán** — Thanh toán thẻ/ví điện tử. Tuân thủ PCI, độ phức tạp tích hợp.
+- [ ] **Đồng bộ đám mây / Truy cập từ xa** — Truy cập từ mọi nơi. Độ phức tạp hạ tầng và đồng bộ.
+- [ ] **Cảnh báo kho thấp** — Thông báo tự động. Yêu cầu tùy chọn thông báo và ngưỡng người dùng.
+
+## Ma Trận Ưu Tiên Tính Năng
+
+| Tính năng | Giá trị người dùng | Chi phí triển khai | Ưu tiên |
+|-----------|---------------------|-------------------|----------|
+| Xác thực người dùng | CAO | THẤP | P1 |
+| Danh mục sản phẩm | CAO | TRUNG BÌNH | P1 |
+| Quản lý nhập hàng | CAO | TRUNG BÌNH | P1 |
+| Bán lẻ | CAO | TRUNG BÌNH | P1 |
+| Bán buôn | CAO | TRUNG BÌNH | P1 |
+| Theo dõi kho | CAO | TRUNG BÌNH | P1 |
+| Xử lý đổi trả | TRUNG BÌNH | TRUNG BÌNH | P1 |
+| Báo cáo cơ bản | CAO | THẤP | P1 |
+| Báo cáo doanh thu (Ngày/Tháng/Năm) | CAO | TRUNG BÌNH | P1 |
+| In biên nhận (Crystal Report) | CAO | THẤP | P1 |
+| Theo dõi IMEI cấp điện thoại | CAO | CAO | P1 |
+| Quản lý bảo hành | TRUNG BÌNH | TRUNG BÌNH | P2 |
+| Theo dõi hoa hồng nhân viên | TRUNG BÌNH | TRUNG BÌNH | P2 |
+| Theo dõi chi phí & lợi nhuận | TRUNG BÌNH | TRUNG BÌNH | P2 |
+| Báo cáo bán theo nhân viên | TRUNG BÌNH | THẤP | P2 |
+| Quản lý sửa chữa/dịch vụ | TRUNG BÌNH | CAO | P3 |
+| Quản lý khách hàng | THẤP | TRUNG BÌNH | P3 |
+| Chương trình thân thiết | THẤP | TRUNG BÌNH | P3 |
+| Hỗ trợ đa cửa hàng | THẤP | CAO | P3 |
+| Cổng thanh toán | THẤP | CAO | P3 |
+
+**Khóa ưu tiên:**
+- P1: Phải có để ra mắt
+- P2: Nên có, thêm khi có thể
+- P3: Có thể có, cân nhắc tương lai
+
+## Phân Tích Tính Năng Đối Thủ
+
+| Tính năng | KiotViet (Việt) | PosApp (Việt) | iBOS (Việt) | Cellivo/SumCloud (Chuyên điện thoại) | Cách tiếp cận của chúng tôi |
+|-----------|-----------------|----------------|--------------|---------------------------------------|------------------------------|
+| **POS cốt lõi** | POS bán lẻ tiêu chuẩn | POS bán lẻ tiêu chuẩn | POS doanh nghiệp | POS chuyên về điện thoại | Tập trung quy trình bán lẻ điện thoại |
+| **Theo dõi IMEI** | Cơ bản (tùy chọn) | Cơ bản | Có | **Tính năng cốt lõi** | Hỗ trợ IMEI hạng nhất cho điện thoại |
+| **Quản lý bảo hành** | Cơ bản | Cơ bản | Có | **Có, với cảnh báo** | Bao gồm với theo dõi hết hạn |
+| **Theo dõi sửa chữa** | Không | Không | Mô-đun tùy chọn | **Tính năng cốt lõi** | Hoãn sang v2 (độ phức tạp cao) |
+| **Hoa hồng nhân viên** | Có | Có | Có | **Có** | Bao gồm trong v1 |
+| **Đa chi nhánh** | Có | Có | Có | Giới hạn | Chỉ cửa hàng đơn cho v1 |
+| **Ngôn ngữ Việt** | Bản địa | Bản địa | Bản địa | Tiếng Anh | Bản địa (quan trọng cho thị trường) |
+| **Thanh toán địa phương** | MoMo, ZaloPay, VNPay | MoMo, ZaloPay, VNPay | Nhiều | Giới hạn | Chỉ tiền mặt/chéque v1 |
+| **Hóa đơn điện tử (Thuế Việt)** | Có | Có | Có | Không | Hoãn (phức tạp tuân thủ) |
+| **Theo dõi chi phí/lợi nhuận** | Cơ bản | Cơ bản | Có | Có | Bao gồm trong v1 |
+| **Báo cáo** | Tiêu chuẩn | Tiêu chuẩn | Nâng cao | Có | Theo yêu cầu (Crystal Report) |
+
+### Các Điểm Khác Biệt Chính Cho PhoneShop
+
+1. **Thiết kế lấy điện thoại làm trung tâm** — Không giống POS Việt Nam chung (KiotViet, PosApp), PhoneShop được xây dựng cho cửa hàng bán lẻ điện thoại từ đầu. Theo dõi IMEI là hạng nhất, không phải addon.
+
+2. **Tích hợp IMEI + Bán hàng + Bảo hành** — Đối thủ như Cellivo tách riêng những thứ này. PhoneShop tích hợp: IMEI tại nhập → bán → bảo hành → sửa chữa (v2).
+
+3. **Tập trung SME Việt Nam** — Không giống POS điện thoại quốc tế (RepairDesk, cellSmart), PhoneShop được xây dựng cho thực hành kinh doanh Việt Nam, ngôn ngữ Việt, và yêu cầu báo cáo địa phương (Crystal Report).
+
+4. **Hoa hồng-Đầu tiên** — Cửa hàng điện thoại Việt Nam thường dùng lương theo hoa hồng. PhoneShop bao gồm theo dõi hoa hồng trong v1, nơi đối thủ thường làm phức tạp hoặc tính phí addon.
+
+## Nguồn
+
+### Nghiên Cứu Thị Trường
+- [iBOS - Top 15+ POS Software in Vietnam (2025)](https://ibos.io/top-15-pos-software-in-vietnam/) — Tổng quan thị trường, bức tranh cạnh tranh
+- [PosApp - Streamline Your Business](https://posapp.vn/en/) — Phân tích tính năng, yêu cầu thị trường Việt Nam
+- [6WResearch - Vietnam POS Software Market](https://www.6wresearch.com/industry-report/vietnam-pos-software-market) — Quy mô và xu hướng thị trường
+- [Vietnam Touch Screen POS Systems Market (LinkedIn)](https://www.linkedin.com/pulse/vietnam-touch-screen-pos-systems-market-scope-application-vfzqc) — Dự báo thị trường
+
+### POS Chuyên Điện Thoại
+- [SumCloud POS - Mobile Store POS Software](https://www.sumcloudpos.com/mobile-store-pos-software.html) — Theo dõi IMEI, tính năng quản lý bảo hành
+- [Cellivo - Cloud POS for Phone Shop](https://cellivo.com/) — Quản lý sửa chữa, theo dõi IMEI
+- [CellSmart POS - IMEI Tracking](https://www.cellsmartpos.com/blog/imei-tracking-inventory-management-software) — Thực hành tốt IMEI
+- [GoFinicky MobileShop POS](https://www.yuvaasoft.com/gofinicky_mobileshop_pos/) — Quy trình bán lẻ điện thoại
+- [MobiBiz POS - 10 Must-Have Features](https://darkorange-ibis-837209.hostingersite.com/10-must-have-pos-features-for-mobile-phone-retailers/) — Danh sách tính năng
+- [Phoneo - Top 9 Features](https://seller.phoneo.in/blogs/b4/top-mobile-shop-software-features-2025) — Yêu cầu cửa hàng di động
+
+### Quản Lý Sửa Chữa
+- [RepairDesk - Wireless Retail & Repair](https://www.repairdesk.co/wireless-repair-shop-software/) — Tính năng POS sửa chữa
+- [CellStore - Repair Management](https://www.cellstoredev.com/features.php) — Tính năng quy trình sửa chữa
+
+### Theo Dõi Hoa Hồng
+- [STORIS - Commission Management](https://www.storis.com/educational-content/sales-team-commission-management/) — Cách tiếp cận tính hoa hồng
+- [iQmetrix - Employee Commission](https://www.iqmetrix.com/interconnected-commerce/workforce-productivity/employee-commission-and-incentives) — Mẫu theo dõi hoa hồng
+
+### POS Chung
+- [VTI - Best POS System Vietnam](https://vti.com.vn/choose-your-best-pos-system) — Tiêu chí chọn POS
+- [ClockGoGo - Best POS Vietnam 2026](https://www.clockgogo.com/blog/top-10-best-pos-system-vietnam-2026) — Tổng quan thị trường
+- [Gitnux - Best Cell Phone Store POS 2026](https://gitnux.org/best/cell-phone-store-pos-software/) — So sánh đối thủ
+
+---
+
+*Nghiên cứu tính năng cho: PhoneShop - Hệ Thống POS Bán Lẻ Điện Thoại Di Động Việt Nam*
+*Nghiên cứu: 26-03-2026*
