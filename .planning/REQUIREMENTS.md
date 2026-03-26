@@ -1,180 +1,180 @@
-# Requirements: PhoneShop
+# Yêu Cầu: PhoneShop
 
-**Defined:** 2026-03-26
-**Core Value:** Enable efficient end-to-end management of mobile phone sales operations from purchase to after-sales service, with clear financial reporting for business decision-making.
+**Định nghĩa:** 26-03-2026
+**Giá trị cốt lõi:** Cho phép quản lý hiệu quả toàn bộ hoạt động bán hàng điện thoại di động từ mua hàng đến dịch vụ sau bán hàng, với báo cáo tài chính rõ ràng phục vụ ra quyết định kinh doanh.
 
-## v1 Requirements
+## Yêu Cầu v1
 
-### Authentication
+### Xác Thực
 
-- [ ] **AUTH-01**: User can log in with username/password
-- [ ] **AUTH-02**: User can log out from any page
-- [ ] **AUTH-03**: User session persists across browser refresh
-- [ ] **AUTH-04**: User account management (create, edit, delete users)
+- [ ] **AUTH-01**: Người dùng có thể đăng nhập bằng tên đăng nhập/mật khẩu
+- [ ] **AUTH-02**: Người dùng có thể đăng xuất từ bất kỳ trang nào
+- [ ] **AUTH-03**: Phiên người dùng được duy trì khi làm mới trình duyệt
+- [ ] **AUTH-04**: Quản lý tài khoản người dùng (tạo, sửa, xóa người dùng)
 
-### Product Catalog
+### Danh Mục Sản Phẩm
 
-- [ ] **PROD-01**: User can add products (phones, accessories)
-- [ ] **PROD-02**: User can edit product information
-- [ ] **PROD-03**: User can view product list with search/filter
-- [ ] **PROD-04**: User can set product pricing (buy price, sell price)
-- [ ] **PROD-05**: IMEI tracking for phones (unique serial number per device)
+- [ ] **PROD-01**: Người dùng có thể thêm sản phẩm (điện thoại, phụ kiện)
+- [ ] **PROD-02**: Người dùng có thể chỉnh sửa thông tin sản phẩm
+- [ ] **PROD-03**: Người dùng có thể xem danh sách sản phẩm với tìm kiếm/lọc
+- [ ] **PROD-04**: Người dùng có thể đặt giá sản phẩm (giá mua, giá bán)
+- [ ] **PROD-05**: Theo dõi IMEI cho điện thoại (số serial duy nhất cho mỗi thiết bị)
 
-### Import Management
+### Quản Lý Nhập Hàng
 
-- [ ] **IMPT-01**: User can create import orders from suppliers
-- [ ] **IMPT-02**: User can add IMEI serials to import orders
-- [ ] **IMPT-03**: User can view import history
-- [ ] **IMPT-04**: Import increases inventory automatically
+- [ ] **IMPT-01**: Người dùng có thể tạo đơn nhập hàng từ nhà cung cấp
+- [ ] **IMPT-02**: Người dùng có thể thêm serial IMEI vào đơn nhập hàng
+- [ ] **IMPT-03**: Người dùng có thể xem lịch sử nhập hàng
+- [ ] **IMPT-04**: Nhập hàng tự động tăng tồn kho
 
-### Inventory
+### Kho Hàng
 
-- [ ] **INV-01**: User can view current stock levels
-- [ ] **INV-02**: User can view stock by product
-- [ ] **INV-03**: User can view IMEI/serial status (available, sold, warranty)
-- [ ] **INV-04**: System prevents duplicate IMEI entries
-- [ ] **INV-05**: Audit trail for all inventory movements
+- [ ] **INV-01**: Người dùng có thể xem mức tồn kho hiện tại
+- [ ] **INV-02**: Người dùng có thể xem tồn kho theo sản phẩm
+- [ ] **INV-03**: Người dùng có thể xem trạng thái IMEI/serial (khả dụng, đã bán, bảo hành)
+- [ ] **INV-04**: Hệ thống ngăn chặn trùng lặp IMEI
+- [ ] **INV-05**: Nhật ký kiểm toán cho tất cả chuyển động kho hàng
 
-### Wholesale Sales
+### Bán Buôn
 
-- [ ] **WSAL-01**: User can create wholesale orders
-- [ ] **WSAL-02**: User can search products and add to wholesale order
-- [ ] **WSAL-03**: Wholesale price applied based on quantity tiers
-- [ ] **WSAL-04**: Inventory deducted atomically on wholesale order confirm
-- [ ] **WSAL-05**: User can print/export wholesale invoice
+- [ ] **WSAL-01**: Người dùng có thể tạo đơn hàng bán buôn
+- [ ] **WSAL-02**: Người dùng có thể tìm kiếm sản phẩm và thêm vào đơn bán buôn
+- [ ] **WSAL-03**: Áp dụng giá bán buôn dựa trên các bậc số lượng
+- [ ] **WSAL-04**: Tồn kho được trừ nguyên tử khi xác nhận đơn bán buôn
+- [ ] **WSAL-05**: Người dùng có thể in/xuất hóa đơn bán buôn
 
-### Retail Sales
+### Bán Lẻ
 
-- [ ] **RSAL-01**: User can create retail (POS) transactions
-- [ ] **RSAL-02**: User can scan/search products for retail sale
-- [ ] **RSAL-03**: User can assign IMEI to retail sale (for phones)
-- [ ] **RSAL-04**: Receipt/invoice generated for retail transaction
-- [ ] **RSAL-05**: Retail transaction updates inventory atomically
-- [ ] **RSAL-06**: User can process cash payments
+- [ ] **RSAL-01**: Người dùng có thể tạo giao dịch bán lẻ (POS)
+- [ ] **RSAL-02**: Người dùng có thể quét/tìm kiếm sản phẩm để bán lẻ
+- [ ] **RSAL-03**: Người dùng có thể gán IMEI cho đơn bán lẻ (cho điện thoại)
+- [ ] **RSAL-04**: Hóa đơn được tạo cho giao dịch bán lẻ
+- [ ] **RSAL-05**: Giao dịch bán lẻ cập nhật kho nguyên tử
+- [ ] **RSAL-06**: Người dùng có thể xử lý thanh toán tiền mặt
 
-### Returns
+### Đổi Trả
 
-- [ ] **RTN-01**: User can process product returns
-- [ ] **RTN-02**: Return reasons captured and tracked
-- [ ] **RTN-03**: Returned products restored to inventory
-- [ ] **RTN-04**: User can view returns history
+- [ ] **RTN-01**: Người dùng có thể xử lý đổi trả sản phẩm
+- [ ] **RTN-02**: Lý do đổi trả được ghi nhận và theo dõi
+- [ ] **RTN-03**: Sản phẩm đổi trả được khôi phục vào kho
+- [ ] **RTN-04**: Người dùng có thể xem lịch sử đổi trả
 
-### Ancillary Costs
+### Chi Phí Phụ
 
-- [ ] **COST-01**: User can record ancillary costs (rent, utilities, etc.)
-- [ ] **COST-02**: Costs categorized for reporting
-- [ ] **COST-03**: User can view cost history
+- [ ] **COST-01**: Người dùng có thể ghi nhận chi phí phụ (tiền thuê, điện nước, v.v.)
+- [ ] **COST-02**: Chi phí được phân loại để báo cáo
+- [ ] **COST-03**: Người dùng có thể xem lịch sử chi phí
 
-### Agency Reports
+### Báo Cáo Đại Lý
 
-- [ ] **ARPT-01**: User can view outgoing goods report
-- [ ] **ARPT-02**: User can view inventory status report
-- [ ] **ARPT-03**: Reports can be printed
+- [ ] **ARPT-01**: Người dùng có thể xem báo cáo hàng xuất
+- [ ] **ARPT-02**: Người dùng có thể xem báo cáo tình trạng tồn kho
+- [ ] **ARPT-03**: Báo cáo có thể được in
 
-### Company Reports
+### Báo Cáo Công Ty
 
-- [ ] **CRPT-01**: User can view import/export by product report
-- [ ] **CRPT-02**: User can view sales by day report
-- [ ] **CRPT-03**: User can view sales by employee report
-- [ ] **CRPT-04**: User can view revenue report by day
-- [ ] **CRPT-05**: User can view revenue report by month
-- [ ] **CRPT-06**: User can view revenue report by year
-- [ ] **CRPT-07**: Reports can be printed
+- [ ] **CRPT-01**: Người dùng có thể xem báo cáo nhập/xuất theo sản phẩm
+- [ ] **CRPT-02**: Người dùng có thể xem báo cáo bán hàng theo ngày
+- [ ] **CRPT-03**: Người dùng có thể xem báo cáo bán hàng theo nhân viên
+- [ ] **CRPT-04**: Người dùng có thể xem báo cáo doanh thu theo ngày
+- [ ] **CRPT-05**: Người dùng có thể xem báo cáo doanh thu theo tháng
+- [ ] **CRPT-06**: Người dùng có thể xem báo cáo doanh thu theo năm
+- [ ] **CRPT-07**: Báo cáo có thể được in
 
-## v2 Requirements
+## Yêu Cầu v2
 
-### Warranty & Service
+### Bảo Hành & Dịch Vụ
 
-- **WARR-01**: User can create warranty claims
-- **WARR-02**: User can track warranty status
-- **WARR-03**: User can manage repair service orders
-- **WARR-04**: Warranty claims linked to original sale (via IMEI)
+- **WARR-01**: Người dùng có thể tạo yêu cầu bảo hành
+- **WARR-02**: Người dùng có thể theo dõi trạng thái bảo hành
+- **WARR-03**: Người dùng có thể quản lý đơn sửa chữa
+- **WARR-04**: Yêu cầu bảo hành được liên kết với đơn bán ban đầu (qua IMEI)
 
-### Customer Management
+### Quản Lý Khách Hàng
 
-- **CUST-01**: User can manage customer database
-- **CUST-02**: Customer purchase history tracked
-- **CUST-03**: Customer contact information stored
+- **CUST-01**: Người dùng có thể quản lý cơ sở dữ liệu khách hàng
+- **CUST-02**: Lịch sử mua hàng của khách hàng được theo dõi
+- **CUST-03**: Thông tin liên hệ khách hàng được lưu trữ
 
-### Employee Management
+### Quản Lý Nhân Viên
 
-- **EMPM-01**: User can manage employee records
-- **EMPM-02**: Employee commission tracking
-- **EMPM-03**: Sales attribution to employees
+- **EMPM-01**: Người dùng có thể quản lý hồ sơ nhân viên
+- **EMPM-02**: Theo dõi hoa hồng nhân viên
+- **EMPM-03**: Gán doanh số cho nhân viên
 
-### E-Invoice Compliance
+### Tuân Thủ Hóa Đơn Điện Tử
 
-- **EINV-01**: Integration with Vietnamese tax authority (GDT)
-- **EINV-02**: Real-time e-invoice transmission
-- **EINV-03**: E-invoice validation and status tracking
+- **EINV-01**: Tích hợp với cơ quan thuế Việt Nam (Tổng cục Thuế)
+- **EINV-02**: Truyền hóa đơn điện tử theo thời gian thực
+- **EINV-03**: Xác thực và theo dõi trạng thái hóa đơn điện tử
 
-## Out of Scope
+## Ngoài Phạm Vi
 
-| Feature | Reason |
-|---------|--------|
-| Multi-store/warehouse support | Single location per requirements |
-| Payment gateway integration | Cash transactions only for v1 |
-| Online store/e-commerce | Physical retail store focus |
-| Mobile app | Web interface sufficient |
-| Real-time inventory alerts | Manual stock checks for v1 |
-| Customer loyalty programs | Add in future phases |
+| Tính năng | Lý do |
+|-----------|-------|
+| Hỗ trợ đa cửa hàng/kho | Một địa điểm theo yêu cầu |
+| Tích hợp cổng thanh toán | Chỉ giao dịch tiền mặt cho v1 |
+| Cửa hàng trực tuyến/thương mại điện tử | Tập trung cửa hàng bán lẻ thực |
+| Ứng dụng di động | Giao diện web là đủ |
+| Cảnh báo tồn kho thời gian thực | Kiểm tra kho thủ công cho v1 |
+| Chương trình khách hàng thân thiết | Thêm trong các giai đoạn tới |
 
-## Traceability
+## Truy Vết
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
-| PROD-01 | Phase 2 | Pending |
-| PROD-02 | Phase 2 | Pending |
-| PROD-03 | Phase 2 | Pending |
-| PROD-04 | Phase 2 | Pending |
-| PROD-05 | Phase 2 | Pending |
-| IMPT-01 | Phase 2 | Pending |
-| IMPT-02 | Phase 2 | Pending |
-| IMPT-03 | Phase 2 | Pending |
-| IMPT-04 | Phase 2 | Pending |
-| INV-01 | Phase 2 | Pending |
-| INV-02 | Phase 2 | Pending |
-| INV-03 | Phase 2 | Pending |
-| INV-04 | Phase 2 | Pending |
-| INV-05 | Phase 2 | Pending |
-| WSAL-01 | Phase 3 | Pending |
-| WSAL-02 | Phase 3 | Pending |
-| WSAL-03 | Phase 3 | Pending |
-| WSAL-04 | Phase 3 | Pending |
-| WSAL-05 | Phase 3 | Pending |
-| RSAL-01 | Phase 3 | Pending |
-| RSAL-02 | Phase 3 | Pending |
-| RSAL-03 | Phase 3 | Pending |
-| RSAL-04 | Phase 3 | Pending |
-| RSAL-05 | Phase 3 | Pending |
-| RSAL-06 | Phase 3 | Pending |
-| RTN-01 | Phase 3 | Pending |
-| RTN-02 | Phase 3 | Pending |
-| RTN-03 | Phase 3 | Pending |
-| RTN-04 | Phase 3 | Pending |
-| COST-01 | Phase 4 | Pending |
-| COST-02 | Phase 4 | Pending |
-| COST-03 | Phase 4 | Pending |
-| ARPT-01 | Phase 4 | Pending |
-| ARPT-02 | Phase 4 | Pending |
-| ARPT-03 | Phase 4 | Pending |
-| CRPT-01 | Phase 4 | Pending |
-| CRPT-02 | Phase 4 | Pending |
-| CRPT-03 | Phase 4 | Pending |
-| CRPT-04 | Phase 4 | Pending |
-| CRPT-05 | Phase 4 | Pending |
-| CRPT-06 | Phase 4 | Pending |
-| CRPT-07 | Phase 4 | Pending |
+| Yêu cầu | Giai đoạn | Trạng thái |
+|----------|-----------|-------------|
+| AUTH-01 | Giai đoạn 1 | Đang chờ |
+| AUTH-02 | Giai đoạn 1 | Đang chờ |
+| AUTH-03 | Giai đoạn 1 | Đang chờ |
+| AUTH-04 | Giai đoạn 1 | Đang chờ |
+| PROD-01 | Giai đoạn 2 | Đang chờ |
+| PROD-02 | Giai đoạn 2 | Đang chờ |
+| PROD-03 | Giai đoạn 2 | Đang chờ |
+| PROD-04 | Giai đoạn 2 | Đang chờ |
+| PROD-05 | Giai đoạn 2 | Đang chờ |
+| IMPT-01 | Giai đoạn 2 | Đang chờ |
+| IMPT-02 | Giai đoạn 2 | Đang chờ |
+| IMPT-03 | Giai đoạn 2 | Đang chờ |
+| IMPT-04 | Giai đoạn 2 | Đang chờ |
+| INV-01 | Giai đoạn 2 | Đang chờ |
+| INV-02 | Giai đoạn 2 | Đang chờ |
+| INV-03 | Giai đoạn 2 | Đang chờ |
+| INV-04 | Giai đoạn 2 | Đang chờ |
+| INV-05 | Giai đoạn 2 | Đang chờ |
+| WSAL-01 | Giai đoạn 3 | Đang chờ |
+| WSAL-02 | Giai đoạn 3 | Đang chờ |
+| WSAL-03 | Giai đoạn 3 | Đang chờ |
+| WSAL-04 | Giai đoạn 3 | Đang chờ |
+| WSAL-05 | Giai đoạn 3 | Đang chờ |
+| RSAL-01 | Giai đoạn 3 | Đang chờ |
+| RSAL-02 | Giai đoạn 3 | Đang chờ |
+| RSAL-03 | Giai đoạn 3 | Đang chờ |
+| RSAL-04 | Giai đoạn 3 | Đang chờ |
+| RSAL-05 | Giai đoạn 3 | Đang chờ |
+| RSAL-06 | Giai đoạn 3 | Đang chờ |
+| RTN-01 | Giai đoạn 3 | Đang chờ |
+| RTN-02 | Giai đoạn 3 | Đang chờ |
+| RTN-03 | Giai đoạn 3 | Đang chờ |
+| RTN-04 | Giai đoạn 3 | Đang chờ |
+| COST-01 | Giai đoạn 4 | Đang chờ |
+| COST-02 | Giai đoạn 4 | Đang chờ |
+| COST-03 | Giai đoạn 4 | Đang chờ |
+| ARPT-01 | Giai đoạn 4 | Đang chờ |
+| ARPT-02 | Giai đoạn 4 | Đang chờ |
+| ARPT-03 | Giai đoạn 4 | Đang chờ |
+| CRPT-01 | Giai đoạn 4 | Đang chờ |
+| CRPT-02 | Giai đoạn 4 | Đang chờ |
+| CRPT-03 | Giai đoạn 4 | Đang chờ |
+| CRPT-04 | Giai đoạn 4 | Đang chờ |
+| CRPT-05 | Giai đoạn 4 | Đang chờ |
+| CRPT-06 | Giai đoạn 4 | Đang chờ |
+| CRPT-07 | Giai đoạn 4 | Đang chờ |
 
-**Coverage:**
-- v1 requirements: 41 total
-- Mapped to phases: 41
-- Unmapped: 0 ✓
+**Phạm vi:**
+- Yêu cầu v1: 41 tổng cộng
+- Ánh xạ đến giai đoạn: 41
+- Chưa ánh xạ: 0 ✓
 
 ---
-*Requirements defined: 2026-03-26*
-*Last updated: 2026-03-26 after research synthesis*
+*Yêu cầu định nghĩa: 26-03-2026*
+*Cập nhật lần cuối: 26-03-2026 sau tổng hợp nghiên cứu*

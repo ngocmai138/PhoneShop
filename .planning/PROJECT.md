@@ -1,60 +1,60 @@
 # PhoneShop
 
-## What This Is
+## Mô Tả Dự Án
 
-A comprehensive mobile phone sales management system that handles the full business operations including inventory management, wholesale/retail sales, warranty/repair services, returns handling, and cost tracking. Includes reporting capabilities for agency operations (inventory, outgoing goods) and company-wide reporting (sales by employee, revenue by period).
+Hệ thống quản lý bán hàng điện thoại di động toàn diện, xử lý toàn bộ hoạt động kinh doanh bao gồm quản lý kho hàng, bán buôn/bán lẻ, dịch vụ bảo hành/sửa chữa, xử lý đổi trả và theo dõi chi phí. Bao gồm khả năng báo cáo cho hoạt động đại lý (tồn kho, hàng xuất) và báo cáo toàn công ty (bán hàng theo nhân viên, doanh thu theo kỳ).
 
-## Core Value
+## Giá Trị Cốt Lõi
 
-Enable efficient end-to-end management of mobile phone sales operations from purchase to after-sales service, with clear financial reporting for business decision-making.
+Cho phép quản lý hiệu quả toàn bộ hoạt động bán hàng điện thoại di động từ mua hàng đến dịch vụ sau bán hàng, với báo cáo tài chính rõ ràng phục vụ ra quyết định kinh doanh.
 
-## Requirements
+## Yêu Cầu
 
-### Validated
+### Đã Xác Nhận
 
-(None yet — ship to validate)
+(Chưa có — cần triển khai để xác nhận)
 
-### Active
+### Đang Thực Hiện
 
-- [ ] User authentication (login/logout, account management)
-- [ ] Product catalog management (phones, accessories)
-- [ ] Import management (supplier orders, incoming inventory)
-- [ ] Wholesale sales management
-- [ ] Retail sales management
-- [ ] Warranty service management
-- [ ] Repair service management
-- [ ] Returns handling
-- [ ] Ancillary cost tracking
-- [ ] Agency reports (outgoing goods, inventory levels)
-- [ ] Company reports (import/export by product, sales by day/employee)
-- [ ] Revenue reports by day/month/year with print capability
+- [ ] Xác thực người dùng (đăng nhập/đăng xuất, quản lý tài khoản)
+- [ ] Quản lý danh mục sản phẩm (điện thoại, phụ kiện)
+- [ ] Quản lý nhập hàng (đơn hàng nhà cung cấp, nhập kho)
+- [ ] Quản lý bán buôn
+- [ ] Quản lý bán lẻ
+- [ ] Quản lý dịch vụ bảo hành
+- [ ] Quản lý dịch vụ sửa chữa
+- [ ] Xử lý đổi trả
+- [ ] Theo dõi chi phí phụ
+- [ ] Báo cáo đại lý (hàng xuất, mức tồn kho)
+- [ ] Báo cáo công ty (nhập/xuất theo sản phẩm, bán theo ngày/nhân viên)
+- [ ] Báo cáo doanh thu theo ngày/tháng/năm có khả năng in
 
-### Out of Scope
+### Ngoài Phạm Vi
 
-- Real-time inventory alerts — manual stock checks sufficient for v1
-- Customer loyalty programs — add in future phases
-- Multi-store/warehouse support — single location only
-- Payment gateway integration — cash/check transactions only
+- Cảnh báo tồn kho thời gian thực — kiểm tra kho thủ công là đủ cho v1
+- Chương trình khách hàng thân thiết — thêm trong các giai đoạn tới
+- Hỗ trợ đa cửa hàng/kho — chỉ một địa điểm
+- Tích hợp cổng thanh toán — chỉ giao dịch tiền mặt/chéque
 
-## Context
+## Bối Cảnh
 
-- **Existing project**: ASP.NET Core 9.0 MVC boilerplate already created in D:\PhoneShop
-- **Language**: Vietnamese business requirements document provided
-- **Scope**: Single-store management, likely targeting small-to-medium phone retail businesses in Vietnam
+- **Dự án hiện có**: ASP.NET Core 9.0 MVC boilerplate đã được tạo tại D:\PhoneShop
+- **Ngôn ngữ**: Tài liệu yêu cầu kinh doanh tiếng Việt đã cung cấp
+- **Phạm vi**: Quản lý cửa hàng đơn, hướng đến doanh nghiệp bán lẻ điện thoại vừa và nhỏ tại Việt Nam
 
-## Constraints
+## Ràng Buộc
 
 - **Tech Stack**: C#, ASP.NET Core 9.0, SQL Server, Crystal Report
-- **Database**: SQL Server required per requirements
-- **Reporting**: Crystal Report for all report designs
+- **Cơ sở dữ liệu**: SQL Server theo yêu cầu đề tài
+- **Báo cáo**: Crystal Report cho tất cả thiết kế báo cáo
 
-## Key Decisions
+## Quyết Định Quan Trọng
 
-| Decision | Rationale | Outcome |
-|----------|-----------|---------|
-| ASP.NET Core 9.0 MVC | Existing boilerplate, supports required features | — Pending |
-| SQL Server | Required per project specifications | — Pending |
-| Crystal Report | Required for report generation | — Pending |
+| Quyết định | Lý do | Kết quả |
+|------------|-------|---------|
+| ASP.NET Core 9.0 MVC | Boilerplate hiện có, hỗ trợ các tính năng cần thiết | — Đang chờ |
+| SQL Server | Theo yêu cầu đề tài | — Đang chờ |
+| Crystal Report | Cho sinh báo cáo | — Đang chờ |
 
 ---
-*Last updated: 2026-03-26 after initialization*
+*Cập nhật lần cuối: 26-03-2026 sau khởi tạo*

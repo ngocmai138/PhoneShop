@@ -1,136 +1,136 @@
-# PhoneShop Roadmap
+# Lộ Trình: PhoneShop
 
-**Project:** PhoneShop - Vietnamese Mobile Phone Sales Management System  
-**Granularity:** Coarse (3-5 phases)  
-**Created:** 2026-03-26
-
----
-
-## Phases
-
-- [ ] **Phase 1: Authentication** - Secure user access and account management
-- [ ] **Phase 2: Inventory & Product Catalog** - Product management and stock tracking
-- [ ] **Phase 3: Sales Operations** - Wholesale, retail, and returns handling
-- [ ] **Phase 4: Billing & Reports** - Cost tracking and comprehensive reporting
+**Dự án:** PhoneShop - Hệ Thống Quản Lý Bán Hàng Điện Thoại Di Động Việt Nam  
+**Độ chi tiết:** Thô (3-5 giai đoạn)  
+**Tạo:** 26-03-2026
 
 ---
 
-## Phase Details
+## Các Giai Đoạn
 
-### Phase 1: Authentication
-
-**Goal:** Users can securely access the system with appropriate access controls
-
-**Depends on:** Nothing (foundation)
-
-**Requirements:** AUTH-01, AUTH-02, AUTH-03, AUTH-04
-
-**Success Criteria** (what must be TRUE):
-1. User can log in with valid username/password credentials
-2. User session persists across browser refreshes without re-authentication
-3. User can log out from any page in the application
-4. Administrators can create, edit, and delete user accounts
-
-**Plans:** TBD
+- [ ] **Giai đoạn 1: Xác Thực** - Truy cập người dùng an toàn và quản lý tài khoản
+- [ ] **Giai đoạn 2: Kho Hàng & Danh Mục Sản Phẩm** - Quản lý sản phẩm và theo dõi tồn kho
+- [ ] **Giai đoạn 3: Hoạt Động Bán Hàng** - Bán buôn, bán lẻ và xử lý đổi trả
+- [ ] **Giai đoạn 4: Hóa Đơn & Báo Cáo** - Theo dõi chi phí và báo cáo kinh doanh toàn diện
 
 ---
 
-### Phase 2: Inventory & Product Catalog
+## Chi Tiết Từng Giai Đoạn
 
-**Goal:** Users can manage product catalog and track inventory with IMEI support
+### Giai Đoạn 1: Xác Thực
 
-**Depends on:** Phase 1 (authentication required for user attribution)
+**Mục tiêu:** Người dùng có thể truy cập hệ thống một cách an toàn với kiểm soát truy cập phù hợp
 
-**Requirements:** PROD-01, PROD-02, PROD-03, PROD-04, PROD-05, IMPT-01, IMPT-02, IMPT-03, IMPT-04, INV-01, INV-02, INV-03, INV-04, INV-05
+**Phụ thuộc:** Không có (nền tảng)
 
-**Success Criteria** (what must be TRUE):
-1. User can add, edit, and view products with search/filter capability
-2. User can set buy price and sell price for each product
-3. User can track phones by unique IMEI serial numbers
-4. User can create import orders from suppliers and assign IMEI to orders
-5. User can view current stock levels by product and IMEI status
-6. System prevents duplicate IMEI entries across all inventory
+**Yêu cầu:** AUTH-01, AUTH-02, AUTH-03, AUTH-04
 
-**Plans:** TBD
+**Tiêu Chí Thành Công** (điều kiện phải ĐÚNG):
+1. Người dùng có thể đăng nhập với tên đăng nhập/mật khẩu hợp lệ
+2. Phiên người dùng được duy trì khi làm mới trình duyệt mà không cần đăng nhập lại
+3. Người dùng có thể đăng xuất từ bất kỳ trang nào trong ứng dụng
+4. Quản trị viên có thể tạo, sửa và xóa tài khoản người dùng
 
----
-
-### Phase 3: Sales Operations
-
-**Goal:** Users can process wholesale and retail sales, handle returns, and manage cash transactions
-
-**Depends on:** Phase 2 (requires product catalog and inventory)
-
-**Requirements:** WSAL-01, WSAL-02, WSAL-03, WSAL-04, WSAL-05, RSAL-01, RSAL-02, RSAL-03, RSAL-04, RSAL-05, RSAL-06, RTN-01, RTN-02, RTN-03, RTN-04
-
-**Success Criteria** (what must be TRUE):
-1. User can create wholesale orders with quantity-based pricing tiers
-2. User can create retail (POS) transactions with product search
-3. User can assign IMEI to retail sales for phone products
-4. Inventory is deducted atomically when sales are confirmed
-5. User can process cash payments and generate receipts/invoices
-6. User can process returns with reasons and restore products to inventory
-
-**Plans:** TBD
+**Kế hoạch:** Cần xác định
 
 ---
 
-### Phase 4: Billing & Reports
+### Giai Đoạn 2: Kho Hàng & Danh Mục Sản Phẩm
 
-**Goal:** Users can track ancillary costs and generate comprehensive business reports
+**Mục tiêu:** Người dùng có thể quản lý danh mục sản phẩm và theo dõi tồn kho với hỗ trợ IMEI
 
-**Depends on:** Phase 3 (requires sales transactions for reporting)
+**Phụ thuộc:** Giai đoạn 1 (yêu cầu xác thực để gán người dùng)
 
-**Requirements:** COST-01, COST-02, COST-03, ARPT-01, ARPT-02, ARPT-03, CRPT-01, CRPT-02, CRPT-03, CRPT-04, CRPT-05, CRPT-06, CRPT-07
+**Yêu cầu:** PROD-01, PROD-02, PROD-03, PROD-04, PROD-05, IMPT-01, IMPT-02, IMPT-03, IMPT-04, INV-01, INV-02, INV-03, INV-04, INV-05
 
-**Success Criteria** (what must be TRUE):
-1. User can record and categorize ancillary costs (rent, utilities, etc.)
-2. User can view outgoing goods report for agency operations
-3. User can view inventory status report with current stock levels
-4. User can view import/export report by product
-5. User can view sales reports by day and by employee
-6. User can view revenue reports by day, month, and year
-7. All reports can be printed or exported
+**Tiêu Chí Thành Công** (điều kiện phải ĐÚNG):
+1. Người dùng có thể thêm, sửa và xem sản phẩm với khả năng tìm kiếm/lọc
+2. Người dùng có thể đặt giá mua và giá bán cho mỗi sản phẩm
+3. Người dùng có thể theo dõi điện thoại bằng số serial IMEI duy nhất
+4. Người dùng có thể tạo đơn nhập hàng từ nhà cung cấp và gán IMEI cho đơn hàng
+5. Người dùng có thể xem mức tồn kho hiện tại theo sản phẩm và trạng thái IMEI
+6. Hệ thống ngăn chặn trùng lặp IMEI trong toàn bộ kho hàng
 
-**Plans:** TBD
-
----
-
-## Progress
-
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. Authentication | 0/1 | Not started | - |
-| 2. Inventory & Product Catalog | 0/1 | Not started | - |
-| 3. Sales Operations | 0/1 | Not started | - |
-| 4. Billing & Reports | 0/1 | Not started | - |
+**Kế hoạch:** Cần xác định
 
 ---
 
-## Research Flags
+### Giai Đoạn 3: Hoạt Động Bán Hàng
 
-| Phase | Flag | Action |
-|-------|------|--------|
-| Phase 4 | Reporting Tool | Crystal Reports does NOT support .NET Core. Decision required: FastReport.OpenSource, SSRS2.NETCore, or CrystalReportsRunner proxy |
-| Phase 4 | E-Invoice | Vietnamese Decree 70/2025 compliance - research GDT portal requirements |
+**Mục tiêu:** Người dùng có thể xử lý bán buôn và bán lẻ, xử lý đổi trả và quản lý giao dịch tiền mặt
+
+**Phụ thuộc:** Giai đoạn 2 (yêu cầu danh mục sản phẩm và kho hàng)
+
+**Yêu cầu:** WSAL-01, WSAL-02, WSAL-03, WSAL-04, WSAL-05, RSAL-01, RSAL-02, RSAL-03, RSAL-04, RSAL-05, RSAL-06, RTN-01, RTN-02, RTN-03, RTN-04
+
+**Tiêu Chí Thành Công** (điều kiện phải ĐÚNG):
+1. Người dùng có thể tạo đơn hàng bán buôn với các bậc giá theo số lượng
+2. Người dùng có thể tạo giao dịch bán lẻ (POS) với tìm kiếm sản phẩm
+3. Người dùng có thể gán IMEI cho đơn bán lẻ cho sản phẩm điện thoại
+4. Kho hàng được trừ nguyên tử khi bán hàng được xác nhận
+5. Người dùng có thể xử lý thanh toán tiền mặt và tạo biên nhận/hóa đơn
+6. Người dùng có thể xử lý đổi trả với lý do và khôi phục sản phẩm vào kho
+
+**Kế hoạch:** Cần xác định
 
 ---
 
-## Dependencies
+### Giai Đoạn 4: Hóa Đơn & Báo Cáo
+
+**Mục tiêu:** Người dùng có thể theo dõi chi phí phụ và tạo báo cáo kinh doanh toàn diện
+
+**Phụ thuộc:** Giai đoạn 3 (yêu cầu giao dịch bán hàng cho báo cáo)
+
+**Yêu cầu:** COST-01, COST-02, COST-03, ARPT-01, ARPT-02, ARPT-03, CRPT-01, CRPT-02, CRPT-03, CRPT-04, CRPT-05, CRPT-06, CRPT-07
+
+**Tiêu Chí Thành Công** (điều kiện phải ĐÚNG):
+1. Người dùng có thể ghi nhận và phân loại chi phí phụ (tiền thuê, điện nước, v.v.)
+2. Người dùng có thể xem báo cáo hàng xuất cho hoạt động đại lý
+3. Người dùng có thể xem báo cáo tình trạng tồn kho với mức tồn kho hiện tại
+4. Người dùng có thể xem báo cáo nhập/xuất theo sản phẩm
+5. Người dùng có thể xem báo cáo bán hàng theo ngày và theo nhân viên
+6. Người dùng có thể xem báo cáo doanh thu theo ngày, tháng và năm
+7. Tất cả báo cáo có thể được in hoặc xuất
+
+**Kế hoạch:** Cần xác định
+
+---
+
+## Tiến Độ
+
+| Giai đoạn | Kế hoạch hoàn thành | Trạng thái | Hoàn thành |
+|-----------|---------------------|------------|------------|
+| 1. Xác Thực | 0/1 | Chưa bắt đầu | - |
+| 2. Kho Hàng & Danh Mục Sản Phẩm | 0/1 | Chưa bắt đầu | - |
+| 3. Hoạt Động Bán Hàng | 0/1 | Chưa bắt đầu | - |
+| 4. Hóa Đơn & Báo Cáo | 0/1 | Chưa bắt đầu | - |
+
+---
+
+## Cờ Nghiên Cứu
+
+| Giai đoạn | Cờ | Hành động |
+|-----------|-----|----------|
+| Giai đoạn 4 | Công Cụ Báo Cáo | Crystal Reports không hỗ trợ .NET Core. Cần quyết định: FastReport.OpenSource, SSRS2.NETCore, hoặc CrystalReportsRunner proxy |
+| Giai đoạn 4 | Hóa Đơn Điện Tử | Tuân thủ Nghị định 70/2025 của Việt Nam - cần nghiên cứu yêu cầu cổng Tổng cục Thuế |
+
+---
+
+## Phụ Thuộc
 
 ```
-Phase 1 (Authentication)
+Giai đoạn 1 (Xác Thực)
     │
     ▼
-Phase 2 (Inventory & Product Catalog)
+Giai đoạn 2 (Kho Hàng & Danh Mục Sản Phẩm)
     │
     ▼
-Phase 3 (Sales Operations)
+Giai đoạn 3 (Hoạt Động Bán Hàng)
     │
     ▼
-Phase 4 (Billing & Reports)
+Giai đoạn 4 (Hóa Đơn & Báo Cáo)
 ```
 
 ---
 
-*Last updated: 2026-03-26*
+*Cập nhật lần cuối: 26-03-2026*
