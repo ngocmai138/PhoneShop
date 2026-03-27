@@ -1,0 +1,155 @@
+@model PhoneShop.ViewModels.ProductDetailViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Chi tiết Sản phẩm";
+    var vnCulture = new CultureInfo("vi-VN");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-box"></i> @ViewData["Title"]</h2>
+    <div>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">
+                <i class="bi bi-pencil"></i> Sửa
+            </a>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">Thông tin Sản phẩm</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="text-muted" style="width: 40%;">SKU:</th>
+                        <td><code>@Model.SKU</code></td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Tên:</th>
+                        <td><strong>@Model.Name</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Danh mục:</th>
+                        <td>@Model.CategoryName</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Thương hiệu:</th>
+                        <td>@Model.BrandName</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Giá mua:</th>
+                        <td>@Model.PurchasePrice.ToString("N0", vnCulture) ₫</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Giá bán:</th>
+                        <td class="text-success"><strong>@Model.SalePrice.ToString("N0", vnCulture) ₫</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">IMEI:</th>
+                        <td>
+                            @if (Model.HasImei)
+                            {
+                                <span class="badge bg-info"><i class="bi bi-qr-code"></i> Có</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Không</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Trạng thái:</th>
+                        <td>
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Không hoạt động</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">Tồn kho</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h3 class="text-primary">@Model.StockQuantity</h3>
+                        <small class="text-muted">Tổng số</small>
+                    </div>
+                </div>
+                <hr />
+                <div class="text-center">
+                    <small class="text-muted">Tồn kho tối thiểu: @Model.MinStock</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Danh sách IMEI</h5>
+                @if (Model.HasImei)
+                {
+                    <span class="badge bg-info">@Model.Imeis.Count IMEI</span>
+                }
+            </div>
+            <div class="card-body">
+                @if (!Model.HasImei)
+                {
+                    <p class="text-muted text-center">Sản phẩm này không theo dõi IMEI</p>
+                }
+                else if (!Model.Imeis.Any())
+                {
+                    <p class="text-muted text-center">Chưa có IMEI nào. Vui lòng tạo đơn nhập hàng để thêm IMEI.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>IMEI</th>
+                                    <th>Ngày nhập</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var imei in Model.Imeis.OrderByDescending(i => i.ImportedAt).Take(50))
+                                {
+                                    <tr>
+                                        <td><code>@imei.ImeiNumber</code></td>
+                                        <td>@imei.ImportedAt.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <span class="badge bg-secondary">@imei.StatusText</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (Model.Imeis.Count > 50)
+                    {
+                        <p class="text-muted text-center">Hiển thị 50/@Model.Imeis.Count IMEI gần nhất</p>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

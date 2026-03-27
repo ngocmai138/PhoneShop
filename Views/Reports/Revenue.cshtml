@@ -1,0 +1,78 @@
+@model IEnumerable<PhoneShop.ViewModels.RevenueViewModel>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Báo Cáo Doanh Thu";
+    var culture = new CultureInfo("vi-VN");
+}
+
+<h2>Báo Cáo Doanh Thu</h2>
+
+<div class="mb-3 no-print">
+    <button class="btn btn-secondary" onclick="window.print()">In Báo Cáo</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay Lại</a>
+</div>
+
+<form asp-action="Revenue" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Loại báo cáo</label>
+            <select name="period" class="form-control">
+                <option value="day" selected="@(ViewBag.Period == "day")">Theo ngày</option>
+                <option value="month" selected="@(ViewBag.Period == "month")">Theo tháng</option>
+                <option value="year" selected="@(ViewBag.Period == "year")">Theo năm</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label>Từ ngày</label>
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>Đến ngày</label>
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn btn-primary w-100">Xem</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>@ViewBag.PeriodLabel</th>
+            <th class="text-center">Số giao dịch</th>
+            <th class="text-end">Doanh thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var totalRevenue = Model?.Sum(r => r.TotalRevenue) ?? 0m;
+            var totalTransactions = Model?.Sum(r => r.TransactionCount) ?? 0;
+        }
+        @if (Model != null)
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Period</td>
+                    <td class="text-center">@item.TransactionCount</td>
+                    <td class="text-end">@item.TotalRevenue.ToString("N0", culture) ₫</td>
+                </tr>
+            }
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-secondary">
+            <td class="text-center"><strong>Tổng cộng</strong></td>
+            <td class="text-center"><strong>@totalTransactions</strong></td>
+            <td class="text-end"><strong>@totalRevenue.ToString("N0", culture) ₫</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<style>
+@@media print {
+    .no-print { display: none !important; }
+}
+</style>

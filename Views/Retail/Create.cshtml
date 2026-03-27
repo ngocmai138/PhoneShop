@@ -1,0 +1,33 @@
+@model PhoneShop.Models.Entities.RetailTransaction
+
+@{
+    ViewData["Title"] = "Bán Hàng Mới";
+}
+
+<h2>Bán Hàng Mới (POS)</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Tên Khách Hàng (tùy chọn)</label>
+                <input asp-for="CustomerName" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Điện Thoại (tùy chọn)</label>
+                <input asp-for="CustomerPhone" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Ghi Chú (tùy chọn)</label>
+        <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+    </div>
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">Bắt Đầu Bán Hàng</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </div>
+</form>

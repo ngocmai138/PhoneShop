@@ -1,0 +1,123 @@
+@model PhoneShop.ViewModels.EditProductViewModel
+@{
+    ViewData["Title"] = "Sửa Sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-box"></i> @ViewData["Title"]</h2>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <input type="hidden" asp-for="ProductId" />
+            <input type="hidden" asp-for="HasExistingImeis" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="SKU" class="form-label"></label>
+                        <input asp-for="SKU" class="form-control" />
+                        <span asp-validation-for="SKU" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="CategoryId" class="form-label"></label>
+                        <select asp-for="CategoryId" class="form-select" asp-items="@(new SelectList(Model.Categories, "CategoryId", "Name"))">
+                            <option value="">-- Chọn danh mục --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="BrandId" class="form-label"></label>
+                        <select asp-for="BrandId" class="form-select" asp-items="@(new SelectList(Model.Brands, "BrandId", "Name"))">
+                            <option value="">-- Chọn thương hiệu --</option>
+                        </select>
+                        <span asp-validation-for="BrandId" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="PurchasePrice" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="PurchasePrice" class="form-control" type="number" step="1000" />
+                            <span class="input-group-text">₫</span>
+                        </div>
+                        <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="SalePrice" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="SalePrice" class="form-control" type="number" step="1000" />
+                            <span class="input-group-text">₫</span>
+                        </div>
+                        <span asp-validation-for="SalePrice" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="MinStock" class="form-label"></label>
+                        <input asp-for="MinStock" class="form-control" type="number" />
+                        <span asp-validation-for="MinStock" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="form-check">
+                    <input asp-for="HasImei" class="form-check-input" />
+                    <label asp-for="HasImei" class="form-check-label">
+                        <i class="bi bi-qr-code"></i> Sản phẩm có IMEI
+                    </label>
+                    @if (Model.HasExistingImeis)
+                    {
+                        <small class="text-warning d-block">
+                            <i class="bi bi-exclamation-triangle"></i> Không thể thay đổi vì đã có IMEI trong hệ thống
+                        </small>
+                    }
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Hoạt động</label>
+                </div>
+            </div>
+
+            <hr />
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Hủy
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Lưu Thay đổi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

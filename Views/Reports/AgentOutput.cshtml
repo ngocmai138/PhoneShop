@@ -1,0 +1,77 @@
+@model IEnumerable<PhoneShop.Models.Entities.WholesaleOrder>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Báo Cáo Hàng Xuất";
+    var culture = new CultureInfo("vi-VN");
+}
+
+<h2>Báo Cáo Hàng Xuất (Đại Lý)</h2>
+
+<div class="mb-3 no-print">
+    <button class="btn btn-secondary" onclick="window.print()">In Báo Cáo</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay Lại</a>
+</div>
+
+<form asp-action="AgentOutput" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <label>Từ ngày</label>
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label>Đến ngày</label>
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn btn-primary w-100">Xem</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Ngày</th>
+            <th>Số đơn</th>
+            <th>Khách hàng</th>
+            <th>Điện thoại</th>
+            <th>Sản phẩm</th>
+            <th class="text-end">Số lượng</th>
+            <th class="text-end">Thành tiền</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            @foreach (var item in order.Items)
+            {
+                <tr>
+                    <td>@order.CreatedAt.ToString("dd/MM/yyyy")</td>
+                    <td>@order.OrderNumber</td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.CustomerPhone</td>
+                    <td>@item.Product?.Name</td>
+                    <td class="text-end">@item.Quantity</td>
+                    <td class="text-end">@item.Total.ToString("N0", culture) ₫</td>
+                    <td>@order.Status</td>
+                </tr>
+            }
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-secondary">
+            <td colspan="6" class="text-end"><strong>Tổng cộng:</strong></td>
+            <td class="text-end"><strong>@Model.Sum(o => o.Total).ToString("N0", culture) ₫</strong></td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
+<style>
+@@media print {
+    .no-print { display: none !important; }
+    body { font-size: 12px; }
+}
+</style>

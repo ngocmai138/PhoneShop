@@ -1,0 +1,63 @@
+@model PhoneShop.Models.Entities.Expense
+@using PhoneShop.Models.Enums
+@{
+    ViewData["Title"] = "Sửa Chi Phí";
+}
+
+<h2>Sửa Chi Phí</h2>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ExpenseId" />
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Loại chi phí *</label>
+                <select asp-for="Category" class="form-control" required>
+                    @foreach (ExpenseCategory cat in Enum.GetValues<ExpenseCategory>())
+                    {
+                        <option value="@cat">@GetCategoryName(cat)</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Số tiền *</label>
+                <input asp-for="Amount" class="form-control" type="number" step="1000" min="0" required />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Ngày *</label>
+                <input asp-for="ExpenseDate" class="form-control" type="date" required />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Ghi chú</label>
+                <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </div>
+</form>
+
+@functions {
+    string GetCategoryName(ExpenseCategory category) => category switch
+    {
+        ExpenseCategory.Rent => "Tiền thuê",
+        ExpenseCategory.Electricity => "Điện",
+        ExpenseCategory.Water => "Nước",
+        ExpenseCategory.Internet => "Internet",
+        ExpenseCategory.Salary => "Lương",
+        ExpenseCategory.Marketing => "Marketing",
+        ExpenseCategory.Other => "Khác",
+        _ => category.ToString()
+    };
+}

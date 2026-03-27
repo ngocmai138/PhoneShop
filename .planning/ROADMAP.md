@@ -99,7 +99,8 @@
 6. Người dùng có thể xem báo cáo doanh thu theo ngày, tháng và năm
 7. Tất cả báo cáo có thể được in hoặc xuất
 
-**Plans:** Cần xác định
+**Plans:** 1/1 planned
+- [ ] 04-PLAN.md — Chi phí phụ và báo cáo kinh doanh (Expense CRUD, Agent Reports, Company Reports)
 
 ---
 

@@ -1,83 +1,83 @@
-# AGENTS.md - PhoneShop Development Guide
+# AGENTS.md - Hướng Dẫn Phát Triển PhoneShop
 
-This document provides guidance for AI agents working in this codebase.
+Tài liệu này cung cấp hướng dẫn cho các AI agents làm việc trong codebase này.
 
-## Project Overview
+## Tổng Quan Dự Án
 
-**PhoneShop** is an ASP.NET Core 9.0 MVC web application.
+**PhoneShop** là ứng dụng web ASP.NET Core 9.0 MVC.
 
-## Build Commands
+## Các Lệnh Build
 
 ```bash
-# Build the project
+# Build project
 dotnet build
 
-# Build Release configuration
+# Build cấu hình Release
 dotnet build --configuration Release
 
-# Clean and rebuild
+# Clean và rebuild
 dotnet clean && dotnet build
 
-# Run the application
+# Chạy ứng dụng
 dotnet run
 
-# Run with specific URL
+# Chạy với URL cụ thể
 dotnet run --urls "http://localhost:5000"
 ```
 
-## Test Commands
+## Các Lệnh Test
 
 ```bash
-# Run all tests (if test project exists)
+# Chạy tất cả tests (nếu có test project)
 dotnet test
 
-# Run a single test
+# Chạy một test duy nhất
 dotnet test --filter "FullyQualifiedName~TestClassName.TestMethodName"
 
-# Run tests with coverage
+# Chạy tests với coverage
 dotnet test --collect:"XPlat Code Coverage"
 
-# Run tests in Release mode
+# Chạy tests ở chế độ Release
 dotnet test --configuration Release
 ```
 
-## Code Style Guidelines
+## Quy Tắc Viết Code
 
-### General Conventions
+### Quy Ước Chung
 
 - Target Framework: .NET 9.0
-- Language version: Latest (implicit)
-- Nullable: Enabled (`<Nullable>enable</Nullable>`)
-- Implicit Usings: Enabled
+- Ngôn ngữ: Latest (implicit)
+- Nullable: Bật (`<Nullable>enable</Nullable>`)
+- Implicit Usings: Bật
 
-### File Organization
+### Tổ Chức File
 
-- Controllers: `Controllers/` directory
-- Models: `Models/` directory
-- Views: `Views/` directory
-- Static assets: `wwwroot/` directory
+- Controllers: thư mục `Controllers/`
+- Models: thư mục `Models/`
+- Views: thư mục `Views/`
+- Static assets: thư mục `wwwroot/`
 
-### Naming Conventions
+### Quy Ước Đặt Tên
 
-| Element | Convention | Example |
-|---------|------------|---------|
+| Element | Quy ước | Ví dụ |
+|---------|----------|-------|
 | Classes | PascalCase | `HomeController`, `ErrorViewModel` |
 | Properties | PascalCase | `RequestId`, `ShowRequestId` |
 | Methods | PascalCase | `Index()`, `Privacy()` |
-| Private fields | _camelCase with underscore | `_logger` |
+| Private fields | _camelCase với dấu gạch dưới | `_logger` |
 | Parameters | camelCase | `ILogger<T> logger` |
 | Namespaces | PascalCase | `PhoneShop.Controllers` |
-| Files | Match class name | `HomeController.cs` |
+| Files | Giống tên class | `HomeController.cs` |
 
-### C# Formatting
+### Định Dạng C#
 
-- Use file-scoped namespaces (no braces around namespace)
-- Braces on new line for classes/methods
-- Use expression-bodied members where appropriate
-- Avoid `this.` qualifier
+- Sử dụng file-scoped namespaces (không có dấu ngoặc nhọn quanh namespace)
+- Dấu ngoặc nhọn trên dòng mới cho classes/methods
+- Sử dụng expression-bodied members khi phù hợp
+- Tránh qualifier `this.`
 
 ```csharp
-// CORRECT
+// ĐÚNG
 namespace PhoneShop.Controllers;
 
 public class HomeController : Controller
@@ -90,7 +90,7 @@ public class HomeController : Controller
     }
 }
 
-// AVOID
+// TRÁNH
 namespace PhoneShop.Controllers
 {
     public class HomeController : Controller
@@ -106,22 +106,22 @@ namespace PhoneShop.Controllers
 
 ### Nullable Reference Types
 
-- Use `?` for nullable reference types
-- Use null-coalescing and null-conditional operators where safe
-- Initialize collection properties with empty collections, not null
+- Sử dụng `?` cho nullable reference types
+- Sử dụng null-coalescing và null-conditional operators khi an toàn
+- Khởi tạo collection properties với empty collections, không phải null
 
 ```csharp
-// CORRECT
+// ĐÚNG
 public string? RequestId { get; set; }
 
-// CORRECT - property with expression body
+// ĐÚNG - property với expression body
 public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
 ```
 
 ### Dependency Injection
 
-- Use constructor injection for services
-- Use `ILogger<T>` for logging
+- Sử dụng constructor injection cho services
+- Sử dụng `ILogger<T>` cho logging
 
 ```csharp
 public class HomeController : Controller
@@ -137,10 +137,10 @@ public class HomeController : Controller
 
 ### ASP.NET Core MVC Patterns
 
-- Follow standard MVC naming: `{Controller}/{Action}/{id?}`
-- Use controller attributes for routing and HTTP methods
-- Return `IActionResult` or specific result types
-- Use view models for strongly-typed views
+- Tuân theo MVC naming chuẩn: `{Controller}/{Action}/{id?}`
+- Sử dụng controller attributes cho routing và HTTP methods
+- Trả về `IActionResult` hoặc result types cụ thể
+- Sử dụng view models cho strongly-typed views
 
 ```csharp
 app.MapControllerRoute(
@@ -148,12 +148,12 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 ```
 
-### Error Handling
+### Xử Lý Lỗi
 
-- Use try-catch for expected exceptions
-- Log errors using `ILogger`
-- Use `ProblemDetails` or custom error views
-- Handle both development and production environments
+- Sử dụng try-catch cho expected exceptions
+- Log errors sử dụng `ILogger`
+- Sử dụng `ProblemDetails` hoặc custom error views
+- Xử lý cả development và production environments
 
 ```csharp
 if (!app.Environment.IsDevelopment())
@@ -165,15 +165,15 @@ if (!app.Environment.IsDevelopment())
 
 ### Using Statements
 
-- Rely on implicit usings from `Microsoft.NET.Sdk.Web`
-- Explicitly import only non-implicit namespaces
-- Use global usings for frequently used namespaces if needed
+- Dựa vào implicit usings từ `Microsoft.NET.Sdk.Web`
+- Chỉ import rõ ràng các namespaces không implicit
+- Sử dụng global usings cho các namespaces thường dùng nếu cần
 
 ### Razor Views
 
-- Use strongly-typed models (`@model`, `@model Type`)
-- Prefer tag helpers over HTML helpers
-- Use ViewImports for namespace imports
+- Sử dụng strongly-typed models (`@model`, `@model Type`)
+- Ưu tiên tag helpers hơn HTML helpers
+- Sử dụng ViewImports cho namespace imports
 
 ```csharp
 @using PhoneShop
@@ -183,8 +183,8 @@ if (!app.Environment.IsDevelopment())
 
 ### Attributes
 
-- Use appropriate attributes for caching, authorization, routing
-- Apply `[ResponseCache]` for response caching behavior
+- Sử dụng attributes phù hợp cho caching, authorization, routing
+- Áp dụng `[ResponseCache]` cho response caching behavior
 
 ```csharp
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -194,22 +194,22 @@ public IActionResult Error()
 }
 ```
 
-## Quality Checks
+## Kiểm Tra Chất Lượng
 
-After making changes, run:
+Sau khi thay đổi, chạy:
 
 ```bash
-# Build to verify no compilation errors
+# Build để xác minh không có lỗi compilation
 dotnet build
 
 # Format code
 dotnet format
 
-# Run analyzer (if configured)
+# Chạy analyzer (nếu được cấu hình)
 dotnet build
 ```
 
-## Common Patterns
+## Các Mẫu Phổ Biến
 
 ### View Model Pattern
 
@@ -234,4 +234,4 @@ _logger.LogError(exception, "Error in {Method}", nameof(MyMethod));
 
 - Development: `appsettings.Development.json`
 - Production: `appsettings.json`
-- Use `IConfiguration` or `IOptions<T>` pattern for settings
+- Sử dụng `IConfiguration` hoặc `IOptions<T>` pattern cho settings

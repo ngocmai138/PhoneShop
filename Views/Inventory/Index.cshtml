@@ -1,0 +1,105 @@
+@model IEnumerable<PhoneShop.ViewModels.InventoryViewModel>
+@{
+    ViewData["Title"] = "Tổng quan Tồn kho";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-boxes"></i> @ViewData["Title"]</h2>
+    <a asp-action="Movements" class="btn btn-outline-secondary">
+        <i class="bi bi-clock-history"></i> Lịch sử
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h3>@ViewBag.TotalProducts</h3>
+                <small>Tổng sản phẩm</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h3>@ViewBag.TotalStock</h3>
+                <small>Tổng tồn kho</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body text-center">
+                <h3>@ViewBag.LowStock</h3>
+                <small>Sắp hết hàng</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body text-center">
+                <h3>@ViewBag.OutOfStock</h3>
+                <small>Hết hàng</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header">
+        <h5 class="mb-0">Chi tiết Tồn kho</h5>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>SKU</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th class="text-center">Tổng</th>
+                            <th class="text-center">Đã đặt</th>
+                            <th class="text-center">Khả dụng</th>
+                            <th class="text-center">IMEI</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var stockClass = item.AvailableQuantity <= 0 ? "table-danger" : (item.AvailableQuantity <= item.MinStock ? "table-warning" : "");
+                            <tr class="@stockClass">
+                                <td><code>@item.SKU</code></td>
+                                <td><strong>@item.ProductName</strong></td>
+                                <td>@item.CategoryName</td>
+                                <td class="text-center">@item.Quantity</td>
+                                <td class="text-center">@item.ReservedQuantity</td>
+                                <td class="text-center"><strong>@item.AvailableQuantity</strong></td>
+                                <td class="text-center">
+                                    @if (item.HasImei)
+                                    {
+                                        <span class="badge bg-info"><i class="bi bi-qr-code"></i></span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="ByProduct" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-boxes text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-3">Chưa có dữ liệu tồn kho</p>
+            </div>
+        }
+    </div>
+</div>

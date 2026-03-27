@@ -26,14 +26,14 @@ requirements:
   - AUTH-04
 must_haves:
   truths:
-    - "User can see login page"
-    - "User can login with valid credentials"
-    - "User can logout from navbar"
-    - "Session persists on page refresh"
-    - "Admin can view user list"
-    - "Admin can create new user"
-    - "Admin can edit existing user"
-    - "Admin can delete user"
+    - "User có thể xem trang đăng nhập"
+    - "User có thể đăng nhập với thông tin hợp lệ"
+    - "User có thể đăng xuất từ navbar"
+    - "Session được duy trì khi refresh trang"
+    - "Admin có thể xem danh sách user"
+    - "Admin có thể tạo user mới"
+    - "Admin có thể sửa user hiện có"
+    - "Admin có thể xóa user"
   artifacts:
     - path: "Data/ApplicationDbContext.cs"
       provides: "Identity database context"
@@ -47,7 +47,7 @@ must_haves:
     - path: "Views/Account/Login.cshtml"
       provides: "Login form UI"
     - path: "Views/Shared/_Layout.cshtml"
-      provides: "Navbar with auth state"
+      provides: "Navbar với auth state"
       contains: "Login/Logout buttons"
   key_links:
     - from: "Program.cs"
@@ -69,10 +69,10 @@ must_haves:
 ---
 
 <objective>
-Implement complete authentication system with ASP.NET Core Identity including login/logout, session persistence, and admin user management.
+Triển khai hệ thống authentication hoàn chỉnh với ASP.NET Core Identity bao gồm login/logout, session persistence, và admin user management.
 
-Purpose: Secure access control foundation for all subsequent features
-Output: Working login/logout, persistent sessions, admin user CRUD
+Purpose: Nền tảng kiểm soát truy cập an toàn cho tất cả các tính năng tiếp theo
+Output: Login/logout hoạt động, sessions persis, admin user CRUD
 </objective>
 
 <context>
@@ -80,9 +80,9 @@ Output: Working login/logout, persistent sessions, admin user CRUD
 @D:\PhoneShop\Program.cs
 @D:\PhoneShop\AGENTS.md
 
-**Stack decisions from research:**
+**Quyết định stack từ research:**
 - ASP.NET Core 9.0 + EF Core 9 + SQL Server
-- ASP.NET Core Identity for authentication
+- ASP.NET Core Identity cho authentication
 - Cookie-based session persistence
 - Role-based authorization (Admin, Staff roles)
 </context>
@@ -90,7 +90,7 @@ Output: Working login/logout, persistent sessions, admin user CRUD
 <tasks>
 
 <task type="auto">
-  <name>Task 1: Configure ASP.NET Core Identity with EF Core</name>
+  <name>Task 1: Cấu hình ASP.NET Core Identity với EF Core</name>
   <files>
     - PhoneShop.csproj
     - appsettings.json
@@ -98,12 +98,12 @@ Output: Working login/logout, persistent sessions, admin user CRUD
     - Models/ApplicationUser.cs
   </files>
   <action>
-    **Install NuGet packages:**
+    **Cài đặt NuGet packages:**
     - Microsoft.AspNetCore.Identity.EntityFrameworkCore
     - Microsoft.EntityFrameworkCore.SqlServer
     - Microsoft.EntityFrameworkCore.Design
 
-    **Update PhoneShop.csproj** to add packages via PackageReference:
+    **Cập nhật PhoneShop.csproj** để thêm packages qua PackageReference:
     ```xml
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" />
@@ -113,29 +113,29 @@ Output: Working login/logout, persistent sessions, admin user CRUD
     </PackageReference>
     ```
 
-    **Update appsettings.json** to add ConnectionStrings:
+    **Cập nhật appsettings.json** để thêm ConnectionStrings:
     ```json
     "ConnectionStrings": {
       "DefaultConnection": "Server=localhost;Database=PhoneShop;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
     }
     ```
 
-    **Create Data/ApplicationDbContext.cs:**
-    - Inherit from IdentityDbContext<ApplicationUser>
-    - Add DbSet for custom ApplicationUser
-    - Override OnModelCreating to configure Identity tables with Vietnamese naming
+    **Tạo Data/ApplicationDbContext.cs:**
+    - Inherit từ IdentityDbContext<ApplicationUser>
+    - Thêm DbSet cho custom ApplicationUser
+    - Override OnModelCreating để cấu hình Identity tables với Vietnamese naming
 
-    **Create Models/ApplicationUser.cs:**
-    - Inherit from IdentityUser
-    - Add FullName property (string, max 100)
-    - Add CreatedAt property (DateTime)
-    - Apply Vietnamese culture for date formatting
+    **Tạo Models/ApplicationUser.cs:**
+    - Inherit từ IdentityUser
+    - Thêm property FullName (string, max 100)
+    - Thêm property CreatedAt (DateTime)
+    - Áp dụng Vietnamese culture cho date formatting
 
-    **Update Program.cs:**
-    - Add DbContext: builder.Services.AddDbContext<ApplicationDbContext>
-    - Add Identity: builder.Services.AddIdentity<ApplicationUser, IdentityRole>
-    - Configure cookie: 7-day expiration, sliding expiration, httpOnly
-    - Add authentication middleware order (UseAuthentication before UseAuthorization)
+    **Cập nhật Program.cs:**
+    - Thêm DbContext: builder.Services.AddDbContext<ApplicationDbContext>
+    - Thêm Identity: builder.Services.AddIdentity<ApplicationUser, IdentityRole>
+    - Cấu hình cookie: 7-day expiration, sliding expiration, httpOnly
+    - Thêm authentication middleware order (UseAuthentication trước UseAuthorization)
   </action>
   <verify>
     <automated>cd D:\PhoneShop && dotnet build</automated>
@@ -144,36 +144,36 @@ Output: Working login/logout, persistent sessions, admin user CRUD
 </task>
 
 <task type="auto">
-  <name>Task 2: Create Login/Logout functionality</name>
+  <name>Task 2: Tạo chức năng Login/Logout</name>
   <files>
     - Controllers/AccountController.cs
     - Views/Account/Login.cshtml
     - Views/Shared/_Layout.cshtml
   </files>
   <action>
-    **Create Controllers/AccountController.cs:**
+    **Tạo Controllers/AccountController.cs:**
     - GET /Account/Login - Return empty LoginViewModel
     - POST /Account/Login - Validate ModelState, FindByEmailAsync, CheckPasswordAsync, SignInManager.PasswordSignInAsync, redirect to /Home/Index on success, return error on failure
     - POST /Account/Logout - SignInManager.SignOutAsync, redirect to /Account/Login
-    - Add [AllowAnonymous] attribute to Login actions
-    - Add [Authorize] attribute to Logout action
+    - Thêm [AllowAnonymous] attribute vào Login actions
+    - Thêm [Authorize] attribute vào Logout action
 
-    **Create Views/Account/Login.cshtml:**
-    - Model: LoginViewModel with Email, Password properties
-    - Bootstrap 5 card layout with form
+    **Tạo Views/Account/Login.cshtml:**
+    - Model: LoginViewModel với Email, Password properties
+    - Bootstrap 5 card layout với form
     - Email input (type="email", required)
     - Password input (type="password", required)
     - "Remember me" checkbox
-    - Submit button with loading state
-    - Display error message for invalid login
+    - Submit button với loading state
+    - Display error message cho invalid login
     - Action points to correct POST endpoint
 
-    **Update Views/Shared/_Layout.cshtml:**
-    - Add using for Microsoft.AspNetCore.Identity
-    - Inject SignInManager<ApplicationUser> and UserManager<ApplicationUser>
-    - Show user name + logout button in navbar when authenticated
-    - Show login link when not authenticated
-    - Wrap protected content with @if (SignInManager.IsSignedIn(User))
+    **Cập nhật Views/Shared/_Layout.cshtml:**
+    - Thêm using cho Microsoft.AspNetCore.Identity
+    - Inject SignInManager<ApplicationUser> và UserManager<ApplicationUser>
+    - Show user name + logout button in navbar khi authenticated
+    - Show login link khi not authenticated
+    - Wrap protected content với @if (SignInManager.IsSignedIn(User))
   </action>
   <verify>
     <automated>cd D:\PhoneShop && dotnet build</automated>
@@ -182,7 +182,7 @@ Output: Working login/logout, persistent sessions, admin user CRUD
 </task>
 
 <task type="auto">
-  <name>Task 3: Create User Management (Admin only)</name>
+  <name>Task 3: Tạo User Management (Admin only)</name>
   <files>
     - Controllers/UsersController.cs
     - Views/Users/Index.cshtml
@@ -191,65 +191,65 @@ Output: Working login/logout, persistent sessions, admin user CRUD
     - Views/Users/Delete.cshtml
   </files>
   <action>
-    **Create Controllers/UsersController.cs:**
-    - Add [Authorize(Roles = "Admin")] attribute
-    - GET /Users/Index - List all users using UserManager, show Email, FullName, LockoutStatus
+    **Tạo Controllers/UsersController.cs:**
+    - Thêm [Authorize(Roles = "Admin")] attribute
+    - GET /Users/Index - List all users sử dụng UserManager, show Email, FullName, LockoutStatus
     - GET /Users/Create - Return empty CreateUserViewModel
-    - POST /Users/Create - Validate ModelState, CreateAsync with password, redirect to Index or show errors
+    - POST /Users/Create - Validate ModelState, CreateAsync với password, redirect to Index hoặc show errors
     - GET /Users/Edit/{id} - Get user by Id, return EditUserViewModel
     - POST /Users/Edit/{id} - Update Email, FullName via UpdateAsync
     - GET /Users/Delete/{id} - Get user, return DeleteUserViewModel
     - POST /Users/Delete/{id} - DeleteAsync, redirect to Index
-    - Add [ValidateAntiForgeryToken] to all POST actions
-    - Prevent deletion of currently logged-in user
+    - Thêm [ValidateAntiForgeryToken] vào tất cả POST actions
+    - Prevent deletion của currently logged-in user
 
-    **Create Views/Users/Index.cshtml:**
-    - Bootstrap table with columns: Email, Full Name, Status, Actions
+    **Tạo Views/Users/Index.cshtml:**
+    - Bootstrap table với columns: Email, Full Name, Status, Actions
     - Status shows "Locked" or "Active" badge
     - Action buttons: Edit (pencil icon), Delete (trash icon)
     - Search/filter by email (optional enhancement)
     - "Create New User" button at top
 
-    **Create Views/Users/Create.cshtml:**
+    **Tạo Views/Users/Create.cshtml:**
     - Bootstrap form card
     - Email input (type="email", required, unique validation message)
     - Password input (type="password", required, min 6 chars)
     - Confirm Password input (type="password", required, compare validation)
     - Full Name input (maxlength 100)
-    - Role dropdown: Admin, Staff (or use role checkboxes)
+    - Role dropdown: Admin, Staff (hoặc sử dụng role checkboxes)
     - Submit + Cancel buttons
     - Display validation errors
 
-    **Create Views/Users/Edit.cshtml:**
+    **Tạo Views/Users/Edit.cshtml:**
     - Bootstrap form card
     - Hidden Id field
-    - Email input (readonly - cannot change email)
+    - Email input (readonly - không thể change email)
     - Full Name input (maxlength 100)
-    - Lock/Unlock checkbox (for locking problematic users)
+    - Lock/Unlock checkbox (cho locking problematic users)
     - Role selection
     - Submit + Cancel buttons
 
-    **Create Views/Users/Delete.cshtml:**
+    **Tạo Views/Users/Delete.cshtml:**
     - Confirmation card
     - Display user Email and Full Name
     - Warning message: "This action cannot be undone"
     - Confirm + Cancel buttons
-    - [HttpPost] Delete action with anti-forgery validation
+    - [HttpPost] Delete action với anti-forgery validation
   </action>
   <verify>
     <automated>cd D:\PhoneShop && dotnet build</automated>
   </verify>
-  <done>Admin can list, create, edit, and delete users. Non-admin users cannot access user management.</done>
+  <done>Admin có thể list, create, edit, và delete users. Non-admin users không thể access user management.</done>
 </task>
 
 <task type="checkpoint:human-verify" gate="blocking">
-  <what-built>Complete authentication system with login/logout and user management</what-built>
+  <what-built>Complete authentication system với login/logout và user management</what-built>
   <how-to-verify>
     1. **Login test:**
-       - Visit /Account/Login
-       - Login with default admin account (if created via seed) or first created user
+       - Truy cập /Account/Login
+       - Đăng nhập với default admin account (nếu đã tạo via seed) hoặc first created user
        - Verify redirect to Home/Index
-       - Verify user name appears in navbar
+       - Verify user name xuất hiện in navbar
 
     2. **Session persistence test:**
        - Refresh browser page
@@ -272,26 +272,26 @@ Output: Working login/logout, persistent sessions, admin user CRUD
        - Try accessing /Users/Index
        - Verify access denied
   </how-to-verify>
-  <resume-signal>Type "approved" or describe issues to fix</resume-signal>
+  <resume-signal>Type "approved" hoặc describe issues to fix</resume-signal>
 </task>
 
 </tasks>
 
 <verification>
-1. Run `dotnet build` - must succeed without errors
-2. Run `dotnet ef migrations add InitialIdentity` - creates migration
-3. Apply migration to create Identity tables in database
-4. Test login/logout flow manually via browser
-5. Test user management CRUD via admin account
+1. Chạy `dotnet build` - phải thành công không có lỗi
+2. Chạy `dotnet ef migrations add InitialIdentity` - tạo migration
+3. Apply migration để tạo Identity tables in database
+4. Test login/logout flow manually qua browser
+5. Test user management CRUD qua admin account
 </verification>
 
 <success_criteria>
-- [ ] AUTH-01: User can login with valid username/password - Login form accepts credentials, validates against database, redirects on success
-- [ ] AUTH-02: User can logout from any page - Logout button in navbar works, clears session
-- [ ] AUTH-03: Session persists on browser refresh - Cookie authentication configured, sliding expiration works
-- [ ] AUTH-04: Admin can create/edit/delete users - Full CRUD operations functional with role-based authorization
+- [ ] AUTH-01: User có thể login với username/password hợp lệ - Login form accepts credentials, validates against database, redirects on success
+- [ ] AUTH-02: User có thể logout từ bất kỳ trang nào - Logout button in navbar works, clears session
+- [ ] AUTH-03: Session được duy trì khi refresh browser - Cookie authentication configured, sliding expiration works
+- [ ] AUTH-04: Admin có thể create/edit/delete users - Full CRUD operations functional with role-based authorization
 </success_criteria>
 
 <output>
-After completion, create `.planning/phases/01-authentication/01-SUMMARY.md`
+Sau khi hoàn thành, tạo `.planning/phases/01-authentication/01-SUMMARY.md`
 </output>

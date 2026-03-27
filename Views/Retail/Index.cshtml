@@ -29,6 +29,7 @@
         <tr>
             <th>Số Giao Dịch</th>
             <th>Khách Hàng</th>
+            <th>Mặt Hàng</th>
             <th>Giờ</th>
             <th>Tổng Tiền</th>
             <th>Thanh Toán</th>
@@ -42,6 +43,16 @@
             <tr>
                 <td>@transaction.TransactionNumber</td>
                 <td>@transaction.CustomerName</td>
+                <td>
+                    @if (transaction.Items.Any())
+                    {
+                        @string.Join(", ", transaction.Items.Select(i => i.Product?.Name ?? ""))
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
                 <td>@transaction.CreatedAt.ToString("HH:mm")</td>
                 <td>@transaction.Total.ToString("N0") ₫</td>
                 <td>

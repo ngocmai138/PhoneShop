@@ -1,0 +1,84 @@
+@model IEnumerable<PhoneShop.Models.Entities.Stock>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Báo Cáo Tồn Kho";
+    var culture = new CultureInfo("vi-VN");
+    var soldCounts = ViewBag.SoldCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<h2>Báo Cáo Tồn Kho</h2>
+
+<div class="mb-3 no-print">
+    <button class="btn btn-secondary" onclick="window.print()">In Báo Cáo</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay Lại</a>
+</div>
+
+<form asp-action="AgentStock" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <label>Danh mục</label>
+            <select name="category" class="form-control">
+                <option value="">-- Tất cả --</option>
+                @foreach (var cat in ViewBag.Categories)
+                {
+                    <option value="@cat.Value" selected="@(ViewBag.Category == cat.Value)">@cat.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label>Thương hiệu</label>
+            <select name="brand" class="form-control">
+                <option value="">-- Tất cả --</option>
+                @foreach (var brand in ViewBag.Brands)
+                {
+                    <option value="@brand.Value" selected="@(ViewBag.Brand == brand.Value)">@brand.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn btn-primary w-100">Lọc</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Sản phẩm</th>
+            <th>SKU</th>
+            <th>Danh mục</th>
+            <th>Thương hiệu</th>
+            <th class="text-end">Tồn kho</th>
+            <th class="text-end">Đã bán</th>
+            <th class="text-end">Còn lại</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var stock in Model)
+        {
+            var statusClass = stock.Quantity > 10 ? "success" : (stock.Quantity > 0 ? "warning" : "danger");
+            var statusText = stock.Quantity > 10 ? "Còn nhiều" : (stock.Quantity > 0 ? "Còn ít" : "Hết hàng");
+            
+            <tr>
+                <td>@stock.Product?.Name</td>
+                <td>@stock.Product?.SKU</td>
+                <td>@stock.Product?.Category?.Name</td>
+                <td>@stock.Product?.Brand?.Name</td>
+                <td class="text-end">@stock.Quantity</td>
+                <td class="text-end">-</td>
+                <td class="text-end">@stock.AvailableQuantity</td>
+                <td><span class="badge bg-@statusClass">@statusText</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+@@media print {
+    .no-print { display: none !important; }
+    body { font-size: 12px; }
+    .table { font-size: 10px; }
+}
+</style>

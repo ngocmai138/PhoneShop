@@ -1,0 +1,116 @@
+@model IEnumerable<PhoneShop.ViewModels.ImportViewModel>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Quản lý Nhập hàng";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-box-seam"></i> @ViewData["Title"]</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Tạo Đơn Nhập hàng
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-circle"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow">
+    <div class="card-header">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" name="search" class="form-control" placeholder="Tìm kiếm số hóa đơn..." value="@ViewBag.Search" />
+            </div>
+            <div class="col-md-3">
+                <input type="date" name="fromDate" class="form-control" value="@ViewBag.FromDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-3">
+                <input type="date" name="toDate" class="form-control" value="@ViewBag.ToDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Tìm kiếm
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Số hóa đơn</th>
+                            <th>Nhà cung cấp</th>
+                            <th>Ngày nhập</th>
+                            <th>Số lượng</th>
+                            <th class="text-end">Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><code>@item.InvoiceNumber</code></td>
+                                <td>@item.SupplierName</td>
+                                <td>@item.ImportDate.ToString("dd/MM/yyyy")</td>
+                                <td>@item.DetailsCount</td>
+                                <td class="text-end">@item.TotalAmount.ToString("N0", new CultureInfo("vi-VN")) ₫</td>
+                                <td>
+                                    @switch (item.StatusText)
+                                    {
+                                        case "Nháp":
+                                            <span class="badge bg-secondary">Nháp</span>
+                                            break;
+                                        case "Đã xác nhận":
+                                            <span class="badge bg-warning">Đã xác nhận</span>
+                                            break;
+                                        case "Hoàn thành":
+                                            <span class="badge bg-success">Hoàn thành</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">@item.StatusText</span>
+                                            break;
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Details" asp-route-id="@item.ImportId" class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-box-seam text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-3">Chưa có đơn nhập hàng nào</p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Tạo Đơn Nhập hàng Đầu tiên
+                </a>
+            </div>
+        }
+    </div>
+</div>

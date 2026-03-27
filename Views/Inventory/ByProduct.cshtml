@@ -1,0 +1,132 @@
+@model PhoneShop.ViewModels.StockDetailViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Chi tiết Tồn kho - " + Model.ProductName;
+    var vnCulture = new CultureInfo("vi-VN");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-boxes"></i> @ViewData["Title"]</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Quay lại
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">Thông tin Sản phẩm</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="text-muted" style="width: 40%;">SKU:</th>
+                        <td><code>@Model.SKU</code></td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Tên:</th>
+                        <td><strong>@Model.ProductName</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Danh mục:</th>
+                        <td>@Model.CategoryName</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Thương hiệu:</th>
+                        <td>@Model.BrandName</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">IMEI:</th>
+                        <td>
+                            @if (Model.HasImei)
+                            {
+                                <span class="badge bg-info"><i class="bi bi-qr-code"></i> Có</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Không</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">Tồn kho</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h3 class="text-primary">@Model.Quantity</h3>
+                        <small class="text-muted">Tổng số</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-warning">@Model.ReservedQuantity</h3>
+                        <small class="text-muted">Đã đặt</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="@(Model.AvailableQuantity <= Model.MinStock ? "text-danger" : "text-success")">
+                            @Model.AvailableQuantity
+                        </h3>
+                        <small class="text-muted">Khả dụng</small>
+                    </div>
+                </div>
+                <hr />
+                <div class="text-center">
+                    <small class="text-muted">Tồn kho tối thiểu: @Model.MinStock</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Danh sách IMEI</h5>
+                @if (Model.HasImei)
+                {
+                    <span class="badge bg-info">@Model.Imeis.Count IMEI</span>
+                }
+            </div>
+            <div class="card-body">
+                @if (!Model.HasImei)
+                {
+                    <p class="text-muted text-center">Sản phẩm này không theo dõi IMEI</p>
+                }
+                else if (!Model.Imeis.Any())
+                {
+                    <p class="text-muted text-center">Chưa có IMEI nào</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>IMEI</th>
+                                    <th>Ngày nhập</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var imei in Model.Imeis.OrderByDescending(i => i.ImportedAt).Take(100))
+                                {
+                                    <tr>
+                                        <td><code>@imei.ImeiNumber</code></td>
+                                        <td>@imei.ImportedAt.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <span class="badge bg-secondary">@imei.StatusText</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

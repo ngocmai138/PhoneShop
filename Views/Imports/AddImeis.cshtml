@@ -1,0 +1,58 @@
+@model PhoneShop.ViewModels.AddImeisViewModel
+@{
+    ViewData["Title"] = "Thêm IMEI";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-qr-code"></i> @ViewData["Title"]</h2>
+</div>
+
+<div class="card shadow">
+    <div class="card-header">
+        <h5 class="mb-0">
+            Sản phẩm: <strong>@Model.ProductName</strong>
+            <span class="badge bg-info ms-2">@Model.Quantity IMEI</span>
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            Đã thêm <strong>@Model.AddedCount</strong>/@Model.Quantity IMEI. Còn có thể thêm <strong>@(Model.Quantity - Model.AddedCount)</strong> IMEI.
+        </div>
+
+        <form asp-action="AddImeis" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <input type="hidden" asp-for="ImportId" />
+            <input type="hidden" asp-for="ImportDetailId" />
+            <input type="hidden" asp-for="ProductName" />
+            <input type="hidden" asp-for="Quantity" />
+            <input type="hidden" asp-for="AddedCount" />
+
+            <div class="mb-3">
+                <label asp-for="ImeiNumbers" class="form-label">
+                    Nhập IMEI (mỗi IMEI trên một dòng)
+                </label>
+                <textarea asp-for="ImeiNumbers" class="form-control" rows="10" placeholder="123456789012345&#10;234567890123456&#10;345678901234567"></textarea>
+                <small class="text-muted">
+                    IMEI phải là số 15 chữ số. Hệ thống sẽ tự động kiểm tra checksum Luhn.
+                </small>
+                <span asp-validation-for="ImeiNumbers" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Details" asp-route-id="@Model.ImportId" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Hủy
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Thêm IMEI
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

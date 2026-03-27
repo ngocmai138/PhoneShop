@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Báo Cáo";
+}
+
+<h2>Báo Cáo</h2>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Báo Cáo Đại Lý</h5>
+                <p class="card-text">Báo cáo kho hàng và hàng xuất</p>
+                <a asp-action="AgentStock" class="btn btn-primary">Kho Hàng</a>
+                <a asp-action="AgentOutput" class="btn btn-secondary">Hàng Xuất</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Báo Cáo Công Ty</h5>
+                <p class="card-text">Báo cáo nhập xuất, bán hàng, doanh thu</p>
+                <a asp-action="CompanyImportExport" class="btn btn-primary">Nhập Xuất</a>
+                <a asp-action="SalesByDay" class="btn btn-secondary">Bán Hàng</a>
+                <a asp-action="Revenue" class="btn btn-info">Doanh Thu</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Chi Phí</h5>
+                <p class="card-text">Quản lý chi phí phụ</p>
+                <a asp-controller="Expenses" asp-action="Index" class="btn btn-warning">Xem Chi Phí</a>
+            </div>
+        </div>
+    </div>
+</div>

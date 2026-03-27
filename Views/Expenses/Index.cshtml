@@ -1,0 +1,86 @@
+@model IEnumerable<PhoneShop.Models.Entities.Expense>
+@using PhoneShop.Models.Enums
+@using System.Globalization
+@{
+    ViewData["Title"] = "Chi Phí";
+    var culture = new CultureInfo("vi-VN");
+}
+
+<h2>Quản Lý Chi Phí</h2>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Loại chi phí</label>
+            <select name="category" class="form-control">
+                <option value="">-- Tất cả --</option>
+                @foreach (ExpenseCategory cat in Enum.GetValues<ExpenseCategory>())
+                {
+                    <option value="@cat" selected="@(ViewBag.Category == cat.ToString())">@GetCategoryName(cat)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label>Từ ngày</label>
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>Đến ngày</label>
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>&nbsp;</label>
+            <div class="btn-group w-100">
+                <button type="submit" class="btn btn-secondary">Lọc</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Xóa</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Thêm Chi Phí</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Loại</th>
+            <th>Số tiền</th>
+            <th>Ghi chú</th>
+            <th>Người tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var expense in Model)
+        {
+            <tr>
+                <td>@expense.ExpenseDate.ToString("dd/MM/yyyy")</td>
+                <td><span class="badge bg-primary">@GetCategoryName(expense.Category)</span></td>
+                <td>@expense.Amount.ToString("N0", culture) ₫</td>
+                <td>@expense.Description</td>
+                <td>@expense.CreatedBy</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@expense.ExpenseId" class="btn btn-sm btn-warning">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@expense.ExpenseId" class="btn btn-sm btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@functions {
+    string GetCategoryName(ExpenseCategory category) => category switch
+    {
+        ExpenseCategory.Rent => "Tiền thuê",
+        ExpenseCategory.Electricity => "Điện",
+        ExpenseCategory.Water => "Nước",
+        ExpenseCategory.Internet => "Internet",
+        ExpenseCategory.Salary => "Lương",
+        ExpenseCategory.Marketing => "Marketing",
+        ExpenseCategory.Other => "Khác",
+        _ => category.ToString()
+    };
+}

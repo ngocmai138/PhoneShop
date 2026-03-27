@@ -1,0 +1,214 @@
+@model PhoneShop.ViewModels.CreateImportViewModel
+@{
+    ViewData["Title"] = "Tạo Đơn Nhập hàng";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-box-seam"></i> @ViewData["Title"]</h2>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <form asp-action="Create" method="post" id="importForm">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">Nhà cung cấp</label>
+                        <select asp-for="SupplierId" class="form-select" required>
+                            <option value="">-- Chọn nhà cung cấp --</option>
+                            @if (Model.Suppliers != null)
+                            {
+                                foreach (var supplier in Model.Suppliers)
+                                {
+                                    <option value="@supplier.SupplierId">@supplier.Name</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="SupplierId" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="InvoiceNumber" class="form-label"></label>
+                        <input asp-for="InvoiceNumber" class="form-control" placeholder="Số hóa đơn (tùy chọn)" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="ImportDate" class="form-label"></label>
+                        <input asp-for="ImportDate" class="form-control" type="date" />
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+            <h5>Danh sách sản phẩm</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered" id="productTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 40%;">Sản phẩm</th>
+                            <th style="width: 10%;">IMEI</th>
+                            <th style="width: 15%;">Số lượng</th>
+                            <th style="width: 20%;">Đơn giá</th>
+                            <th style="width: 15%;">Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <tr class="product-row">
+                            <td>
+                                <select name="Details[0].ProductId" class="form-select product-select" onchange="updateProductInfo(this)">
+                                    <option value="">-- Chọn sản phẩm --</option>
+                                    @if (Model.Products != null)
+                                    {
+                                        foreach (var product in Model.Products)
+                                        {
+                                            <option value="@product.ProductId" 
+                                                    data-hasimei="@product.HasImei.ToString().ToLower()" 
+                                                    data-price="@product.PurchasePrice"
+                                                    data-name="@product.Name (@product.CategoryName)">
+                                                @product.Name (@product.CategoryName)
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                                <input type="hidden" name="Details[0].HasImei" class="has-imei-input" value="false" />
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-secondary imei-badge">-</span>
+                            </td>
+                            <td>
+                                <input type="number" name="Details[0].Quantity" class="form-control quantity-input" min="1" value="0" onchange="updateTotal(this)" />
+                            </td>
+                            <td>
+                                <div class="input-group">
+                                    <input type="number" name="Details[0].UnitPrice" class="form-control unit-price-input" step="1000" value="0" onchange="updateTotal(this)" />
+                                    <span class="input-group-text">₫</span>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <span class="subtotal">0 ₫</span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeRow(this)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" class="text-end"><strong>Tổng cộng:</strong></td>
+                            <td class="text-end"><strong id="grandTotal">0 ₫</strong></td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-primary" onclick="addRow()">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <hr />
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Hủy
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Tạo Đơn
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let rowIndex = 1;
+
+        const productsData = @Html.Raw(Json.Serialize(Model.Products ?? new List<PhoneShop.ViewModels.ProductSelectItem>()));
+
+        function addRow() {
+            const tbody = document.getElementById('productTableBody');
+            
+            const row = document.createElement('tr');
+            row.className = 'product-row';
+            row.innerHTML = `
+                <td>
+                    <select name="Details[${rowIndex}].ProductId" class="form-select product-select" onchange="updateProductInfo(this)">
+                        <option value="">-- Chọn sản phẩm --</option>
+                        ${productsData.map(p => `<option value="${p.productId}" data-hasimei="${p.hasImei}" data-price="${p.purchasePrice}" data-name="${p.name} (${p.categoryName})">${p.name} (${p.categoryName})</option>`).join('')}
+                    </select>
+                    <input type="hidden" name="Details[${rowIndex}].HasImei" class="has-imei-input" value="false" />
+                </td>
+                <td class="text-center">
+                    <span class="badge bg-secondary imei-badge">-</span>
+                </td>
+                <td>
+                    <input type="number" name="Details[${rowIndex}].Quantity" class="form-control quantity-input" min="1" value="0" onchange="updateTotal(this)" />
+                </td>
+                <td>
+                    <div class="input-group">
+                        <input type="number" name="Details[${rowIndex}].UnitPrice" class="form-control unit-price-input" step="1000" value="0" onchange="updateTotal(this)" />
+                        <span class="input-group-text">₫</span>
+                    </div>
+                </td>
+                <td class="text-end">
+                    <span class="subtotal">0 ₫</span>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeRow(this)">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(row);
+            rowIndex++;
+        }
+
+        function removeRow(btn) {
+            const tbody = document.getElementById('productTableBody');
+            if (tbody.querySelectorAll('.product-row').length > 1) {
+                btn.closest('tr').remove();
+                updateGrandTotal();
+            }
+        }
+
+        function updateProductInfo(select) {
+            const row = select.closest('tr');
+            const option = select.options[select.selectedIndex];
+            const hasImei = option.dataset.hasimei === 'true';
+            const price = option.dataset.price;
+            
+            row.querySelector('.has-imei-input').value = hasImei;
+            row.querySelector('.imei-badge').textContent = hasImei ? 'Có' : '-';
+            row.querySelector('.imei-badge').className = hasImei ? 'badge bg-info' : 'badge bg-secondary';
+            row.querySelector('.unit-price-input').value = price;
+            updateTotal(select);
+        }
+
+        function updateTotal(element) {
+            const row = element.closest('tr');
+            const quantity = parseInt(row.querySelector('.quantity-input').value) || 0;
+            const unitPrice = parseFloat(row.querySelector('.unit-price-input').value) || 0;
+            const subtotal = quantity * unitPrice;
+            row.querySelector('.subtotal').textContent = subtotal.toLocaleString('vi-VN') + ' ₫';
+            updateGrandTotal();
+        }
+
+        function updateGrandTotal() {
+            let total = 0;
+            document.querySelectorAll('.subtotal').forEach(el => {
+                const value = parseFloat(el.textContent.replace(/[^\d]/g, '')) || 0;
+                total += value;
+            });
+            document.getElementById('grandTotal').textContent = total.toLocaleString('vi-VN') + ' ₫';
+        }
+    </script>
+}

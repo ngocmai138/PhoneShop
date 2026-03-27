@@ -1,0 +1,55 @@
+@model PhoneShop.Models.Entities.Category
+@{
+    ViewData["Title"] = "Xóa Danh mục";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-folder-x"></i> @ViewData["Title"]</h2>
+</div>
+
+<div class="card border-danger shadow">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Cảnh báo: Xác nhận xóa</h5>
+    </div>
+    <div class="card-body">
+        <p>Bạn có chắc chắn muốn xóa danh mục này không?</p>
+
+        <table class="table">
+            <tr>
+                <th class="text-muted" style="width: 30%;">Tên danh mục:</th>
+                <td><strong>@Model.Name</strong></td>
+            </tr>
+            <tr>
+                <th class="text-muted">Mô tả:</th>
+                <td>@Model.Description</td>
+            </tr>
+            <tr>
+                <th class="text-muted">Trạng thái:</th>
+                <td>
+                    @if (Model.IsActive)
+                    {
+                        <span class="badge bg-success">Hoạt động</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Không hoạt động</span>
+                    }
+                </td>
+            </tr>
+        </table>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" name="id" value="@Model.CategoryId" />
+
+            <hr />
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Hủy
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Xóa Danh mục
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

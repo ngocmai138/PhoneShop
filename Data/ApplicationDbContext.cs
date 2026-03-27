@@ -29,6 +29,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<RetailTransactionItem> RetailTransactionItems { get; set; } = null!;
     public DbSet<ReturnRequest> ReturnRequests { get; set; } = null!;
     public DbSet<ReturnItem> ReturnItems { get; set; } = null!;
+    public DbSet<Expense> Expenses { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -171,6 +172,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             entity.HasOne(i => i.Return).WithMany(r => r.Items).HasForeignKey(i => i.ReturnId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(i => i.Product).WithMany().HasForeignKey(i => i.ProductId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(i => i.Imei).WithMany().HasForeignKey(i => i.ImeiId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<Expense>(entity =>
+        {
+            entity.Property(e => e.Amount).HasColumnType("decimal(19,4)");
+            entity.Property(e => e.Description).HasMaxLength(500);
+            entity.Property(e => e.CreatedBy).HasMaxLength(100);
         });
     }
 }

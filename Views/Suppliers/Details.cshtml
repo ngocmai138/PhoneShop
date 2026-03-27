@@ -1,0 +1,114 @@
+@model PhoneShop.Models.Entities.Supplier
+@{
+    ViewData["Title"] = "Chi tiết Nhà cung cấp";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-truck"></i> @ViewData["Title"]</h2>
+    <div>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.SupplierId" class="btn btn-primary">
+                <i class="bi bi-pencil"></i> Sửa
+            </a>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">Thông tin Nhà cung cấp</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="text-muted">Tên:</th>
+                        <td><strong>@Model.Name</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Điện thoại:</th>
+                        <td>@Model.Phone</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Email:</th>
+                        <td>@Model.Email</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Địa chỉ:</th>
+                        <td>@Model.Address</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Trạng thái:</th>
+                        <td>
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Không hoạt động</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">Lịch sử Nhập hàng</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Imports != null && Model.Imports.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Số hóa đơn</th>
+                                    <th>Ngày nhập</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var import in Model.Imports.OrderByDescending(i => i.ImportDate))
+                                {
+                                    <tr>
+                                        <td>@import.InvoiceNumber</td>
+                                        <td>@import.ImportDate.ToString("dd/MM/yyyy")</td>
+                                        <td>@import.TotalAmount.ToString("N0", new System.Globalization.CultureInfo("vi-VN")) ₫</td>
+                                        <td>
+                                            @switch (import.Status)
+                                            {
+                                                case PhoneShop.Models.Enums.ImportStatus.Draft:
+                                                    <span class="badge bg-secondary">Nháp</span>
+                                                    break;
+                                                case PhoneShop.Models.Enums.ImportStatus.Confirmed:
+                                                    <span class="badge bg-warning">Đã xác nhận</span>
+                                                    break;
+                                                case PhoneShop.Models.Enums.ImportStatus.Completed:
+                                                    <span class="badge bg-success">Hoàn thành</span>
+                                                    break;
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted text-center">Chưa có lịch sử nhập hàng</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

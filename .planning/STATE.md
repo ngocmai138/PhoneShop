@@ -1,7 +1,7 @@
 # Trạng Thái: PhoneShop
 
 **Dự án:** Hệ Thống Quản Lý Bán Hàng Điện Thoại Di Động Việt Nam  
-**Giai đoạn:** 3 - Hoạt Động Bán Hàng  
+**Giai đoạn:** 4 - Hóa Đơn & Báo Cáo  
 **Kế hoạch:** Hoàn thành
 
 ---
@@ -10,22 +10,22 @@
 
 **Giá trị cốt lõi:** Cho phép quản lý hiệu quả toàn bộ hoạt động bán hàng điện thoại di động từ mua hàng đến dịch vụ sau bán hàng, với báo cáo tài chính rõ ràng phục vụ ra quyết định kinh doanh.
 
-**Trọng tâm hiện tại:** Giai đoạn 3 - Hoạt Động Bán Hàng (đã hoàn thành)
+**Trọng tâm hiện tại:** Giai đoạn 4 - Hóa Đơn & Báo Cáo (đã hoàn thành)
 
 ---
 
 ## Vị Trí Hiện Tại
 
-**Giai đoạn:** 3 (Hoạt Động Bán Hàng)  
+**Giai đoạn:** 4 (Hóa Đơn & Báo Cáo)  
 **Trạng thái kế hoạch:** Hoàn thành  
-**Tiến độ:** 75% (3/4 giai đoạn)
+**Tiến độ:** 100% (4/4 giai đoạn)
 
 | Cột mốc | Trạng thái | Ghi chú |
 |---------|------------|---------|
 | Giai đoạn 1: Xác Thực | ✅ Hoàn thành | 26-03-2026 |
 | Giai đoạn 2: Kho Hàng & Danh Mục Sản Phẩm | ✅ Hoàn thành | 26-03-2026 |
 | Giai đoạn 3: Hoạt Động Bán Hàng | ✅ Hoàn thành | 26-03-2026 |
-| Giai đoạn 4: Hóa Đơn & Báo Cáo | Chưa bắt đầu | Sau Giai đoạn 3 |
+| Giai đoạn 4: Hóa Đơn & Báo Cáo | ✅ Hoàn thành | 27-03-2026 |
 
 ---
 
@@ -65,6 +65,24 @@
 | RTN-02 | Lý do đổi trả được ghi nhận và theo dõi | ✅ Hoàn thành |
 | RTN-03 | Sản phẩm đổi trả được khôi phục vào kho | ✅ Hoàn thành |
 | RTN-04 | User có thể xem lịch sử đổi trả | ✅ Hoàn thành |
+
+### Yêu cầu Giai đoạn 4
+
+| ID | Mô tả | Trạng thái |
+|----|-------|------------|
+| COST-01 | User có thể ghi nhận chi phí phụ | ✅ Hoàn thành |
+| COST-02 | Chi phí được phân loại | ✅ Hoàn thành |
+| COST-03 | User có thể xem lịch sử chi phí | ✅ Hoàn thành |
+| ARPT-01 | User có thể xem báo cáo hàng xuất | ✅ Hoàn thành |
+| ARPT-02 | User có thể xem báo cáo tình trạng tồn kho | ✅ Hoàn thành |
+| ARPT-03 | Báo cáo có thể được in | ✅ Hoàn thành |
+| CRPT-01 | User có thể xem báo cáo nhập/xuất theo sản phẩm | ✅ Hoàn thành |
+| CRPT-02 | User có thể xem báo cáo bán hàng theo ngày | ✅ Hoàn thành |
+| CRPT-03 | User có thể xem báo cáo bán hàng theo nhân viên | ✅ Hoàn thành |
+| CRPT-04 | User có thể xem báo cáo doanh thu theo ngày | ✅ Hoàn thành |
+| CRPT-05 | User có thể xem báo cáo doanh thu theo tháng | ✅ Hoàn thành |
+| CRPT-06 | User có thể xem báo cáo doanh thu theo năm | ✅ Hoàn thành |
+| CRPT-07 | Báo cáo có thể được in | ✅ Hoàn thành |
 
 ---
 

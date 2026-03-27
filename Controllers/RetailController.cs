@@ -41,86 +41,28 @@ public class RetailController : Controller
         return View();
     }
 
-    [HttpGet]
-    public async Task<IActionResult> Search(string query)
+    public IActionResult Create()
     {
-        if (string.IsNullOrWhiteSpace(query))
-        {
-            return Json(new List<object>());
-        }
-
-        // Search by transaction number or IMEI
-        var transactions = await _context.RetailTransactions
-            .Include(t => t.Items)
-            .ThenInclude(i => i.Product)
-            .Where(t => t.TransactionNumber.Contains(query))
-            .Take(10)
-            .ToListAsync();
-
-        var imeiSearch = await _context.Imeis
-            .Include(i => i.Product)
-            .Where(i => i.ImeiNumber.Contains(query))
-            .ToListAsync();
-
-        var result = new List<object>();
-
-        foreach (var t in transactions)
-        {
-            result.Add(new
-            {
-                type = "transaction",
-                id = t.TransactionId,
-                number = t.TransactionNumber,
-                total = t.Total,
-                date = t.CreatedAt.ToString("dd/MM/yyyy HH:mm"),
-                customerName = t.CustomerName
-            });
-        }
-
-        foreach (var imei in imeiSearch)
-        {
-            var transactionItem = await _context.RetailTransactionItems
-                .Include(i => i.Transaction)
-                .FirstOrDefaultAsync(i => i.ImeiId == imei.ImeiId);
-
-            result.Add(new
-            {
-                type = "imei",
-                id = imei.ImeiId,
-                imei = imei.ImeiNumber,
-                status = imei.Status.ToString(),
-                productName = imei.Product.Name,
-                transactionNumber = transactionItem?.Transaction?.TransactionNumber,
-                soldAt = imei.SoldAt?.ToString("dd/MM/yyyy HH:mm")
-            });
-        }
-
-        return Json(result);
+        return View();
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("CustomerName,CustomerPhone,Notes,PaymentMethod,AmountPaid")] RetailTransaction transaction)
     {
-        if (ModelState.IsValid)
-        {
-            transaction.TransactionNumber = GenerateTransactionNumber();
-            transaction.Status = RetailTransactionStatus.Completed;
-            transaction.CreatedBy = User.Identity?.Name;
-            
-            // Calculate totals
-            transaction.Subtotal = 0; // Will be updated when items are added
-            transaction.Tax = 0;
-            transaction.Total = 0;
-            transaction.Change = 0;
+        // Create transaction regardless of ModelState for optional fields
+        transaction.TransactionNumber = GenerateTransactionNumber();
+        transaction.Status = RetailTransactionStatus.Completed;
+        transaction.CreatedBy = User.Identity?.Name;
+        transaction.Subtotal = 0;
+        transaction.Tax = 0;
+        transaction.Total = 0;
+        transaction.Change = 0;
 
-            _context.RetailTransactions.Add(transaction);
-            await _context.SaveChangesAsync();
+        _context.RetailTransactions.Add(transaction);
+        await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(AddItem), new { id = transaction.TransactionId });
-        }
-
-        return View(transaction);
+        return RedirectToAction(nameof(AddItem), new { id = transaction.TransactionId });
     }
 
     public async Task<IActionResult> AddItem(int? id)
